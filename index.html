@@ -876,6 +876,36 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .in-out-h { margin: 6px 0 0; }
 .in-task .choice-btn.ja { font-size: 18px; word-break: keep-all; }
 .in-panel .v-actions.three { grid-template-columns: 1fr 1.15fr 1fr; }
+.in-panel + .in-panel { margin-top: 12px; }
+.in-lang.lv1[aria-pressed="true"] { background: var(--warn-soft); color: var(--ink); }
+.in-lang.lv1[aria-pressed="true"] span { color: var(--warn); }
+.in-lang .in-flag { width: 22px; height: 22px; margin-left: -6px; }
+.dy-fact { display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 6px; border-radius: 999px; background: var(--ok-soft); font-weight: 800; color: var(--ok); }
+.dy-fact b { font-family: var(--kana); font-weight: 600; font-size: 18px; color: var(--ink); }
+.dy-fact span { font-size: 13px; }
+.dy-fact.no { background: var(--accent-soft); color: var(--accent); }
+.dy-fact.bit { background: var(--warn-soft); color: var(--warn); }
+.dy-fact .in-flag { width: 28px; height: 28px; }
+.dy-mini { display: grid; justify-items: center; gap: 2px; font-size: 11px; font-weight: 800; line-height: 1.2; color: var(--muted); }
+.dy-mini .in-flag { width: 26px; height: 26px; }
+.dy-sign { width: 150px; height: 150px; }
+.rd-list { display: grid; gap: 8px; width: 100%; }
+.rd-card { display: grid; grid-template-columns: 40px 1fr; align-items: start; gap: 8px; padding: 8px 10px; border-radius: 18px; border: 2px solid #fff; background: rgb(255 255 255 / .9); box-shadow: 0 2px 0 var(--line); text-align: left; }
+.rd-card.big { grid-template-columns: 52px 1fr auto; }
+.rd-ava { width: 40px; height: 40px; }
+.rd-card.big .rd-ava { width: 52px; height: 52px; }
+.rd-text .gr-line { font-size: 16px; line-height: 1.45; }
+.rd-card.big .rd-text .gr-line { font-size: 19px; }
+.mt-board { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+.mt-col { display: grid; gap: 8px; align-content: start; }
+.mt-btn { display: grid; justify-items: center; gap: 0; min-height: 52px; padding: 6px 4px; border-radius: 18px; border: 2px solid #fff; background: rgb(255 255 255 / .9); box-shadow: 0 2px 0 var(--line); color: var(--ink); }
+.mt-btn b { font-family: var(--kana); font-weight: 600; font-size: 18px; line-height: 1.25; word-break: break-all; color: var(--ink); }
+.mt-btn small { font-size: 11px; font-weight: 800; color: var(--ok); }
+.mt-btn.sel { box-shadow: 0 0 0 3px var(--primary); background: #FFF0F5; }
+.mt-btn.ok { background: var(--ok-soft); border-color: var(--ok-soft); box-shadow: none; }
+.mt-btn.bad { background: var(--accent-soft); animation: g-jiggle .35s; }
+.kw-mixed { min-height: 84px; font-size: 34px; letter-spacing: .12em; color: var(--muted); }
+.kw-hint { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; font-weight: 800; color: var(--ink-soft); }
 /* Фразы */
 .ph-row { grid-template-columns: 44px 1fr auto; }
 .ph-row .v-row-main { gap: 1px; }
@@ -1957,6 +1987,184 @@ const WordIcons = (() => {
       "そうですか": `<rect x="6" y="8" width="88" height="84" rx="16" fill="#E6F6EE"/>` + `<g transform="rotate(10 40 70)">` + person(40, 48, 17, { shirt: "#AED8FF" }) + `</g>` +
         `<path d="M14 42 q-4 6 0 12 M66 40 q4 6 0 12" fill="none" stroke="#9FD49A" stroke-width="3.4" stroke-linecap="round"/>` + bubble(60, 14, 20, "!", "#FFF1C4", "#CF8600") + `<rect x="6" y="8" width="88" height="84" rx="16" fill="none" ${st()}/>`
     });
+    // ---- урок «どうぞ よろしく»: новые флаги, языки, работа, герои, вывески ----
+    const pstar = (cx, cy, R, c) => { let d = ""; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? R * 0.42 : R; d += (i ? "L" : "M") + (cx + q * Math.cos(a)).toFixed(1) + " " + (cy + q * Math.sin(a)).toFixed(1); } return `<path d="${d}Z" fill="${c}"/>`; };
+    Object.assign(FLAG, {
+      cn: `<rect width="70" height="50" rx="4" fill="#FF5C6C"/>` + pstar(13, 13, 8, "#FFD84D") + pstar(26, 5.5, 2.6, "#FFD84D") + pstar(30, 10.5, 2.6, "#FFD84D") + pstar(30, 17, 2.6, "#FFD84D") + pstar(26, 22, 2.6, "#FFD84D"),
+      fr: `<rect width="70" height="50" rx="4" fill="#fff"/><path d="M4 0 H23.3 V50 H4 Q0 50 0 46 V4 Q0 0 4 0 Z" fill="#4A6FC8"/><path d="M46.7 0 H66 Q70 0 70 4 V46 Q70 50 66 50 H46.7 Z" fill="#FF5C6C"/>`,
+      de: `<rect width="70" height="50" rx="4" fill="#FF5C6C"/><path d="M4 0 H66 Q70 0 70 4 V16.7 H0 V4 Q0 0 4 0 Z" fill="#3E3A4A"/><path d="M0 33.3 H70 V46 Q70 50 66 50 H4 Q0 50 0 46 Z" fill="#FFD84D"/>`,
+      es: `<rect width="70" height="50" rx="4" fill="#FF5C6C"/><rect y="12.5" width="70" height="25" fill="#FFD84D"/><rect x="14" y="19" width="9" height="12" rx="2" fill="#E8955A"/>`,
+      my: `<rect width="70" height="50" rx="4" fill="#fff"/>` + [0, 2, 4, 6].map((i) => `<rect y="${(i * 50 / 7).toFixed(2)}" width="70" height="${(50 / 7).toFixed(2)}" fill="#FF5C6C"/>`).join("") +
+        `<rect width="36" height="${(50 * 4 / 7).toFixed(2)}" fill="#4A6FC8"/><circle cx="14" cy="14" r="9" fill="#FFD84D"/><circle cx="17" cy="14" r="7.6" fill="#4A6FC8"/>` + pstar(27, 14, 6, "#FFD84D")
+    });
+    const FL = (k, x, y, s = 1, w = 5) => flag(k, x, y, s, w);
+    Object.assign(I, {
+      "f:ちゅうごく": FL("cn", 15, 25), "f:フランス": FL("fr", 15, 25), "f:ドイツ": FL("de", 15, 25), "f:マレーシア": FL("my", 15, 25),
+      "ちゅうごく": country("cn"),
+      "フランス": country("fr"),
+      "ドイツ": country("de"),
+      "マレーシア": country("my"),
+      "ちゅうごくじん": nat("cn", { hair: "#2E2630", shirt: "#FF9E9E", collar: "#FFE27A" }),
+      "くに": `<circle cx="50" cy="54" r="34" fill="#AED8FF" ${st()}/><path d="M26 34 Q34 28 40 36 Q46 40 40 48 Q34 56 38 64 Q30 66 26 56 Q20 46 26 34 Z M56 30 Q68 28 76 40 Q70 44 64 42 Q60 50 66 58 Q72 66 62 76 Q54 70 56 60 Q50 52 54 44 Q50 36 56 30 Z" fill="#B9E6A8" ${st(3.4)}/>` +
+        shine(36, 30, -30, 0.8) + bar("M70 36 V12", "#C9B6C0", 2) + `<path d="M71 12 h16 l-4 5 l4 5 h-16 Z" fill="#FF7FA8" ${st(2.6)}/><circle cx="70" cy="37" r="4" fill="#FF5C6C" ${st(2.6)}/>` + spark(14, 86, 6) + spark(88, 84, 5, "#FFB0CD")
+    });
+    // книга-учебник языка: цвет обложки, флажок и буква на этикетке
+    const langBook = (cover, k, glyph, gc = O, gs = 18) => `<rect x="20" y="10" width="60" height="80" rx="6" fill="${cover}" ${st()}/><path d="M30 10 V90" ${st(4)}/><rect x="37" y="20" width="36" height="58" rx="5" fill="#fff" ${st(3.4)}/>` +
+      (k ? flag(k, 43, 26, 0.34, 9) : "") + `<text x="55" y="${k ? 68 : 58}" font-size="${gs}" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="900" fill="${gc}">${glyph}</text>`;
+    Object.assign(I, {
+      "えいご": langBook("#AED8FF", "uk", "ABC", "#4A6FC8", 13),
+      "ちゅうごくご": langBook("#FFB3B3", "cn", "中", "#E8454F", 19),
+      "かんこくご": langBook("#C8D4FF", "kr", "한", "#4A6FC8", 19),
+      "フランスご": langBook("#BFD2FF", "fr", "é", "#4A6FC8", 21),
+      "ドイツご": langBook("#FFE38A", "de", "Ä", "#3E3A4A", 20),
+      "スペインご": langBook("#FFCB96", "es", "ñ", "#E8454F", 22),
+      "アラビアご": langBook("#B6E6C4", "", "ع", "#23845F", 30) + `<path d="M50 30 a6 6 0 1 0 6 8 a4.5 4.5 0 1 1 -6 -8 Z" fill="#FFD84D" ${st(2)}/>` + pstar(62, 33, 4, "#FFD84D"),
+      "ロシアご": langBook("#FFB8D2", "ru", "Я", "#E8454F", 20),
+      "なにご": `<path d="M8 12 h40 a8 8 0 0 1 8 8 v18 a8 8 0 0 1 -8 8 h-24 l-8 8 v-8 h-8 a8 8 0 0 1 -8 -8 v-18 a8 8 0 0 1 8 -8 Z" fill="#AED8FF" ${st(3.4)}/><text x="28" y="38" font-size="20" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" fill="#4A6FC8">Hi</text>` +
+        `<path d="M52 30 h32 a8 8 0 0 1 8 8 v18 a8 8 0 0 1 -8 8 h-8 v8 l-8 -8 h-16 a8 8 0 0 1 -8 -8 v-18 a8 8 0 0 1 8 -8 Z" fill="#FFE1EC" ${st(3.4)}/><text x="68" y="56" font-size="20" text-anchor="middle" font-family="Klee One, serif" font-weight="600" fill="#FF5C8A">あ</text>` +
+        `<circle cx="34" cy="76" r="15" fill="#FFF1C4" ${st(3.4)}/><text x="34" y="84" font-size="22" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" fill="#CF8600">?</text>` + spark(86, 14, 6) + spark(84, 86, 5, "#9A7BFF")
+    });
+    // ---- работа и учёба ----
+    Object.assign(I, {
+      "かいしゃいん": person(42, 36, 20, { shirt: "#5E6FA8", collar: "#fff", tie: "#FF7FA8", hair: "#2E2630" }) +
+        `<rect x="62" y="64" width="30" height="24" rx="4" fill="#C98E5A" ${st(4)}/><path d="M71 64 V58 H83 V64" fill="none" ${st(3.4)}/><path d="M62 74 H92" ${st(2.6)}/><rect x="74" y="71" width="6" height="6" rx="1.5" fill="#FFE27A" ${st(2)}/>`,
+      "だいがくいんせい": person(40, 40, 20, { shirt: "#8FC9A8", hair: "#5E3B2A" }) + glasses(40, 40, 20) +
+        `<rect x="62" y="78" width="32" height="10" rx="2" fill="#FFB0CD" ${st(3.4)}/><rect x="64" y="68" width="28" height="10" rx="2" fill="#AED8FF" ${st(3.4)}/><rect x="61" y="58" width="30" height="10" rx="2" fill="#FFE27A" ${st(3.4)}/>` +
+        `<path d="M76 46 L92 51 L76 56 L60 51 Z" fill="#3E3A4A" ${st(3)}/>` + spark(14, 16, 6) + spark(88, 22, 5, "#FFB0CD"),
+      "しごと": `<rect x="16" y="16" width="68" height="46" rx="5" fill="#EDE6FF" ${st()}/><rect x="22" y="22" width="56" height="34" rx="2" fill="#fff"/>` +
+        `<rect x="28" y="42" width="8" height="10" fill="#FFB0CD" ${st(2.4)}/><rect x="40" y="36" width="8" height="16" fill="#AED8FF" ${st(2.4)}/><rect x="52" y="30" width="8" height="22" fill="#B9E6A8" ${st(2.4)}/>` +
+        `<path d="M64 46 L70 36 L76 30" fill="none" stroke="#FF7FA8" stroke-width="3.4" stroke-linecap="round"/><path d="M8 62 H92 L86 74 H14 Z" fill="#D9CCD3" ${st()}/>` +
+        `<rect x="66" y="74" width="16" height="16" rx="3" fill="#fff" ${st(3.4)}/><path d="M82 78 q6 0 6 4 q0 4 -6 4" fill="none" ${st(3)}/><path d="M70 70 q-2 -3 0 -6 M76 70 q-2 -3 0 -6" fill="none" stroke="#C9B6C0" stroke-width="2.6" stroke-linecap="round"/>`,
+      "こうこう": `<ellipse cx="50" cy="90" rx="44" ry="5" fill="#B9E6A8"/><rect x="8" y="44" width="84" height="44" rx="3" fill="#FFF0E0" ${st()}/><rect x="38" y="22" width="24" height="66" rx="3" fill="#FFE1EC" ${st()}/>` +
+        `<circle cx="50" cy="36" r="7" fill="#fff" ${st(3)}/><path d="M50 32 V36 L53 38" fill="none" ${st(2)}/>` +
+        [14, 26, 66, 78].flatMap((x) => [52, 68].map((y) => `<rect x="${x}" y="${y}" width="9" height="9" rx="1.5" fill="#AED8FF" ${st(2.6)}/>`)).join("") +
+        `<path d="M44 88 V70 H56 V88" fill="#C98E5A" ${st(3)}/>` + flower(14, 30, 4, "#FFC4D8", 2.4) + flower(86, 30, 4, "#FFC4D8", 2.4),
+      "れきし": `<path d="M18 22 H76 V78 H18 Z" fill="#FFF3D6" ${st()}/><rect x="10" y="14" width="10" height="72" rx="5" fill="#E8B07A" ${st(4)}/><rect x="74" y="14" width="10" height="72" rx="5" fill="#E8B07A" ${st(4)}/>` +
+        `<path d="M30 64 L46 36 L62 64 Z" fill="#FFD27A" ${st(3)}/><path d="M38 50 H54" stroke="${O}" stroke-width="2" opacity=".5"/><path d="M28 72 H66" stroke="#E4C9A0" stroke-width="3.4" stroke-linecap="round"/>` +
+        `<circle cx="60" cy="32" r="5" fill="#FFB347"/>` + `<path d="M86 64 h10 l-3 9 l3 9 h-10 l3 -9 Z" fill="#AED8FF" ${st(2.6)}/>`,
+      "けいざい": `<path d="M12 86 H90" ${st()}/><rect x="16" y="62" width="14" height="24" fill="#FFB0CD" ${st(4)}/><rect x="36" y="50" width="14" height="36" fill="#AED8FF" ${st(4)}/><rect x="56" y="36" width="14" height="50" fill="#B9E6A8" ${st(4)}/>` +
+        `<path d="M14 52 L36 38 L52 44 L80 16" fill="none" stroke="#FF7FA8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M68 14 L82 14 L82 28" fill="none" stroke="#FF7FA8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<ellipse cx="84" cy="78" rx="10" ry="4" fill="#FFE27A" ${st(3)}/><ellipse cx="84" cy="71" rx="10" ry="4" fill="#FFE27A" ${st(3)}/><text x="84" y="60" font-size="16" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" fill="#CF8600">¥</text>`,
+      "なまえ": `<rect x="10" y="24" width="80" height="58" rx="10" fill="#fff" ${st()}/><path d="M10 44 V34 Q10 24 20 24 H80 Q90 24 90 34 V44 Z" fill="#FF9EC0" ${st(4)}/>` +
+        `<text x="50" y="40" font-size="14" text-anchor="middle" font-family="Klee One, serif" font-weight="600" fill="#fff">なまえ</text><path d="M24 66 q6 -10 12 0 t12 0 t12 0 t12 0" fill="none" stroke="#5E6FA8" stroke-width="3.4" stroke-linecap="round"/>` +
+        `<rect x="44" y="12" width="12" height="16" rx="3" fill="#FFE27A" ${st(3.4)}/>` + spark(86, 88, 6, "#FFB0CD"),
+      "すこし": `<path d="M30 30 H70 L64 88 Q63 92 58 92 H42 Q37 92 36 88 Z" fill="#F3FAFF" ${st()}/><path d="M35.2 78 H64.8 L64 88 Q63 92 58 92 H42 Q37 92 36 88 Z" fill="#FFB347"/><path d="M30 30 H70 L64 88 Q63 92 58 92 H42 Q37 92 36 88 Z" fill="none" ${st()}/>` +
+        face(50, 58, 0.6) + `<path d="M76 30 q10 0 10 10 M80 22 q14 2 14 16" fill="none" stroke="#C9B6C0" stroke-width="3" stroke-linecap="round"/>` +
+        `<path d="M14 54 h8 M18 50 v8" stroke="#FF9EC0" stroke-width="3" stroke-linecap="round"/>` + `<path d="M78 74 L88 74 M78 80 L84 80" stroke="#FFB347" stroke-width="3" stroke-linecap="round"/>`
+    });
+    // ---- катакана: вещи ----
+    Object.assign(I, {
+      "ラジオ": bar("M70 30 L84 8", "#C9B6C0", 2) + `<circle cx="84" cy="8" r="3.4" fill="#FF7FA8" ${st(2.4)}/><rect x="10" y="30" width="80" height="56" rx="10" fill="#FFB0CD" ${st()}/><circle cx="34" cy="58" r="16" fill="#fff" ${st(4)}/>` +
+        `<g fill="${O}">${[[-6, -6], [0, -6], [6, -6], [-6, 0], [0, 0], [6, 0], [-6, 6], [0, 6], [6, 6]].map(([x, y]) => `<circle cx="${34 + x}" cy="${58 + y}" r="1.8"/>`).join("")}</g>` +
+        `<rect x="56" y="42" width="26" height="12" rx="3" fill="#FFF1C4" ${st(3)}/><path d="M62 42 V54 M70 42 V48" stroke="#FF5C6C" stroke-width="2.4"/><circle cx="62" cy="70" r="5" fill="#fff" ${st(3)}/><circle cx="76" cy="70" r="5" fill="#fff" ${st(3)}/>` +
+        `<path d="M92 50 q6 8 0 16" fill="none" stroke="#9A7BFF" stroke-width="3" stroke-linecap="round"/>`,
+      "ズボン": `<path d="M26 14 H74 L82 88 H58 L50 40 L42 88 H18 Z" fill="#C3B4A6" ${st()}/><path d="M26 14 H74 V24 H26 Z" fill="#A8977F" ${st(4)}/><path d="M50 24 V40" ${st(3)}/><circle cx="50" cy="19" r="2.6" fill="${O}"/><path d="M32 24 V34 M68 24 V34" ${st(2.4)}/>`,
+      "ピアノ": `<rect x="12" y="20" width="76" height="48" rx="6" fill="#4A3A48" ${st()}/><rect x="20" y="28" width="60" height="16" rx="3" fill="#fff" opacity=".2"/><path d="M40 36 q4 -10 8 0 q2 6 6 -2" fill="none" stroke="#FFE27A" stroke-width="2.6" stroke-linecap="round"/><circle cx="40" cy="36" r="2.6" fill="#FFE27A"/>` +
+        `<rect x="8" y="62" width="84" height="18" rx="3" fill="#fff" ${st()}/>` + [20, 30, 40, 50, 60, 70, 80].map((x) => `<path d="M${x} 62 V80" stroke="${O}" stroke-width="2"/>`).join("") +
+        [16, 26, 46, 56, 66, 76].map((x) => `<rect x="${x + 1}" y="62" width="6" height="10" rx="1" fill="${O}"/>`).join("") + `<path d="M16 80 V90 M84 80 V90" ${st(4)}/>`,
+      "パンダ": `<circle cx="24" cy="32" r="12" fill="#3E3A4A" ${st()}/><circle cx="76" cy="32" r="12" fill="#3E3A4A" ${st()}/><circle cx="50" cy="58" r="32" fill="#fff" ${st()}/>` +
+        `<ellipse cx="37" cy="54" rx="9" ry="11" fill="#3E3A4A" transform="rotate(-25 37 54)"/><ellipse cx="63" cy="54" rx="9" ry="11" fill="#3E3A4A" transform="rotate(25 63 54)"/><circle cx="38" cy="53" r="3" fill="#fff"/><circle cx="62" cy="53" r="3" fill="#fff"/>` +
+        `<ellipse cx="50" cy="66" rx="5" ry="3.4" fill="${O}"/>` + wm(50, 70, 0.8) + `<ellipse cx="30" cy="70" rx="5" ry="3" fill="#FFA3BA" opacity=".85"/><ellipse cx="70" cy="70" rx="5" ry="3" fill="#FFA3BA" opacity=".85"/>`,
+      "ボクシング": `<path d="M30 30 Q30 12 52 12 Q76 12 78 34 Q80 52 68 62 L64 66 H32 Q22 56 24 44 Q24 34 30 30 Z" fill="#FF5C6C" ${st()}/><path d="M30 44 Q20 42 20 52 Q22 62 34 60" fill="#FF5C6C" ${st()}/>` +
+        `<path d="M36 26 Q52 20 66 28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/><rect x="30" y="64" width="38" height="22" rx="4" fill="#fff" ${st()}/><path d="M30 74 H68" stroke="#FF5C6C" stroke-width="4"/>` + spark(86, 74, 7) + spark(12, 20, 5, "#FFB0CD"),
+      "ブラウス": `<path d="M36 12 L50 22 L64 12 L88 24 L82 46 L72 42 V88 H28 V42 L18 46 L12 24 Z" fill="#FFF6FA" ${st()}/><path d="M36 12 L50 30 L64 12 L58 10 L50 22 L42 10 Z" fill="#FFB0CD" ${st(3.4)}/>` +
+        `<path d="M50 30 V86" stroke="#E4D6DD" stroke-width="3"/>` + [40, 54, 68].map((y) => `<circle cx="50" cy="${y}" r="3" fill="#FFB0CD" ${st(2)}/>`).join("") + `<path d="M28 42 L18 46 M72 42 L82 46" ${st(3)}/>`,
+      "ゴリラ": `<circle cx="18" cy="52" r="9" fill="#5E5662" ${st()}/><circle cx="82" cy="52" r="9" fill="#5E5662" ${st()}/><path d="M50 14 Q80 14 80 50 Q80 86 50 86 Q20 86 20 50 Q20 14 50 14 Z" fill="#5E5662" ${st()}/>` +
+        `<path d="M30 44 Q32 34 50 36 Q68 34 70 44 Q74 60 66 72 Q58 82 50 82 Q42 82 34 72 Q26 60 30 44 Z" fill="#C9AFA4" ${st(3.4)}/><path d="M32 44 Q50 36 68 44" fill="none" ${st(3.4)}/>` +
+        `<circle cx="41" cy="48" r="2.8" fill="${O}"/><circle cx="59" cy="48" r="2.8" fill="${O}"/><ellipse cx="45" cy="60" rx="2.4" ry="1.8" fill="${O}"/><ellipse cx="55" cy="60" rx="2.4" ry="1.8" fill="${O}"/><path d="M42 70 q8 6 16 0" fill="none" ${st(2.6)}/>`,
+      "ハイビスカス": (() => { let s = ""; for (let i = 0; i < 5; i++) s += `<ellipse cx="50" cy="28" rx="15" ry="20" fill="#FF5C7A" ${st()} transform="rotate(${i * 72} 50 52)"/>`; return s; })() +
+        `<circle cx="50" cy="52" r="9" fill="#C8204A" ${st(3)}/>` + bar("M50 52 L76 22", "#FFD84D", 2) + `<circle cx="77" cy="21" r="3" fill="#FFD84D" ${st(2)}/><circle cx="72" cy="18" r="2.4" fill="#FFD84D" ${st(2)}/><circle cx="80" cy="26" r="2.4" fill="#FFD84D" ${st(2)}/>`,
+      "アスパラガス": [[32, "-8"], [44, "-3"], [56, "3"], [68, "8"]].map(([x, r]) => `<g transform="rotate(${r} ${x} 90)"><path d="M${x - 5} 90 V26 Q${x} 10 ${x + 5} 26 V90 Z" fill="#8FCB78" ${st(4)}/><path d="M${x - 5} 34 l5 -4 l5 4 M${x - 5} 50 l5 -4 l5 4" fill="none" ${st(2.4)}/><path d="M${x - 4} 24 Q${x} 12 ${x + 4} 24 Z" fill="#B48ED8"/></g>`).join("") +
+        `<path d="M24 62 Q50 70 76 62 V72 Q50 80 24 72 Z" fill="#FF9EC0" ${st(3.4)}/>`,
+      "ペン": `<g transform="rotate(40 50 50)"><rect x="40" y="6" width="20" height="66" rx="5" fill="#AED8FF" ${st()}/><rect x="40" y="6" width="20" height="14" rx="5" fill="#4A6FC8" ${st(4)}/><path d="M60 14 H64 V40" fill="none" ${st(3.4)}/>` +
+        `<path d="M40 72 H60 L50 94 Z" fill="#fff" ${st()}/><path d="M47 87 L50 94 L53 87 Z" fill="${O}"/></g>` + `<path d="M10 86 q8 -8 14 0 t14 0" fill="none" stroke="#4A6FC8" stroke-width="3" stroke-linecap="round"/>`,
+      "ジーンズ": `<path d="M26 14 H74 L82 88 H58 L50 40 L42 88 H18 Z" fill="#6E95D8" ${st()}/><path d="M26 14 H74 V24 H26 Z" fill="#5679BE" ${st(4)}/><path d="M50 24 V40" ${st(3)}/><circle cx="50" cy="19" r="2.6" fill="#FFD84D" ${st(1.6)}/>` +
+        `<path d="M30 28 Q36 36 44 28 M56 28 Q64 36 70 28" fill="none" stroke="#FFD27A" stroke-width="2.4" stroke-dasharray="3 3"/><path d="M24 80 H40 M60 80 H76" stroke="#FFD27A" stroke-width="2.4" stroke-dasharray="3 3"/>`,
+      "マッチ": `<rect x="10" y="50" width="56" height="36" rx="4" fill="#FF9E6B" ${st()}/><rect x="18" y="58" width="40" height="20" rx="3" fill="#fff" ${st(3)}/><path d="M28 72 l6 -10 l6 10 l6 -10 l6 10" fill="none" stroke="#FF5C6C" stroke-width="2.6"/>` +
+        bar("M72 86 L80 40", "#E8C99A", 3) + `<ellipse cx="80.5" cy="37" rx="4.4" ry="5.4" fill="#C8204A" ${st(3)}/><path d="M81 30 Q70 20 78 6 Q84 16 90 14 Q96 26 81 30 Z" fill="#FFB347" ${st(3)}/><path d="M81 26 Q78 18 82 14 Q86 22 81 26 Z" fill="#FFE27A"/>` +
+        bar("M26 50 L34 22", "#E8C99A", 3) + `<ellipse cx="34.5" cy="19" rx="4.4" ry="5.4" fill="#C8204A" ${st(3)}/>`,
+      "ヨット": `<path d="M52 10 V70" ${st()}/><path d="M48 14 L48 64 L16 64 Z" fill="#fff" ${st()}/><path d="M56 18 L82 62 H56 Z" fill="#FFB0CD" ${st()}/><path d="M52 10 l12 4 l-12 4 Z" fill="#FF5C6C" ${st(2.6)}/>` +
+        `<path d="M14 70 H88 L78 84 H24 Z" fill="#E8B07A" ${st()}/><path d="M6 90 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" fill="none" stroke="#6EB6E8" stroke-width="4" stroke-linecap="round"/>`,
+      "ベッド": `<rect x="8" y="30" width="12" height="58" rx="4" fill="#E8B07A" ${st()}/><rect x="80" y="48" width="12" height="40" rx="4" fill="#E8B07A" ${st()}/><rect x="14" y="56" width="72" height="18" rx="4" fill="#fff" ${st()}/>` +
+        `<rect x="22" y="44" width="22" height="14" rx="6" fill="#fff" ${st(4)}/><path d="M40 56 Q40 46 52 46 H84 V62 H40 Z" fill="#AED8FF" ${st()}/><path d="M50 52 h4 M60 54 h4 M70 51 h4" stroke="#fff" stroke-width="3" stroke-linecap="round"/>` + sleepy(33, 50, 0.4) + `<text x="26" y="24" font-size="14" font-family="system-ui,sans-serif" font-weight="900" fill="#9A7BFF">z</text><text x="34" y="16" font-size="10" font-family="system-ui,sans-serif" font-weight="900" fill="#9A7BFF">z</text>`,
+      "キッチン": `<rect x="10" y="50" width="80" height="40" rx="4" fill="#fff" ${st()}/><path d="M10 62 H90" ${st(3)}/><rect x="18" y="68" width="28" height="16" rx="3" fill="#EDE6FF" ${st(3)}/><rect x="54" y="68" width="28" height="16" rx="3" fill="#EDE6FF" ${st(3)}/>` +
+        `<circle cx="30" cy="56" r="2.6" fill="${O}"/><circle cx="70" cy="56" r="2.6" fill="${O}"/><path d="M28 50 V36 Q28 30 34 30 H62 Q68 30 68 36 V50 Z" fill="#FF9EC0" ${st()}/><path d="M22 36 H28 M68 36 H74" ${st(4)}/><path d="M42 30 V26 H54 V30" fill="none" ${st(3)}/>` +
+        face(48, 40, 0.5) + `<path d="M40 20 q-4 -6 0 -12 M52 20 q-4 -6 0 -12" fill="none" stroke="#C9B6C0" stroke-width="3" stroke-linecap="round"/>`,
+      "ロボット": bar("M50 14 V24", "#C9B6C0", 2) + `<circle cx="50" cy="11" r="4" fill="#FF7FA8" ${st(2.6)}/><rect x="24" y="24" width="52" height="38" rx="10" fill="#C8D4E8" ${st()}/><rect x="16" y="36" width="8" height="14" rx="3" fill="#AED8FF" ${st(3)}/><rect x="76" y="36" width="8" height="14" rx="3" fill="#AED8FF" ${st(3)}/>` +
+        `<circle cx="40" cy="40" r="6" fill="#fff" ${st(3)}/><circle cx="60" cy="40" r="6" fill="#fff" ${st(3)}/><circle cx="40" cy="40" r="2.4" fill="${O}"/><circle cx="60" cy="40" r="2.4" fill="${O}"/><rect x="40" y="51" width="20" height="5" rx="2" fill="#fff" ${st(2.4)}/>` +
+        `<rect x="30" y="64" width="40" height="26" rx="6" fill="#C8D4E8" ${st()}/><circle cx="44" cy="77" r="4" fill="#FFE27A" ${st(2.4)}/><circle cx="57" cy="77" r="4" fill="#FF9EC0" ${st(2.4)}/>`,
+      "クレジット": `<rect x="8" y="22" width="84" height="56" rx="8" fill="#9A8BEA" ${st()}/><path d="M8 34 H92" stroke="${O}" stroke-width="8"/><rect x="18" y="44" width="16" height="12" rx="2" fill="#FFE27A" ${st(2.6)}/><path d="M26 44 V56 M18 50 H34" stroke="${O}" stroke-width="1.6"/>` +
+        `<path d="M18 66 H36 M42 66 H54 M60 66 H72" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><circle cx="72" cy="50" r="7" fill="#FF7F9C" opacity=".9"/><circle cx="80" cy="50" r="7" fill="#FFB347" opacity=".9"/>` + shine(80, 28, -10, 0.7),
+      "ネックレス": `<path d="M16 16 Q14 62 50 72 Q86 62 84 16" fill="none" stroke="#C9B6C0" stroke-width="2.4"/>` +
+        (() => { let s = ""; for (let i = 0; i <= 12; i++) { const t = i / 12, x = (1 - t) * (1 - t) * 16 + 2 * (1 - t) * t * 50 + t * t * 84, y0 = (1 - t) * (1 - t) * 16 + 2 * (1 - t) * t * 104 + t * t * 16; s += `<circle cx="${x.toFixed(1)}" cy="${(y0 * 0.95 - 1).toFixed(1)}" r="4.6" fill="#fff" ${st(2.6)}/>`; } return s; })() +
+        `<path d="M50 70 L62 82 L50 96 L38 82 Z" fill="#FF9EC0" ${st(3.4)}/>` + shine(46, 80, -40, 0.6),
+      "パイナップル": `<path d="M50 34 L40 8 L48 20 L50 4 L52 20 L60 8 Z" fill="#8FCB78" ${st(3.4)}/><path d="M50 34 L30 16 L42 30 Z M50 34 L70 16 L58 30 Z" fill="#8FCB78" ${st(3.4)}/><ellipse cx="50" cy="62" rx="26" ry="30" fill="#FFD25A" ${st()}/>` +
+        `<path d="M30 46 L66 84 M38 38 L74 74 M26 62 L54 90 M70 46 L34 84 M62 38 L26 74 M74 62 L46 90" fill="none" stroke="#E0A23A" stroke-width="2.4"/>` + face(50, 60, 0.7),
+      "ホットドッグ": `<path d="M10 54 Q8 74 30 78 H70 Q92 74 90 54 Z" fill="#F6C46A" ${st()}/><path d="M12 50 Q14 38 30 40 H70 Q86 38 88 50 Q90 60 76 60 H24 Q10 60 12 50 Z" fill="#E8634A" ${st()}/>` +
+        `<path d="M22 50 q6 -6 12 0 t12 0 t12 0 t12 0 t8 0" fill="none" stroke="#FFD84D" stroke-width="4" stroke-linecap="round"/><path d="M14 58 Q12 66 30 66 H70 Q88 66 86 58" fill="#F6C46A" ${st()}/>` + face(50, 74, 0.55),
+      "プラスチック": `<rect x="42" y="8" width="16" height="10" rx="3" fill="#FF7FA8" ${st(4)}/><path d="M44 18 H56 V24 Q70 30 70 46 V84 Q70 92 62 92 H38 Q30 92 30 84 V46 Q30 30 44 24 Z" fill="#DDF1FF" fill-opacity=".9" ${st()}/>` +
+        `<rect x="30" y="50" width="40" height="18" fill="#AED8FF" ${st(3)}/><path d="M42 59 l4 -5 l4 5 m-8 0 h8" fill="none" stroke="#fff" stroke-width="2.4"/>` + shine(40, 36, -60, 0.8) +
+        `<path d="M76 56 H92 L88 90 H80 Z" fill="#FFE1EC" fill-opacity=".9" ${st(3.4)}/><path d="M86 56 L90 40" ${st(3)}/>`,
+      "ノート": `<rect x="22" y="10" width="62" height="80" rx="6" fill="#B9E6A8" ${st()}/><rect x="36" y="22" width="38" height="18" rx="3" fill="#fff" ${st(3)}/><path d="M42 31 H68" stroke="#C9B6C0" stroke-width="3" stroke-linecap="round"/>` +
+        [20, 32, 44, 56, 68, 80].map((y) => `<path d="M16 ${y} H28" stroke="${O}" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="${y}" r="2.6" fill="#fff" ${st(2)}/>`).join("") + face(56, 62, 0.6),
+      "メニュー": `<path d="M18 12 H74 Q80 12 80 18 V88 H24 Q18 88 18 82 Z" fill="#FFF5E4" ${st()}/><rect x="26" y="18" width="46" height="16" rx="3" fill="#FF9EC0" ${st(3)}/><text x="49" y="31" font-size="11" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" fill="#fff">MENU</text>` +
+        [44, 56, 68, 80].map((y) => `<circle cx="30" cy="${y}" r="2.6" fill="#FFB347"/><path d="M36 ${y} H58" stroke="#C9B6C0" stroke-width="3" stroke-linecap="round"/><path d="M64 ${y} H70" stroke="#FF7FA8" stroke-width="3" stroke-linecap="round"/>`).join("") +
+        bar("M88 30 V90", "#C9B6C0", 3) + `<path d="M84 14 V28 Q84 32 88 32 Q92 32 92 28 V14 M88 14 V26" fill="none" ${st(3)}/>`
+    });
+    // ---- вывески на разных языках (упражнение «えらびましょう») ----
+    const TX = (x, y, s, t, c = O, w = 900) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" font-family="system-ui,-apple-system,'PingFang SC','Apple SD Gothic Neo',sans-serif" font-weight="${w}" fill="${c}">${t}</text>`;
+    Object.assign(I, {
+      "s:cn": `<rect x="6" y="14" width="88" height="72" rx="10" fill="#fff" ${st()}/>` + TX(50, 38, 15, "优先座位", "#3E3A4A") +
+        `<rect x="18" y="48" width="64" height="30" rx="4" fill="#FFE1EC" ${st(3)}/>` + [32, 50, 68].map((x) => `<circle cx="${x}" cy="56" r="3.4" fill="${O}"/><path d="M${x} 60 V68 H${x + 6} V74 M${x - 5} 66 V72 H${x + 2}" fill="none" ${st(2.6)}/>`).join(""),
+      "s:kr": `<rect x="6" y="14" width="88" height="72" rx="8" fill="#3E3A4A" ${st()}/>` + TX(32, 40, 13, "10:20", "#FFD27A") + TX(70, 40, 14, "서울", "#fff") + TX(32, 64, 13, "10:30", "#FFD27A") + TX(70, 64, 14, "부산", "#fff") +
+        `<path d="M14 49 H86" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>`,
+      "s:fr": `<rect x="6" y="8" width="88" height="84" rx="12" fill="#E8D7C6"/>` + [24, 40, 56, 72].map((y) => `<path d="M6 ${y} H94" stroke="#D2BCA8" stroke-width="2"/>`).join("") + bar("M50 20 V92", "#8B8094", 3) +
+        `<path d="M14 24 H80 L88 32 L80 40 H14 Z" fill="#3E4A6E" ${st(3.4)}/>` + TX(48, 36, 11, "Rue de Paris", "#fff", 800) + `<path d="M20 50 H86 V66 H20 L12 58 Z" fill="#3E4A6E" ${st(3.4)}/>` + TX(54, 62, 11, "← Sortie", "#fff", 800) + `<rect x="6" y="8" width="88" height="84" rx="12" fill="none" ${st()}/>`,
+      "s:de": `<rect x="18" y="8" width="64" height="84" rx="6" fill="#fff" ${st()}/><circle cx="50" cy="36" r="20" fill="#fff" stroke="#FF5C6C" stroke-width="6"/>` +
+        `<g fill="#3E3A4A"><ellipse cx="47" cy="38" rx="10" ry="5.5"/><circle cx="58.5" cy="31.5" r="5"/><path d="M60 28 L66 31 L61 34 Z"/><path d="M55 27 L54 35 L51 30 Z"/><rect x="39" y="40" width="3" height="9" rx="1.5"/><rect x="44" y="41" width="3" height="8" rx="1.5"/><rect x="50" y="41" width="3" height="8" rx="1.5"/><rect x="54" y="40" width="3" height="9" rx="1.5"/><path d="M38 36 Q32 32 33 26" fill="none" stroke="#3E3A4A" stroke-width="2.6" stroke-linecap="round"/></g><path d="M36 22 L64 50" stroke="#FF5C6C" stroke-width="6"/>` + TX(50, 70, 11, "Für Hunde", "#3E3A4A") + TX(50, 84, 11, "verboten!", "#3E3A4A"),
+      "s:en": `<rect x="8" y="24" width="84" height="52" rx="8" fill="#3FA86B" ${st()}/>` + TX(50, 60, 24, "EXIT", "#fff"),
+      "s:es": `<rect x="8" y="16" width="84" height="68" rx="10" fill="#FFF5E4" ${st()}/><rect x="8" y="16" width="84" height="20" rx="10" fill="#FF9E6B" ${st(4)}/>` + TX(50, 31, 12, "CAFÉ", "#fff") + TX(50, 56, 14, "¡Hola!", "#E8454F") + TX(50, 74, 11, "Menú del día", "#3E3A4A", 800),
+      "s:ru": `<rect x="8" y="24" width="84" height="52" rx="8" fill="#4A7FD8" ${st()}/>` + TX(50, 58, 18, "ВЫХОД", "#fff") + `<path d="M8 66 H92" stroke="#fff" stroke-opacity=".3" stroke-width="2"/>`
+    });
+    // ---- герои «どうぞ よろしく» и чтения Genki (ключ "p:id") ----
+    const bald = (cx, cy, r, o) => person(cx, cy, r, Object.assign({ hair: "#FFE6D4" }, o)) + `<path d="M${cx - r * 1.02} ${cy - r * 0.1} Q${cx - r * 1.1} ${cy - r * 0.5} ${cx - r * 0.8} ${cy - r * 0.6} M${cx + r * 1.02} ${cy - r * 0.1} Q${cx + r * 1.1} ${cy - r * 0.5} ${cx + r * 0.8} ${cy - r * 0.6}" fill="none" stroke="#C9BFC6" stroke-width="${r / 5}" stroke-linecap="round"/>`;
+    const bob = (cx, cy, r, c) => `<path d="M${cx - r * 1.15} ${cy + r * 0.7} Q${cx - r * 1.3} ${cy - r * 1.2} ${cx} ${cy - r * 1.18} Q${cx + r * 1.3} ${cy - r * 1.2} ${cx + r * 1.15} ${cy + r * 0.7} Z" fill="${c}" ${st(4)}/>`;
+    const bangs = (cx, cy, r, c) => `<path d="M${cx - r * 1.02} ${cy} Q${cx - r} ${cy - r * 1.12} ${cx} ${cy - r * 1.12} Q${cx + r} ${cy - r * 1.12} ${cx + r * 1.02} ${cy} L${cx + r * 0.9} ${cy - r * 0.32} H${cx - r * 0.9} Z" fill="${c}" ${st(4)}/>`;
+    const wavy = (cx, cy, r, c) => `<path d="M${cx - r * 1.05} ${cy - r * 0.2} Q${cx - r * 1.6} ${cy + r * 0.6} ${cx - r * 1.2} ${cy + r * 1.1} Q${cx - r * 1.5} ${cy + r * 1.5} ${cx - r * 0.9} ${cy + r * 1.8} H${cx + r * 0.9} Q${cx + r * 1.5} ${cy + r * 1.5} ${cx + r * 1.2} ${cy + r * 1.1} Q${cx + r * 1.6} ${cy + r * 0.6} ${cx + r * 1.05} ${cy - r * 0.2} Z" fill="${c}" ${st()}/>`;
+    const spiky = (cx, cy, r, c) => `<path d="M${cx - r * 0.9} ${cy - r * 0.7} l${r * 0.1} ${-r * 0.5} l${r * 0.3} ${r * 0.3} l${r * 0.2} ${-r * 0.5} l${r * 0.3} ${r * 0.4} l${r * 0.3} ${-r * 0.5} l${r * 0.25} ${r * 0.45} l${r * 0.3} ${-r * 0.4} l${r * 0.05} ${r * 0.6}" fill="${c}" ${st(3)}/>`;
+    const KIM = { hair: "#2E2630", shirt: "#B48ED8", collar: "#fff" }, KARA = { hair: "#5E3B2A", long: true, shirt: "#C9B6C0" }, YAN = { shirt: "#fff", collar: "#E4D6DD" },
+      TANAKA = { hair: "#2E2630", shirt: "#3E4A6E", collar: "#fff", tie: "#FF7FA8" }, NODA = { hair: "#C9C2CC", shirt: "#fff", collar: "#AED8FF" };
+    const kim = (cx, cy, r) => bob(cx, cy, r, KIM.hair) + person(cx, cy, r, KIM);
+    const kara = (cx, cy, r) => wavy(cx, cy, r, KARA.hair) + person(cx, cy, r, KARA);
+    const yan = (cx, cy, r) => bald(cx, cy, r, YAN);
+    const tanaka = (cx, cy, r) => person(cx, cy, r, TANAKA);
+    const noda = (cx, cy, r) => person(cx, cy, r, NODA) + glasses(cx, cy, r);
+    Object.assign(I, {
+      "p:kim": portrait("#F1E6FF", kim(50, 42, 24)),
+      "p:kara": portrait("#FFE8EC", kara(50, 42, 24)),
+      "p:yan": portrait("#FFF3D6", yan(50, 42, 24)),
+      "p:tanaka": portrait("#E3F0FF", tanaka(50, 42, 24)),
+      "p:noda": portrait("#E8F6E2", noda(50, 42, 24)),
+      "p:mai": portrait("#FFE8D6", person(50, 42, 24, { long: true, hair: "#3E2A2A", shirt: "#5E6FA8", collar: "#fff" })),
+      "p:ryo": portrait("#E3F0FF", spiky(50, 42, 24, "#2E2630") + person(50, 42, 24, { hair: "#2E2630", shirt: "#FFE27A" })),
+      "p:yuto": portrait("#EDE6FF", person(50, 42, 24, { hair: "#2E2630", shirt: "#8FC9A8", collar: "#fff" }) + glasses(50, 42, 24)),
+      "p:hiromi": portrait("#FFE1EC", person(50, 42, 24, { long: true, hair: "#2E2630", shirt: "#fff" }) + bangs(50, 42, 24, "#2E2630") + ribbon(50 + 24 * 0.85, 42 - 24 * 0.7, "#FF7FA8", 0.9)),
+      "p:makoto": portrait("#E8F6E2", person(50, 42, 24, { hair: "#5E3B2A", shirt: "#E8B07A", collar: "#fff" })),
+      "p:aoi": portrait("#FFF3D6", person(50, 42, 24, { long: true, hair: "#4A3530", shirt: "#AED8FF", collar: "#fff" })),
+      "マレーシアじん": bald(42, 40, 21, YAN) + bar("M76 88 V34", "#E8B07A", 3) + flag("my", 77, 32, 0.3, 9) + `<ellipse cx="76" cy="72" rx="6" ry="6.5" fill="${SK}" ${st(3.4)}/>`
+    });
+    // ---- фразы урока: どうぞ よろしく, おくには？, おしごとは？ ----
+    const heart = (x, y, k = 1, c = "#FF7FA8") => `<path d="M${x} ${y + 6 * k} C${x - 12 * k} ${y - 2 * k} ${x - 8 * k} ${y - 12 * k} ${x} ${y - 6 * k} C${x + 8 * k} ${y - 12 * k} ${x + 12 * k} ${y - 2 * k} ${x} ${y + 6 * k} Z" fill="${c}" ${st(2.6)}/>`;
+    const fr = (bg, inner) => `<rect x="6" y="8" width="88" height="84" rx="16" fill="${bg}"/>` + inner + `<rect x="6" y="8" width="88" height="84" rx="16" fill="none" ${st()}/>`;
+    const think = (x, y, inner, c = "#fff") => `<circle cx="${x - 22}" cy="${y + 26}" r="2.6" fill="${c}" ${st(2)}/><circle cx="${x - 16}" cy="${y + 19}" r="3.6" fill="${c}" ${st(2.4)}/><circle cx="${x}" cy="${y}" r="15" fill="${c}" ${st(3.4)}/>` + inner;
+    Object.assign(I, {
+      "どうぞ よろしく": fr("#FFE8F0", kim(28, 42, 14) + kara(72, 42, 14) + bar("M30 80 Q40 70 50 70", SK, 7) + bar("M70 80 Q60 70 50 70", SK, 7) + `<circle cx="50" cy="70" r="6" fill="${SK}" ${st(3)}/>` +
+        spark(50, 24, 7) + spark(16, 18, 4, "#FFB0CD") + spark(84, 18, 4, "#9A7BFF") + heart(50, 50, 0.5)),
+      "おくには？": fr("#EAF4FF", person(34, 54, 16, NODA) + glasses(34, 54, 16) + think(70, 30, `<circle cx="70" cy="30" r="10" fill="#AED8FF" ${st(2.4)}/><path d="M64 26 q4 -4 7 0 q3 4 -1 7 M73 22 q4 2 3 6" fill="none" stroke="#5FAE58" stroke-width="2.6" stroke-linecap="round"/>`) +
+        `<text x="86" y="62" font-size="18" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" fill="#FF7FA8">?</text>`),
+      "おしごとは？": fr("#F1ECFF", kim(34, 54, 16) + think(70, 30, `<rect x="61" y="26" width="18" height="12" rx="2" fill="#C98E5A" ${st(2.2)}/><path d="M66 26 V23 H74 V26" fill="none" ${st(2)}/>`) +
+        `<text x="86" y="62" font-size="18" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" fill="#FF7FA8">?</text>`)
+    });
   }
   return { get: (w) => I[w], has: (w) => !!I[w], all: () => Object.keys(I) };
 })();
@@ -2719,7 +2927,59 @@ const VOCAB_WORDS = [
   { w: "せんこう", cyr: "сэнко:", lat: "senkoo", ru: "специальность (в вузе)", mn: "Мэри: «*せんこう* は にほんご です» — «моя специальность — японский».", trap: "Долгое «о:» пишется через う: せんこう, а не せんこお." },
   { w: "なんねんせい", cyr: "наннэнсэ:", lat: "nannensee", ru: "на каком курсе? в каком классе?", mn: "*なん* — «что, сколько», *ねんせい* — курс. Отвечают числом: よねんせい — четвёртый курс.", trap: "ん здесь дважды: なん・ねん・せい. А долгое «э:» — через い." },
   { w: "なんさい", cyr: "нансай", lat: "nansai", ru: "сколько лет?", mn: "*なん* — «сколько», *さい* — лет. Отвечают: じゅうきゅうさい です — 19 лет." },
-  { w: "はたち", cyr: "хатати", lat: "hatachi", ru: "двадцать лет", mn: "20 лет — особый возраст: в Японии это совершеннолетие. Поэтому и слово особое — *はたち*, а не «にじゅっさい»." }
+  { w: "はたち", cyr: "хатати", lat: "hatachi", ru: "двадцать лет", mn: "20 лет — особый возраст: в Японии это совершеннолетие. Поэтому и слово особое — *はたち*, а не «にじゅっさい»." },
+  // ---- урок «どうぞ よろしく»: языки ----
+  { w: "えいご", cyr: "э:го", lat: "eego", ru: "английский язык", mn: "*えい* — от «Англия» (えいこく), *ご* — язык. Английский — «*э:го*».", trap: "Долгое «э:» пишется через い: えいご, а не ええご." },
+  { w: "ちゅうごくご", cyr: "тю:гокуго", lat: "chuugokugo", ru: "китайский язык", mn: "*ちゅうごく* — Китай, «срединная страна», + *ご* — язык.", trap: "ちゅ — с маленькой ゅ, а долгое «ю:» — через う: ちゅ・う・ご・く・ご." },
+  { w: "かんこくご", cyr: "канкокуго", lat: "kankokugo", ru: "корейский язык", mn: "*かんこく* — Корея + *ご*. Кто かんこくじん, тот говорит на かんこくご." },
+  { w: "フランスご", cyr: "фурансуго", lat: "furansugo", ru: "французский язык", mn: "*フランス* катаканой + *ご* хираганой. Кара из учебника: フランスご が できます.", trap: "Страна — катаканой, а ご — хираганой: フランスご." },
+  { w: "ドイツご", cyr: "доицуго", lat: "doitsugo", ru: "немецкий язык", mn: "Германия по-японски — *ドイツ* (от «*Deutsch*»). + ご — немецкий язык.", trap: "ツ «цу» — не シ «си»: у ツ капли сверху, черта идёт сверху вниз. ドイシご — ошибка." },
+  { w: "スペインご", cyr: "супэинго", lat: "supeingo", ru: "испанский язык", mn: "*スペイン* — Испания, почти как по-русски. + ご — испанский." },
+  { w: "アラビアご", cyr: "арабиаго", lat: "arabiago", ru: "арабский язык", mn: "*アラビア* — Аравия. Арабский язык — «*арабиа-го*»." },
+  { w: "ロシアご", cyr: "росиаго", lat: "roshiago", ru: "русский язык", mn: "Твой язык! *ロシア* + *ご*: ロシアご が できます.", trap: "シ — не ツ: ロツアご — ошибка." },
+  { w: "なにご", cyr: "наниго", lat: "nanigo", ru: "какой язык?", mn: "*なに* — «что» + *ご* — язык: «что за язык?». なにご が できますか — на каких языках ты говоришь?", trap: "Здесь なに, а не なん: なにご." },
+  // ---- урок «どうぞ よろしく»: страны ----
+  { w: "くに", cyr: "куни", lat: "kuni", ru: "страна", mn: "«*Куни*» — страна. Вежливо о чужой стране — おくに: おくには？ — «откуда вы?»." },
+  { w: "ちゅうごく", cyr: "тю:гоку", lat: "Chuugoku", ru: "Китай", mn: "«*Срединная страна*» — так Китай называет себя сам. *ちゅう* — середина.", trap: "ちゅ — с маленькой ゅ, «ю:» — через う: ちゅうごく." },
+  { w: "ちゅうごくじん", cyr: "тю:гокудзин", lat: "chuugokujin", ru: "китаец, китаянка", mn: "*ちゅうごく* + *じん*. В учебнике Ян — не ちゅうごくじん, а マレーシアじん!" },
+  { w: "マレーシア", cyr: "марэ:сиа", lat: "Mareeshia", ru: "Малайзия", mn: "Почти как по-английски — «*Malaysia*». Столица — クアラルンプール.", trap: "シ — не ツ, а ー тянет «э:»: マ・レ・ー・シ・ア." },
+  { w: "マレーシアじん", cyr: "марэ:сиадзин", lat: "mareeshiajin", ru: "малайзиец, малайзийка", mn: "Так о себе скажет Ян из учебника: マレーシアじん です." },
+  { w: "フランス", cyr: "фурансу", lat: "Furansu", ru: "Франция", mn: "Почти как по-русски — *фурансу*. Кара: «おくには？» — «フランス です»." },
+  { w: "ドイツ", cyr: "доицу", lat: "Doitsu", ru: "Германия", mn: "Не «Германия», а *ドイツ* — от немецкого «*Deutsch*land».", trap: "ツ — не シ: ドイシ — ошибка." },
+  // ---- урок «どうぞ よろしく»: работа и учёба ----
+  { w: "しごと", cyr: "сигото", lat: "shigoto", ru: "работа", mn: "«*Си-го-то*» — три слога, как три смены на работе. Вежливо о чужой работе — おしごと." },
+  { w: "かいしゃいん", cyr: "кайсяин", lat: "kaishain", ru: "сотрудник компании, офисный работник", mn: "*かいしゃ* — компания, *いん* — сотрудник (как в ぎんこういん). Танака-сан — かいしゃいん.", trap: "しゃ — с маленькой ゃ: か・い・しゃ・い・ん. С большой や вышло бы かいしやいん." },
+  { w: "だいがくいんせい", cyr: "дайгакуинсэ:", lat: "daigakuinsee", ru: "магистрант, аспирант", mn: "*だいがくいん* — учёба после университета (магистратура) + *せい* — учащийся. Като Юто — だいがくいんせい.", trap: "Не путай: だいがくせい — студент, だいがく*いん*せい — магистрант." },
+  { w: "こうこう", cyr: "ко:ко:", lat: "kookoo", ru: "старшая школа", mn: "Два «*ко:*» — как два звонка на урок. こうこう の さんねんせい — третий, выпускной класс.", trap: "Оба «о:» — через う: こ・う・こ・う." },
+  { w: "れきし", cyr: "рэкиси", lat: "rekishi", ru: "история (наука)", mn: "*Рэки* — реки времени текут, а история их помнит: «*рэкиси*». Харада: せんこう は れきし です." },
+  { w: "けいざい", cyr: "кэ:дзай", lat: "keezai", ru: "экономика", mn: "*Кэ:ш* взял *в займы* — это экономика: «*кэ:дзай*». Специальность Като.", trap: "Долгое «э:» — через い: けいざい, а не けえざい. ざ — с тэнтэн." },
+  { w: "なまえ", cyr: "намаэ", lat: "namae", ru: "имя", mn: "«*На, мае*» — вот моё имя! わたし の なまえ は … です — «меня зовут …»." },
+  { w: "すこし", cyr: "сукоси", lat: "sukoshi", ru: "немного, чуть-чуть", mn: "— *Ско*лько? — *Сукоси*, немножко. はい、すこし できます — «да, немного умею»." },
+  // ---- катакана: тэнтэн и мару (листок «カタカナ練習4») ----
+  { w: "ラジオ", cyr: "радзио", lat: "rajio", ru: "радио", mn: "Как по-русски — *радио*. ジ — это シ с тэнтэн: «дзи».", trap: "ジ — シ с тэнтэн (капли слева, черта снизу вверх). ヂ здесь не пишут." },
+  { w: "ズボン", cyr: "дзубон", lat: "zubon", ru: "брюки", mn: "Слово пришло из французского «jupon» — «*дзубон*»: брюки.", trap: "В конце ン, а не ソ: у ン черта идёт снизу вверх. ズボソ — ошибка." },
+  { w: "ピアノ", cyr: "пиано", lat: "piano", ru: "пианино", mn: "Как по-русски — *пиано*. ピ — ヒ с кружком (мару): «пи».", trap: "ピ (кружок, «пи») и ビ (тэнтэн, «би») — разные знаки! Здесь кружок." },
+  { w: "パンダ", cyr: "панда", lat: "panda", ru: "панда", mn: "Как по-русски — *панда*. パ — с кружком, ダ — с тэнтэн.", trap: "パ — кружок («п»), ダ — тэнтэн («д»). バンダ, パンタ — ошибки." },
+  { w: "ボクシング", cyr: "бокусингу", lat: "bokushingu", ru: "бокс", mn: "От английского «boxing»: *бо-ку-син-гу*.", trap: "シ — не ツ, ン — не ソ, а グ — с тэнтэн: ボ・ク・シ・ン・グ. ボクツング — ошибка." },
+  { w: "ブラウス", cyr: "бураусу", lat: "burausu", ru: "блузка", mn: "От английского «blouse»: *бу-ра-у-су*. ブ — フ с тэнтэн." },
+  { w: "ゴリラ", cyr: "горира", lat: "gorira", ru: "горилла", mn: "Почти как по-русски — *горира*: «л» в японском нет, вместо неё «р»." },
+  { w: "ハイビスカス", cyr: "хайбисукасу", lat: "haibisukasu", ru: "гибискус (цветок)", mn: "От «hibiscus»: *хай-би-су-ка-су*. ビ — ヒ с тэнтэн.", trap: "ビ «би» — с тэнтэн, а не с кружком: ハイピスカス — ошибка." },
+  { w: "アスパラガス", cyr: "асупарагасу", lat: "asuparagasu", ru: "спаржа", mn: "От «asparagus»: *а-су-па-ра-га-су*. パ — кружок, ガ — тэнтэн." },
+  { w: "ペン", cyr: "пэн", lat: "pen", ru: "ручка", mn: "От английского «pen» — *пэн*. ペ — ヘ с кружком." },
+  { w: "ジーンズ", cyr: "дзи:ндзу", lat: "jiinzu", ru: "джинсы", mn: "От «jeans»: *дзи:-н-дзу*. Две «дз» — ジ и ズ.", trap: "ン — не ソ: ジーソズ — ошибка. ー тянет «и:»." },
+  // ---- катакана: маленькая ッ и ー (листок «カタカナ練習5») ----
+  { w: "マッチ", cyr: "матти", lat: "matchi", ru: "спички", mn: "От «match»: *мат-ти*. ッ — короткая пауза перед チ.", trap: "ッ — маленькая, внизу клетки: マッチ. С большой ツ вышло бы マツチ «мацути»." },
+  { w: "ヨット", cyr: "ётто", lat: "yotto", ru: "яхта", mn: "От «yacht»: *ёт-то*." },
+  { w: "ベッド", cyr: "бэддо", lat: "beddo", ru: "кровать", mn: "От «bed»: *бэд-до*. ベ и ド — с тэнтэн." },
+  { w: "キッチン", cyr: "киттин", lat: "kitchin", ru: "кухня", mn: "От «kitchen»: *кит-тин*.", trap: "В конце ン, а не ソ: キッチソ — ошибка. У ン черта идёт снизу вверх." },
+  { w: "ロボット", cyr: "роботто", lat: "robotto", ru: "робот", mn: "От «robot»: *ро-бот-то*.", trap: "ロ — квадрат, не コ: コボット — ошибка." },
+  { w: "クレジット", cyr: "курэдзитто", lat: "kurejitto", ru: "кредит (クレジットカード — кредитка)", mn: "От «credit»: *ку-рэ-дзит-то*." },
+  { w: "ネックレス", cyr: "нэккурэсу", lat: "nekkuresu", ru: "ожерелье", mn: "От «necklace»: *нэк-ку-рэ-су*.", trap: "ッ перед ク: ネックレス. ネクレス — ошибка." },
+  { w: "パイナップル", cyr: "пайнаппуру", lat: "painappuru", ru: "ананас", mn: "От «pineapple»: *пай-нап-пу-ру*.", trap: "ッ стоит перед プ: パイナップル. Без プ (パイナッル) или без ッ (パイナプル) — ошибка." },
+  { w: "ホットドッグ", cyr: "хоттодоггу", lat: "hottodoggu", ru: "хот-дог", mn: "От «hot dog»: *хот-то дог-гу*. Две маленькие ッ!", trap: "Две ッ: ホッ・ト・ドッ・グ. В конце グ с тэнтэн, а не ク: ホットドック — ошибка." },
+  { w: "プラスチック", cyr: "пурасутикку", lat: "purasuchikku", ru: "пластмасса, пластик", mn: "От «plastic»: *пу-ра-су-тик-ку*.", trap: "ッ перед ク: プラスチック. プラスチク — ошибка." },
+  { w: "ノート", cyr: "но:то", lat: "nooto", ru: "тетрадь", mn: "От «note(book)»: *но:-то*. ー тянет «о:»." },
+  { w: "メニュー", cyr: "мэню:", lat: "menyuu", ru: "меню", mn: "Как по-русски — *мэню:*. ニュ — ニ + маленькая ュ.", trap: "ュ — маленькая, а в конце ー: メ・ニュ・ー. メニユー — ошибка." }
 ];
 // Темы (раздел «Слова»): каждое слово — ровно в одной теме; новые слова добавляются в VOCAB_WORDS и сюда
 const VOCAB_CATS = [
@@ -2728,11 +2988,14 @@ const VOCAB_CATS = [
   { id: "japan", title: "Япония", jp: "にほん", icon: "ふじさん", words: ["ふじさん", "とうきょう", "てんぷら", "にほんご"] },
   { id: "food", title: "Еда", jp: "たべもの", icon: "おちゃ", words: ["おちゃ", "やさい", "さかな", "たまご"] },
   { id: "home", title: "Дом и вещи", jp: "いえ の もの", icon: "まど", words: ["まど", "いす", "つくえ", "とけい", "ざっし"] },
-  { id: "people", title: "Люди", jp: "ひと", icon: "かのじょ", words: ["わたし", "わたくし", "あなた", "かれ", "かのじょ", "あのひと", "あのかた", "だれ", "かぞく"] },
-  { id: "jobs", title: "Профессии и учёба", jp: "しごと と がっこう", icon: "いしゃ", words: ["いしゃ", "きょうし", "しゅふ", "べんごし", "ぎんこういん", "がくせい", "だいがくせい", "こうこうせい", "せんぱい", "こうはい"] },
-  { id: "countries", title: "Страны и национальности", jp: "くに と ひと", icon: "にほん", words: ["にほん", "にほんじん", "かんこく", "かんこくじん", "アメリカ", "アメリカじん", "イギリス", "イギリスじん", "ロシア", "ロシアじん"] },
-  { id: "uni", title: "Университет и возраст", jp: "だいがく", icon: "りゅうがくせい", words: ["だいがく", "りゅうがくせい", "せんせい", "せんこう", "なんねんせい", "なんさい", "はたち"] },
-  { id: "short", title: "Короткие слова", jp: "みじかい ことば", icon: "ええ", words: ["さん", "ええ", "そう"] }
+  { id: "people", title: "Люди", jp: "ひと", icon: "かのじょ", words: ["わたし", "わたくし", "あなた", "かれ", "かのじょ", "あのひと", "あのかた", "だれ", "なまえ", "かぞく"] },
+  { id: "jobs", title: "Профессии и учёба", jp: "しごと と がっこう", icon: "いしゃ", words: ["いしゃ", "きょうし", "しゅふ", "べんごし", "ぎんこういん", "かいしゃいん", "しごと", "がくせい", "だいがくせい", "だいがくいんせい", "こうこうせい", "せんぱい", "こうはい"] },
+  { id: "countries", title: "Страны и национальности", jp: "くに と ひと", icon: "にほん", words: ["にほん", "にほんじん", "かんこく", "かんこくじん", "アメリカ", "アメリカじん", "イギリス", "イギリスじん", "ロシア", "ロシアじん", "ちゅうごく", "ちゅうごくじん", "マレーシア", "マレーシアじん", "フランス", "ドイツ", "くに"] },
+  { id: "langs", title: "Языки", jp: "ことば", icon: "えいご", words: ["えいご", "ちゅうごくご", "かんこくご", "フランスご", "ドイツご", "スペインご", "アラビアご", "ロシアご", "なにご"] },
+  { id: "uni", title: "Университет и возраст", jp: "だいがく", icon: "りゅうがくせい", words: ["だいがく", "りゅうがくせい", "せんせい", "せんこう", "れきし", "けいざい", "こうこう", "なんねんせい", "なんさい", "はたち"] },
+  { id: "short", title: "Короткие слова", jp: "みじかい ことば", icon: "ええ", words: ["さん", "ええ", "そう", "すこし"] },
+  { id: "kdaku", title: "Катакана: ゛ и ゜", jp: "てんてん と まる", icon: "パンダ", words: ["ラジオ", "ズボン", "ピアノ", "パンダ", "ボクシング", "ブラウス", "ゴリラ", "ハイビスカス", "アスパラガス", "ペン", "ジーンズ"] },
+  { id: "ktsu", title: "Катакана: ッ и ー", jp: "ちいさい ツ と ー", icon: "ロボット", words: ["マッチ", "ヨット", "ベッド", "キッチン", "ロボット", "クレジット", "ネックレス", "パイナップル", "ホットドッグ", "プラスチック", "ノート", "メニュー"] }
 ];
 const VOCAB_SETS = VOCAB_CATS.map((c) => Object.assign({}, c, { words: c.words.map((w) => VOCAB_WORDS.find((x) => x.w === w)) }));
 const VOCAB_ALL = VOCAB_SETS.flatMap((x) => x.words);
@@ -2742,7 +3005,15 @@ const vCatOf = (w) => (VOCAB_SETS.find((st) => st.words.some((x) => x.w === w)) 
 // Неверные написания: сначала ловушки из учебника, потом похожие знаки, тэнтэн, маленькие/большие, перестановки
 const VOCAB_TRAPS = { "いしゃ": ["いしや", "いしゅ", "いさ"], "きょうし": ["きようし", "きょし", "きょおし"], "しゅふ": ["しゆふ", "しょふ", "すふ"], "がくせい": ["がくせえ", "がくせ", "かくせい"], "こうこうせい": ["こおこうせい", "こうこせい", "こうこうせえ"], "ええ": ["えい", "え", "いい"], "そう": ["そお", "そ", "さう"], "かのじょ": ["かのじよ", "かのしょ", "かのじゅ"], "とけい": ["とけえ", "ときい", "とけ"], "とうきょう": ["ときょう", "とうきよう", "とおきょう"], "おちゃ": ["おちや", "おちょ", "おしゃ"], "ざっし": ["ざつし", "さっし", "ざし"],
   "りゅうがくせい": ["りゆうがくせい", "りゅがくせい", "りゅうがくせえ"], "せんせい": ["せんせえ", "せんせ", "ぜんせい"], "せんこう": ["せんこお", "せんこ", "ぜんこう"],
-  "なんねんせい": ["なねんせい", "なんねんせえ", "なんねせい"], "アメリカじん": ["アメリカしん", "アメリカぢん", "あめりかじん"], "ロシア": ["ロツア", "ロシマ", "コシア"] };
+  "なんねんせい": ["なねんせい", "なんねんせえ", "なんねせい"], "アメリカじん": ["アメリカしん", "アメリカぢん", "あめりかじん"], "ロシア": ["ロツア", "ロシマ", "コシア"],
+  "えいご": ["ええご", "えご", "えいこ"], "ちゅうごくご": ["ちゅごくご", "ちゆうごくご", "ちゅうこくご"], "ちゅうごく": ["ちゅごく", "ちゆうごく", "ちゅうこく"], "ドイツご": ["ドイシご", "トイツご", "ドイツこ"], "ドイツ": ["ドイシ", "トイツ", "ドイソ"],
+  "ロシアご": ["ロツアご", "ロシアこ", "コシアご"], "なにご": ["なんご", "なにこ", "なにごう"], "マレーシア": ["マレシア", "マレーツア", "マレーシマ"], "フランスご": ["フランスこ", "ふらんすご", "フラソスご"],
+  "かいしゃいん": ["かいしやいん", "かいしゅいん", "がいしゃいん"], "だいがくいんせい": ["だいがくいんせ", "だいがくいんせえ", "だいかくいんせい"], "こうこう": ["こおこう", "こうこ", "ごうこう"], "けいざい": ["けえざい", "けいさい", "けざい"],
+  "ラジオ": ["ラシオ", "ラヂオ", "ラジヲ"], "ズボン": ["ズボソ", "スボン", "ズポン"], "ピアノ": ["ビアノ", "ピアメ", "ヒアノ"], "パンダ": ["バンダ", "パンタ", "パソダ"], "ボクシング": ["ボクツング", "ボクシンク", "ボクシソグ"],
+  "ハイビスカス": ["ハイピスカス", "ハイビスガス", "ハイヒスカス"], "アスパラガス": ["アスバラガス", "アスパラカス", "アスパラガズ"], "ジーンズ": ["ジーソズ", "ジンズ", "シーンズ"], "ペン": ["ベン", "ペソ", "ヘン"],
+  "マッチ": ["マツチ", "マチ", "マッテ"], "キッチン": ["キッチソ", "キチン", "キツチン"], "ロボット": ["コボット", "ロボト", "ロボツト"], "ネックレス": ["ネクレス", "ネックレヌ", "ネツクレス"],
+  "パイナップル": ["パイナッル", "パイナプル", "バイナップル"], "ホットドッグ": ["ホットドック", "ホッドドッグ", "ホトドッグ"], "プラスチック": ["プラスチク", "ブラスチック", "プラスチッグ"], "メニュー": ["メニユー", "メニュ", "メヌュー"],
+  "クレジット": ["クレシット", "クレジト", "グレジット"], "ノート": ["ノト", "ノーオ", "メート"], "ベッド": ["ベド", "ベット", "ヘッド"], "ヨット": ["ヨト", "ヨツト", "ヨッド"] };
 // Грамматика из учебника (вкладка «Слова» → «Грамматика»). g — форма, ru — значение, pat — схема и её перевод, about — правило,
 // ex — примеры: в s форма взята в [скобки] (в задании «вставь» там пропуск), q — вопрос собеседника перед ответом, r — как читается.
 // fam — с чем путают (неверные варианты — из той же семьи), same — равнозначная форма (её в неверные варианты не берём)
@@ -2759,13 +3030,13 @@ const GRAMMAR = [
     ex: [{ s: "わたし は いしゃ [です]。", r: "ватаси ва ися дэс", ru: "Я — врач." },
       { s: "あのかた は きょうし [です]。", r: "ано ката ва кё:си дэс", ru: "Тот человек — преподаватель." },
       { s: "かのじょ は だいがくせい [です]。", r: "канодзё ва дайгакусэ: дэс", ru: "Она — студентка." }] },
-  { id: "ja", g: "じゃ ありません", cyr: "дзя аримасэн", ru: "не является", fam: "c", same: "dewa", pat: ["A は B じゃ ありません", "A — не B"],
+  { id: "ja", g: "じゃ ありません", cyr: "дзя аримасэн", ru: "не является", fam: "c", same: ["dewa", "janai"], pat: ["A は B じゃ ありません", "A — не B"],
     about: "Отрицание: встаёт на место です. じゃ — разговорное сокращение от では, в речи говорят чаще всего так.",
     trap: "じゃ — じ с маленькой ゃ: «дзя». С большой や вышло бы じや «дзия».",
     ex: [{ s: "わたし は いしゃ [じゃ ありません]。", r: "ватаси ва ися дзя аримасэн", ru: "Я не врач." },
       { s: "かれ は がくせい [じゃ ありません]。", r: "карэ ва гакусэ: дзя аримасэн", ru: "Он не учащийся." },
       { q: "たなか さん は きょうし ですか。", s: "いいえ、そう [じゃ ありません]。", r: "ииэ, со: дзя аримасэн", ru: "— Танака-сан преподаватель? — Нет, это не так." }] },
-  { id: "dewa", g: "では ありません", cyr: "дэва аримасэн", ru: "не является (официальнее)", fam: "c", same: "ja", pat: ["A は B では ありません", "A — не B"],
+  { id: "dewa", g: "では ありません", cyr: "дэва аримасэн", ru: "не является (официальнее)", fam: "c", same: ["ja", "janai"], pat: ["A は B では ありません", "A — не B"],
     about: "То же отрицание, что じゃ ありません, только строже: в письме, в учебнике, в официальной речи.",
     trap: "では читается «дэва»: は здесь опять как «ва».",
     ex: [{ s: "かのじょ は しゅふ [では ありません]。", r: "канодзё ва сюфу дэва аримасэн", ru: "Она не домохозяйка." },
@@ -2829,14 +3100,34 @@ const GRAMMAR = [
     trap: "Отдельно «что» — это なに, но перед です и счётными словами говорят なん: せんこう は なん ですか.",
     ex: [{ s: "[なん]ねんせい ですか。", r: "наннэнсэ: дэс ка", ru: "На каком ты курсе?" },
       { s: "ロバート さん は [なん]さい ですか。", r: "Роба:то-сан ва нансай дэс ка", ru: "Сколько лет Роберту?" },
-      { s: "せんこう は [なん] ですか。", r: "сэнко: ва нан дэс ка", ru: "Какая у тебя специальность?" }] }
+      { s: "せんこう は [なん] ですか。", r: "сэнко: ва нан дэс ка", ru: "Какая у тебя специальность?" }] },
+  // ---- урок «どうぞ よろしく»: работа и языки ----
+  { id: "janai", g: "じゃないです", cyr: "дзя наи дэс", ru: "не является (проще)", fam: "c", same: ["ja", "dewa"], pat: ["A は B じゃないです", "A — не B"],
+    about: "Ещё одно отрицание на месте です — так говорят в учебнике «どうぞ よろしく»: проще и мягче, чем じゃ ありません, но тоже вежливо. Значит то же самое: «не является».",
+    trap: "じゃ — じ с маленькой ゃ, потом ない и です: じゃないです. Не じやないです.",
+    ex: [{ s: "キム さん は せんせい [じゃないです]。", r: "Киму-сан ва сэнсэ: дзя наи дэс", ru: "Ким — не учитель." },
+      { q: "キム さん は せんせい ですか。", s: "いいえ、がくせい です。せんせい [じゃないです]。", r: "ииэ, гакусэ: дэс. сэнсэ: дзя наи дэс", ru: "— Ким учитель? — Нет, она студентка. Не учитель." },
+      { s: "にほんご [じゃないです]。かんこくご です。", r: "нихонго дзя наи дэс. канкокуго дэс", ru: "Это не японский. Это корейский." }] },
+  { id: "dekimasu", g: "が できます", cyr: "га дэкимас", ru: "умею, говорю (на языке)", fam: "c", pat: ["A は B が できます", "A умеет B, говорит на B"],
+    about: "できます — «могу, умею». То, что умеешь, отмечают частицей が: えいご が できます — «я говорю по-английски». Вопрос: なにご が できますか — «на каких языках ты говоришь?». «Немного» — すこし перед できます: はい、すこし できます.",
+    trap: "Перед できます в утверждении и вопросе — が, а не は: にほんご が できます.",
+    ex: [{ s: "カーラ さん は フランスご [が できます]。", r: "Ка:ра-сан ва фурансуго га дэкимас", ru: "Кара говорит по-французски." },
+      { s: "わたし は ロシアご [が できます]。", r: "ватаси ва росиаго га дэкимас", ru: "Я говорю по-русски." },
+      { q: "なにご が できますか。", s: "えいご [が できます]。", r: "э:го га дэкимас", ru: "— На каких языках ты говоришь? — Говорю по-английски." }] },
+  { id: "dekimasen", g: "は できません", cyr: "ва дэкимасэн", ru: "не умею, не говорю", fam: "c", pat: ["A は B は できません", "A не умеет B"],
+    about: "Отрицание: できます → できません. И частица меняется: が → は. のだ さん は フランスご は できません — «по-французски Нода-сан не говорит». Коротко можно ответить просто: いいえ、できません.",
+    trap: "В отрицании — は: フランスご は できません. А в утверждении — が: フランスご が できます.",
+    ex: [{ s: "のだ さん は フランスご [は できません]。", r: "Нода-сан ва фурансуго ва дэкимасэн", ru: "Нода-сан не говорит по-французски." },
+      { q: "アラビアご が できますか。", s: "いいえ、アラビアご [は できません]。", r: "ииэ, арабиаго ва дэкимасэн", ru: "— Ты говоришь по-арабски? — Нет, по-арабски не говорю." },
+      { s: "わたし は ドイツご [は できません]。", r: "ватаси ва доицуго ва дэкимасэн", ru: "Я не говорю по-немецки." }] }
 ];
 // Занятие «Учить» — порции
 const GRAM_GROUPS = [
   { title: "Это — …, это не …", short: "это / не это", ids: ["wa", "desu", "ja", "dewa"] },
   { title: "Вопрос и ответ", short: "вопрос и ответ", ids: ["ka", "desuka", "soo"] },
   { title: "Тоже и кто именно", short: "тоже и кто", ids: ["mo", "ga"] },
-  { title: "Знакомство: чей, откуда, сколько", short: "знакомство", ids: ["no", "jin", "nensei", "sai", "nan"] }
+  { title: "Знакомство: чей, откуда, сколько", short: "знакомство", ids: ["no", "jin", "nensei", "sai", "nan"] },
+  { title: "Работа и языки", short: "работа и языки", ids: ["janai", "dekimasu", "dekimasen"] }
 ];
 const grById = (id) => GRAMMAR.find((x) => x.id === id);
 // Вежливые фразы из учебника (вкладка «Слова» → «Фразы»). jp — фраза целиком, opt — хвост, который можно опустить (おやすみ(なさい)),
@@ -2948,14 +3239,31 @@ const PHRASES = [
     when: "Когда тебе что-то рассказали, а ты показываешь, что услышала и поняла: «а, вот как». Это не вопрос — голос в конце опускается.",
     note: "Пишется как вопрос (そう です か), но здесь это «ага, понятно». Долгое «о:» — через う.",
     sit: ["Такэси говорит, что он не иностранный студент, а японец. Как ты отреагируешь?", "Подруга рассказала, что учится на третьем курсе. Ты киваешь и говоришь…"],
-    dlg: [["いいえ、にほんじん です。", "Нет, я японец."], ["そうですか。なんねんせい ですか。", "Вот как. А на каком вы курсе?"]], spell: ["そおですか", "そうでずか", "そうですが"] }
+    dlg: [["いいえ、にほんじん です。", "Нет, я японец."], ["そうですか。なんねんせい ですか。", "Вот как. А на каком вы курсе?"]], spell: ["そおですか", "そうでずか", "そうですが"] },
+  // ---- урок «どうぞ よろしく» ----
+  { id: "douzo", jp: "どうぞ よろしく", cyr: "до:дзо ёросику", ru: "Рада знакомству (покороче)", reply: "douzo",
+    when: "В конце знакомства, после своего имени, — как Ким и Кара в учебнике. Короче, чем よろしく おねがい します, но тоже вежливо.",
+    note: "どうぞ — «прошу, пожалуйста». Долгое «о:» — через う, а ぞ — с тэнтэн: どうぞ.",
+    sit: ["Ты назвала своё имя новой одногруппнице. Чем закончишь знакомство?", "Ким сказала тебе: キム です。どうぞ よろしく。 Что ответишь?"],
+    dlg: [["はじめまして。キム です。どうぞ よろしく。", "Приятно познакомиться. Я Ким. Рада знакомству."], ["カーラ です。はじめまして。どうぞ よろしく。", "Я Кара. Приятно познакомиться. Рада знакомству."]], spell: ["どうそ よろしく", "どおぞ よろしく", "どうぞ よろじく"] },
+  { id: "okuni", jp: "おくには？", cyr: "окуни ва", ru: "Откуда вы? (Ваша страна?)", reg: "p",
+    when: "Вежливо спросить, из какой страны человек, — так Нода-сан спрашивает Кару. Буквально: «А ваша страна?» — конец вопроса опускают, хватает は и интонации.",
+    note: "お — вежливая приставка: くに «страна» → おくに «ваша страна». は читается «ва». Отвечают страной: フランス です.",
+    sit: ["Ты знакомишься с иностранным студентом и хочешь узнать, откуда он", "Новая соседка по общежитию явно не из Японии. Как вежливо спросить, откуда она?"],
+    dlg: [["カーラ さん、おくには？", "Кара, а вы откуда?"], ["フランス です。", "Из Франции."]], spell: ["おくにわ？", "おぐには？", "おくにが？"] },
+  { id: "oshigoto", jp: "おしごとは？", cyr: "осигото ва", ru: "Кем вы работаете? (Ваша работа?)", reg: "p",
+    when: "Вежливо спросить, чем человек занимается. Полностью — おしごと は なん ですか, как Ким спрашивает Кару.",
+    note: "お — вежливая приставка: しごと «работа» → おしごと. О своей работе お не говорят. Отвечают: がくせい です, かいしゃいん です.",
+    sit: ["Ты знакомишься со взрослым соседом и хочешь узнать, кем он работает", "Новая знакомая рассказала, откуда она. Теперь спроси, чем она занимается"],
+    dlg: [["おしごと は なん ですか。", "Кем вы работаете?"], ["かいしゃいん です。", "Я работаю в компании."]], spell: ["おしごとわ？", "おじごとは？", "おしことは？"] }
 ];
 // Занятие «Учить» — четыре порции
 const PHR_GROUPS = [
   { title: "Привет и пока", short: "привет и пока", ids: ["ohayo", "ohayog", "konnichiwa", "konbanwa", "sayonara", "oyasumi"] },
   { title: "Спасибо и извините", short: "спасибо", ids: ["arigato", "arigatog", "sumimasen", "iie"] },
   { title: "Дома и за столом", short: "дома", ids: ["ittekimasu", "itterasshai", "tadaima", "okaeri", "itadakimasu", "gochisosama"] },
-  { title: "Знакомство", short: "знакомство", ids: ["hajimemashite", "desu", "yoroshiku", "anou", "soudesuka"] }
+  { title: "Знакомство", short: "знакомство", ids: ["hajimemashite", "desu", "yoroshiku", "anou", "soudesuka"] },
+  { title: "Откуда вы, кем работаете", short: "расспросы", ids: ["douzo", "okuni", "oshigoto"] }
 ];
 const phById = (id) => PHRASES.find((x) => x.id === id);
 const grPlain = (e) => e.s.replace(/[\[\]]/g, "");
@@ -3058,7 +3366,7 @@ function sylOpts(tok, script) {
 function tokenize(w) {
   const t = [];
   for (let i = 0; i < w.length; i++) {
-    if (w[i + 1] && ("ゃゅょ".includes(w[i + 1]) || EXT_READ[w[i] + w[i + 1]])) { t.push(w[i] + w[i + 1]); i++; }
+    if (w[i + 1] && ("ゃゅょャュョ".includes(w[i + 1]) || EXT_READ[w[i] + w[i + 1]])) { t.push(w[i] + w[i + 1]); i++; }
     else t.push(w[i]);
   }
   return t;
@@ -5739,8 +6047,9 @@ const grSay = (e) => (e.q ? e.q + " " : "") + grPlain(e);
 const grToks = (e) => e.s.replace(/[。、？]/g, " ").match(/\[[^\]]+\]|[^\s\[\]]+/g).map((t) => t.replace(/[\[\]]/g, ""));
 const GR_EX = GRAMMAR.flatMap((x) => x.ex.map((e, ei) => ({ x, e, ei })));
 // неверные варианты: из той же семьи (частицы или связки), без равнозначной формы
-const grMates = (x) => GRAMMAR.filter((y) => y.id !== x.id && y.id !== x.same && (!x.fam || y.fam === x.fam));
-const grOthers = (x) => GRAMMAR.filter((y) => y.id !== x.id && y.id !== x.same);
+const grSame = (x, y) => [].concat(x.same || []).includes(y.id);
+const grMates = (x) => GRAMMAR.filter((y) => y.id !== x.id && !grSame(x, y) && (!x.fam || y.fam === x.fam));
+const grOthers = (x) => GRAMMAR.filter((y) => y.id !== x.id && !grSame(x, y));
 // Предложение: форма подсвечена или вместо неё пропуск; сверху — реплика собеседника
 function grSentence(e, o = {}) {
   const parts = e.s.split(/(\[[^\]]*\])/).filter(Boolean).map((p) => (p[0] === "[" ? (o.gap ? h("span", { class: "gr-gap", "aria-label": "пропуск" }) : h("b", { class: "gr-hit" }, kanaText(p.slice(1, -1)))) : kanaText(p)));
@@ -6035,7 +6344,7 @@ const phText = (x) => (x.pre || "") + x.jp;
 const phSay = (x) => x.say || x.jp;
 const phGroup = (x) => PHR_GROUPS.find((g) => g.ids.includes(x.id));
 // пары «по-дружески — вежливо» и фразы, которые в ответе тоже не ошибка (их в неверные варианты не берём)
-const PH_CLOSE = { ohayo: ["ohayog"], ohayog: ["ohayo"], arigato: ["arigatog"], arigatog: ["arigato"], hajimemashite: ["yoroshiku"], yoroshiku: ["hajimemashite"], anou: ["sumimasen"], sumimasen: ["anou"] };
+const PH_CLOSE = { ohayo: ["ohayog"], ohayog: ["ohayo"], arigato: ["arigatog"], arigatog: ["arigato"], hajimemashite: ["yoroshiku", "douzo"], yoroshiku: ["hajimemashite", "douzo"], douzo: ["yoroshiku", "hajimemashite"], anou: ["sumimasen"], sumimasen: ["anou"] };
 // на что отвечают этой фразой: おかえり ← ただいま и т. п.
 const phPrompts = (y) => PHRASES.filter((x) => x.reply === y.id);
 const PH_REG = { f: "по-дружески", p: "вежливо" };
@@ -6111,7 +6420,7 @@ function pTaskListen(x, onDone) {
   return task;
 }
 // Собрать фразу из слогов — для коротких фраз без пробелов
-const phCanBuild = (x) => !x.pre && !x.jp.includes(" ") && tokenize(x.jp).length <= 9;
+const phCanBuild = (x) => !x.pre && !/[ ？]/.test(x.jp) && tokenize(x.jp).length <= 9;
 function pTaskBuild(x, onDone) {
   const toks = tokenize(x.jp), need = toks.length, picked = [];
   const dec = new Set();
@@ -6198,7 +6507,7 @@ function startPhrases(mode, only) {
     sh.stage("начало");
     const parts = [h("div", { class: "eyebrow", lang: "ja" }, "あいさつ"), h("h2", {}, "Вежливые фразы"),
       h("div", { class: "gr-strip", lang: "ja" }, PHRASES.map((x) => h("span", { class: pLevel(x.id) >= 3 ? "ok" : "" }, kanaText(x.jp)))),
-      h("p", {}, "Без этих фраз в Японии ни шагу: здороваются, благодарят, уходя из дома и садясь за стол. Учим четырьмя порциями: " + GROUPS.map((gr) => `«${gr.title}»`).join(", ") + "."),
+      h("p", {}, "Без этих фраз в Японии ни шагу: здороваются, благодарят, уходя из дома и садясь за стол. Учим порциями: " + GROUPS.map((gr) => `«${gr.title}»`).join(", ") + "."),
       h("p", {}, "С каждой фразой: когда её говорят и что отвечают. Потом узнаёшь её, выбираешь, что сказать в разных ситуациях, отвечаешь собеседнику и собираешь фразу из слогов. В конце — всё вперемешку."),
       h("p", { class: "muted" }, "Можно выйти в любой момент: продолжишь с того же места.")];
     const go = h("button", { class: "btn primary", type: "button", onclick: next }, "Начать");
@@ -6357,10 +6666,20 @@ const INTRO_PEOPLE = [
   { id: "yamashita", call: "やました せんせい", name: "やました", ru: "Ямасита-сэнсэй", ruCall: "Ямасита-сэнсэй", c: "にほん", teacher: true, major: "にほんご", age: 47,
     tip: "К учителю обращаются не さん, а せんせい: やました せんせい. О себе он говорит просто やました です." }
 ];
-const ipById = (id) => INTRO_PEOPLE.find((p) => p.id === id);
-const NAT_RU = { "ロシア": ["русский", "русская"], "にほん": ["японец", "японка"], "かんこく": ["кореец", "кореянка"], "アメリカ": ["американец", "американка"], "イギリス": ["британец", "британка"] };
-const STATUS_RU = { "だいがくせい": ["студент", "студентка"], "りゅうがくせい": ["иностранный студент", "иностранная студентка"], "こうこうせい": ["старшеклассник", "старшеклассница"], "がくせい": ["ученик", "ученица"] };
-const MAJOR_RU = { "にほんご": ["японский язык", "японского языка"] };
+// герои обоих уроков: «Новые друзья» и «どうぞ よろしく» (DY_PEOPLE ниже)
+const ipById = (id) => INTRO_PEOPLE.find((p) => p.id === id) || DY_PEOPLE.find((p) => p.id === id);
+// Страны для таблицы и «О себе»: первые пять — из «Новых друзей», дальше — из «どうぞ よろしく»
+const NAT_RU = { "ロシア": ["русский", "русская"], "にほん": ["японец", "японка"], "かんこく": ["кореец", "кореянка"], "アメリカ": ["американец", "американка"], "イギリス": ["британец", "британка"],
+  "ちゅうごく": ["китаец", "китаянка"], "フランス": ["француз", "француженка"], "ドイツ": ["немец", "немка"], "マレーシア": ["малайзиец", "малайзийка"] };
+const NAT_OLD = ["ロシア", "にほん", "かんこく", "アメリカ", "イギリス"];
+const STATUS_RU = { "だいがくせい": ["студент", "студентка"], "りゅうがくせい": ["иностранный студент", "иностранная студентка"], "こうこうせい": ["старшеклассник", "старшеклассница"], "がくせい": ["ученик", "ученица"],
+  "だいがくいんせい": ["магистрант", "магистрантка"], "かいしゃいん": ["сотрудник компании", "сотрудница компании"] };
+const MAJOR_RU = { "にほんご": ["японский язык", "японского языка"], "えいご": ["английский язык", "английского языка"], "れきし": ["история", "истории"], "けいざい": ["экономика", "экономики"] };
+// языки: как сказать по-русски «говорит по-…»
+const LANG_RU = { "ロシアご": "по-русски", "にほんご": "по-японски", "えいご": "по-английски", "ちゅうごくご": "по-китайски", "かんこくご": "по-корейски", "フランスご": "по-французски", "ドイツご": "по-немецки",
+  "スペインご": "по-испански", "アラビアご": "по-арабски" };
+// «я говорю…»: [фраза, перевод] для уровня 2 — говорю, 1 — немного, 0 — не говорю
+const canLine = (lang, lv, who = "") => lv >= 2 ? [`${who}${lang} が できます。`, `говорю ${LANG_RU[lang]}`] : lv === 1 ? [`${who}${lang} が すこし できます。`, `немного говорю ${LANG_RU[lang]}`] : [`${who}${lang} は できません。`, `не говорю ${LANG_RU[lang]}`];
 // курс: 4 — よねんせい (не よん)
 const YEAR_KANA = ["", "いち", "に", "さん", "よ"], YEAR_RU = ["", "первом", "втором", "третьем", "четвёртом"];
 const yearWord = (n) => YEAR_KANA[n] + "ねんせい";
@@ -6389,6 +6708,7 @@ function introLines(p) {
   if (p.year) L.push([`${yearWord(p.year)} です。`, inClass(p.status) ? `Я в ${YEAR_RU[p.year]} классе.` : `Я на ${YEAR_RU[p.year]} курсе.`]);
   if (p.major && !p.teacher) L.push([`せんこう は ${p.major} です。`, `Моя специальность — ${MAJOR_RU[p.major][0]}.`]);
   if (p.age) L.push([`${ageWord(p.age)} です。`, `Мне ${ageRu(p.age)}.`]);
+  if (p.langs) Object.keys(LANG_RU).filter((l) => p.langs[l] > 0).sort((a, b) => p.langs[b] - p.langs[a]).forEach((l) => { const [jp, ru] = canLine(l, p.langs[l]); L.push([jp, ru[0].toUpperCase() + ru.slice(1) + "."]); });
   L.push(["よろしく おねがい します。", f ? "Рада знакомству." : "Рад знакомству."]);
   return L;
 }
@@ -6458,7 +6778,7 @@ function tileTask(o) {
 // Упражнение A: メアリー さん は アメリカじん です。
 function iTaskNat(p, onDone) {
   const s = `${p.call} は ${p.c}じん です。`;
-  const decoys = shuffle(Object.keys(NAT_RU).filter((c) => c !== p.c)).slice(0, 2).map((c) => c + "じん").concat("の");
+  const decoys = shuffle(NAT_OLD.filter((c) => c !== p.c)).slice(0, 2).map((c) => c + "じん").concat("の");
   return tileTask({ label: "Расскажи по таблице: кто откуда?", top: ipCard(p, "nat"), toks: p.call.split(" ").concat("は", p.c + "じん", "です"), decoys, sayText: s,
     reveal: ipLine(s, `${p.ruCall} — ${ipNat(p)}.`), hint: "Схема: имя は страна+じん です.", onDone });
 }
@@ -6510,7 +6830,8 @@ const INTRO_DLG = [
     { who: "takeshi", s: "[よ]ねんせい です。", ru: "На четвёртом.", opts: [["よ", "よん", "し", "さん"]] }] }
 ];
 const dlgPlain = (ln) => ln.s.replace(/[\[\]]/g, "");
-const dlgSteps = (id) => INTRO_DLG.find((d) => d.id === id).lines.flatMap((ln, li) => (ln.opts || []).map((_, gi) => ({ k: "dlg", d: id, li, gi })));
+const dlgById = (id) => INTRO_DLG.find((d) => d.id === id) || DY_DLG.find((d) => d.id === id);
+const dlgSteps = (id) => dlgById(id).lines.flatMap((ln, li) => (ln.opts || []).map((_, gi) => ({ k: "dlg", d: id, li, gi })));
 // Диалог целиком: текущий пропуск пустой, остальные заполнены и подсвечены
 function dlgView(D, li, gi) {
   return h("div", { class: "ph-dlg in-dlg" }, D.lines.map((ln, j) => {
@@ -6526,7 +6847,7 @@ function dlgView(D, li, gi) {
   }));
 }
 function iTaskDlg(st, onDone) {
-  const D = INTRO_DLG.find((d) => d.id === st.d), ln = D.lines[st.li], ans = ln.s.match(/\[[^\]]*\]/g)[st.gi].slice(1, -1);
+  const D = dlgById(st.d), ln = D.lines[st.li], ans = ln.s.match(/\[[^\]]*\]/g)[st.gi].slice(1, -1);
   return grTask(choiceTask({ label: `${D.title}: вставь пропущенное`, card: dlgView(D, st.li, st.gi), kind: "ja", say: dlgPlain(ln), hideSay: true,
     options: shuffle(ln.opts[st.gi].slice()), answer: ans, reveal: ipLine(dlgPlain(ln), ln.ru), onDone: ({ ok }) => onDone(ok) }));
 }
@@ -6646,16 +6967,19 @@ function startIntro(mode = "learn") {
 
 // «О себе»: собираешь свой рассказ по образцу Мэри, слушаешь его и отвечаешь на вопросы о себе
 const ME_NAMES = [["アーニャ", "Аня"], ["ダーシャ", "Даша"], ["マーシャ", "Маша"], ["カーチャ", "Катя"], ["ナースチャ", "Настя"], ["ソーニャ", "Соня"], ["リーザ", "Лиза"], ["ポリーナ", "Полина"]];
-const ME_STATUS = [["だいがくせい", "студентка"], ["りゅうがくせい", "иностранная студентка"], ["こうこうせい", "старшеклассница"], ["がくせい", "ученица"], ["", "не говорить"]];
+const ME_STATUS = [["だいがくせい", "студентка"], ["りゅうがくせい", "иностранная студентка"], ["だいがくいんせい", "магистрантка"], ["こうこうせい", "старшеклассница"], ["がくせい", "ученица"], ["かいしゃいん", "работаю в компании"], ["", "не говорить"]];
+const ME_MAJORS = [["にほんご", "японский язык"], ["えいご", "английский язык"], ["れきし", "история"], ["けいざい", "экономика"], ["", "не говорить"]];
+const meUni = (st) => st === "だいがくせい" || st === "りゅうがくせい" || st === "だいがくいんせい";
+const meYear = (st) => !!st && st !== "かいしゃいん";
 function meState() {
   const I = iState();
   if (!I.me) I.me = { name: "", ru: "", c: "ロシア", status: "だいがくせい", year: 1, major: "にほんご", age: 18 };
+  if (!I.me.langs) I.me.langs = { "ロシアご": 2, "にほんご": 1 };
   return I.me;
 }
 // мой рассказ в том же виде, что у героев
 function meP(me = meState()) {
-  const uni = me.status === "だいがくせい" || me.status === "りゅうがくせい";
-  return { f: true, name: me.name.trim() || "…", ru: me.ru || me.name.trim() || "…", c: me.c, status: me.status, year: me.status ? me.year : 0, major: uni ? me.major : "", age: me.age };
+  return { f: true, name: me.name.trim() || "…", ru: me.ru || me.name.trim() || "…", c: me.c, status: me.status, year: meYear(me.status) ? me.year : 0, major: meUni(me.status) ? me.major : "", age: me.age, langs: me.langs };
 }
 function startMe() {
   const me = meState();
@@ -6670,13 +6994,20 @@ function startMe() {
   const opts = (key, list) => h("div", { class: "in-opts" }, list.map(([v, jp, ru, ico]) => h("button", { type: "button", class: "in-opt", "aria-pressed": String(me[key] === v),
     onclick: () => { me[key] = v; save(); drawForm(); drawOut(); } }, ico || null, jp ? h("b", { lang: "ja" }, kanaText(jp)) : null, ru ? h("span", {}, ru) : null)));
   function drawForm() {
-    const uni = me.status === "だいがくせい" || me.status === "りゅうがくせい";
+    const uni = meUni(me.status);
+    const LV = ["нет", "немного", "говорю"];
+    const langs = h("div", { class: "in-opts" }, Object.keys(LANG_RU).map((l) => {
+      const lv = me.langs[l] || 0;
+      return h("button", { type: "button", class: "in-opt in-lang lv" + lv, "aria-pressed": String(lv > 0), "aria-label": `${vByW(l).ru}: ${LV[lv]}`,
+        onclick: () => { me.langs[l] = (lv + 2) % 3; save(); drawForm(); drawOut(); } }, wordIcon(l, "in-flag"), h("b", { lang: "ja" }, kanaText(l)), h("span", {}, LV[lv]));
+    }));
     const step = (d) => () => { me.age = Math.max(5, Math.min(99, me.age + d)); save(); drawForm(); drawOut(); };
     dyn.replaceChildren(
       field("Откуда ты", opts("c", Object.keys(NAT_RU).map((c) => [c, c + "じん", NAT_RU[c][1], wordIcon("f:" + c, "in-flag")]))),
       field("Кто ты", opts("status", ME_STATUS.map(([v, ru]) => [v, v, ru]))),
-      me.status ? field(inClass(me.status) ? "Класс" : "Курс", opts("year", [1, 2, 3, 4].map((y) => [y, yearWord(y), inClass(me.status) ? `${y}-й класс` : `${y}-й курс`]))) : "",
-      uni ? field("Специальность", opts("major", [["にほんご", "にほんご", "японский язык"], ["", "", "не говорить"]])) : "",
+      meYear(me.status) ? field(inClass(me.status) ? "Класс" : "Курс", opts("year", [1, 2, 3, 4].map((y) => [y, yearWord(y), inClass(me.status) ? `${y}-й класс` : `${y}-й курс`]))) : "",
+      uni ? field("Специальность", opts("major", ME_MAJORS.map(([v, ru]) => [v, v, ru]))) : "",
+      field("На каких языках говоришь (нажимай: нет → говорю → немного)", langs),
       field("Сколько тебе лет", h("div", { class: "in-age" },
         h("button", { class: "btn in-step", type: "button", "aria-label": "Меньше", onclick: step(-1) }, "−"),
         h("b", { class: "num" }, String(me.age)),
@@ -6700,6 +7031,16 @@ function startMe() {
     if (p.year) Q.push({ q: "なんねんせい ですか。", a: `${yearWord(p.year)} です。`, w: (p.year === 4 ? ["よんねんせい", "さんねんせい", "にねんせい"] : [1, 2, 3, 4].filter((y) => y !== p.year).map(yearWord)).map((w) => w + " です。"), ru: inClass(p.status) ? `В ${YEAR_RU[p.year]} классе.` : `На ${YEAR_RU[p.year]} курсе.` });
     if (p.major) Q.push({ q: "せんこう は なん ですか。", a: `${p.major} です。`, w: ["にほんじん です。", "にほん です。", "せんこう です。"], ru: `${MAJOR_RU[p.major][0][0].toUpperCase() + MAJOR_RU[p.major][0].slice(1)}.` });
     Q.push({ q: "なんさい ですか。", a: `${ageWord(p.age)} です。`, w: ageLookalikes(p.age).map((w) => w + " です。"), ru: `${ageRu(p.age)}.` });
+    // языки: «на каких языках говоришь?» и «а по-… говоришь?»
+    const my = Object.keys(LANG_RU).filter((l) => p.langs[l] > 0).sort((a, b) => p.langs[b] - p.langs[a]);
+    if (my.length) {
+      const top = my[0], [aj, ar] = canLine(top, p.langs[top]);
+      const others = shuffle(Object.keys(LANG_RU).filter((l) => !p.langs[l])).slice(0, 2).map((l) => canLine(l, 2)[0]);
+      Q.push({ q: "なにご が できますか。", a: aj, w: others.concat(`${top} です。`), ru: ar[0].toUpperCase() + ar.slice(1) + "." });
+    }
+    const ask = pick1(Object.keys(LANG_RU).filter((l) => l !== my[0]));
+    const lv = p.langs[ask] || 0, YES = ["いいえ、できません。", "はい、すこし できます。", "はい、できます。"];
+    Q.push({ q: `${ask} が できますか。`, a: YES[lv], w: YES.filter((_, j) => j !== lv).concat(`はい、${ask} です。`), ru: ["Нет, не говорю.", "Да, немного.", "Да, говорю."][lv] });
     let i = 0, ok1 = 0;
     const one = () => {
       sh.stage("вопросы о тебе"); sh.count(`${i} / ${Q.length}`); sh.progress(i / Q.length);
@@ -6725,9 +7066,488 @@ function startMe() {
   drawNames(); drawForm(); drawOut();
   sh.set(h("div", { class: "task explain in-me" },
     h("div", { class: "eyebrow", lang: "ja" }, "じこしょうかい"), h("h2", {}, "Расскажи о себе"),
-    h("p", { class: "muted" }, "Выбери, что про тебя верно, — рассказ соберётся сам, как у Мэри в учебнике. Послушай его и потренируйся отвечать на вопросы."),
+    h("p", { class: "muted" }, "Выбери, что про тебя верно, — рассказ соберётся сам, как у Мэри и Аой в учебнике. Послушай его и потренируйся отвечать на вопросы."),
     field("Как тебя зовут", h("div", { class: "in-field" }, input, h("div", { class: "muted in-hint" }, "Иностранные имена японцы пишут катаканой. Выбери похожее или впиши своё:"), names)),
     dyn, out));
+}
+
+/* ===================== Урок «どうぞ よろしく»: работа и языки ===================== */
+// Герои учебника: is — кто он (слово из VOCAB_WORDS), not — кем его можно посчитать (вопрос «… ですか» — ответ «じゃないです»),
+// c — страна, langs — { язык: 2 говорит / 1 немного / 0 не говорит } — только то, что сказано в диалогах.
+// S.dy: res — место в «Учить» { pi, stats }, done — урок пройден, best — лучшая тренировка { score, tot }
+const DY_PEOPLE = [
+  { id: "kim", call: "キム さん", ru: "Ким", f: true, is: "がくせい", not: "せんせい",
+    tip: "Кара спросила, не учитель ли Ким. А она тоже студентка: いいえ、せんせい じゃないです。がくせい です。" },
+  { id: "kara", call: "カーラ さん", ru: "Кара", f: true, is: "がくせい", not: "せんせい", c: "フランス", langs: { "フランスご": 2, "にほんご": 1 },
+    tip: "Кара из Франции: おくには？ — フランス です. По-японски говорит немного: はい、すこし できます." },
+  { id: "yan", call: "ヤン さん", ru: "Ян", is: "マレーシアじん", not: "ちゅうごくじん", c: "マレーシア",
+    tip: "Ян — マレーシアじん, а не ちゅうごくじん. Страна — катаканой, じん — хираганой." },
+  { id: "tanaka", call: "たなか さん", ru: "Танака", is: "かいしゃいん", not: "がくせい",
+    tip: "Танака-сан работает в компании: かいしゃいん です. Он не がくせい." },
+  { id: "noda", call: "のだ さん", ru: "Нода-сан", langs: { "フランスご": 0, "にほんご": 2 },
+    tip: "Нода-сан спрашивает Кару, откуда она. Сам он по-французски не говорит: いいえ、できません." }
+];
+const DY_NOUN = { "がくせい": ["студент", "студентка"], "せんせい": ["учитель", "учительница"], "かいしゃいん": ["сотрудник компании", "сотрудница компании"],
+  "マレーシアじん": ["малайзиец", "малайзийка"], "ちゅうごくじん": ["китаец", "китаянка"] };
+const dyNoun = (p, w) => DY_NOUN[w][p.f ? 1 : 0];
+// родной язык по стране — так мы знаем, на каком языке говорят герои «Новых друзей»
+const NATIVE = { "にほん": "にほんご", "アメリカ": "えいご", "イギリス": "えいご", "かんこく": "かんこくご", "フランス": "フランスご", "ちゅうごく": "ちゅうごくご", "ロシア": "ロシアご" };
+// кто на каком языке говорит: из диалогов (Кара, Нода) и по родной стране героев
+const DY_CAN = DY_PEOPLE.filter((p) => p.langs).flatMap((p) => Object.keys(p.langs).map((l) => ({ p: p.id, l, lv: p.langs[l] })))
+  .concat(INTRO_PEOPLE.map((p) => ({ p: p.id, l: NATIVE[p.c], lv: 2 })));
+const canKey = (c) => `${c.p}:${c.l}`;
+const canByKey = (k) => DY_CAN.find((c) => canKey(c) === k);
+// Вывески из учебника (стр. 39): first — первая строчка, ask — о каком языке вопрос; остальные — для «Какой это язык?»
+const DY_SIGNS = [
+  { id: "cn", lang: "ちゅうごくご", first: "ちゅうごくご です。", ask: "にほんご", ru: "Китайская табличка «Места для пассажиров с детьми и пожилых»" },
+  { id: "kr", lang: "かんこくご", first: "にほんご じゃないです。", ask: "かんこくご", ru: "Корейское табло: Сеул, Пусан" },
+  { id: "fr", lang: "フランスご", first: "フランスご です。", ask: "えいご", ru: "Французские указатели: «улица Парижа», «выход»" },
+  { id: "de", lang: "ドイツご", first: "えいご じゃないです。", ask: "ドイツご", ru: "Немецкая табличка «Собакам вход запрещён!»" },
+  { id: "en", lang: "えいご", ru: "Английская табличка «Выход»" },
+  { id: "es", lang: "スペインご", ru: "Испанское кафе: «Привет! Меню дня»" },
+  { id: "ru", lang: "ロシアご", ru: "Русская табличка «Выход»" }
+];
+const signById = (id) => DY_SIGNS.find((x) => x.id === id);
+const signPic = (x, cls = "dy-sign") => wordIcon("s:" + x.id, cls);
+// Диалоги учебника (стр. 38 и 40)
+const DY_DLG = [
+  { id: "kimkara", title: "Ким и Кара", lines: [
+    { who: "kim", s: "はじめまして。キム です。[どうぞ] よろしく。", ru: "Приятно познакомиться. Я Ким. Рада знакомству.", opts: [["どうぞ", "どうも", "ありがとう", "すみません"]] },
+    { who: "kara", s: "カーラ です。[はじめまして]。どうぞ よろしく。", ru: "Я Кара. Приятно познакомиться. Рада знакомству.", opts: [["はじめまして", "さようなら", "いただきます", "ただいま"]] },
+    { who: "kim", s: "カーラ さん、[おしごと] は なん ですか。", ru: "Кара, кем вы работаете?", opts: [["おしごと", "おくに", "せんこう", "なまえ"]] },
+    { who: "kara", s: "わたし は [がくせい] です。", ru: "Я студентка.", opts: [["がくせい", "かいしゃいん", "せんせい", "いしゃ"]] },
+    { who: "kara", s: "あのう、キム さん は せんせい [ですか]。", ru: "Простите, а вы, Ким, учитель?", opts: [["ですか", "です", "じゃないです", "できます"]] },
+    { who: "kim", s: "いいえ、せんせい [じゃないです]。", ru: "Нет, я не учитель.", opts: [["じゃないです", "です", "ですか", "できません"]] },
+    { who: "kim", s: "がくせい です。", ru: "Я студентка." }] },
+  { id: "nodakara", title: "Нода-сан и Кара", lines: [
+    { who: "noda", s: "カーラ さん、[おくに] は？", ru: "Кара, а вы откуда?", opts: [["おくに", "おしごと", "なまえ", "せんこう"]] },
+    { who: "kara", s: "[フランス] です。", ru: "Из Франции.", opts: [["フランス", "フランスご", "フランスじん", "ドイツ"]] },
+    { who: "kara", s: "のだ さん は フランスご [が] できますか。", ru: "А вы, Нода-сан, говорите по-французски?", opts: [["が", "の", "か", "も"]] },
+    { who: "noda", s: "いいえ、[できません]。", ru: "Нет, не говорю.", opts: [["できません", "できます", "じゃないです", "ですか"]] },
+    { who: "noda", s: "カーラ さん は [にほんご] が できますか。", ru: "А вы, Кара, говорите по-японски?", opts: [["にほんご", "にほん", "にほんじん", "フランスご"]] },
+    { who: "kara", s: "はい、[すこし] できます。", ru: "Да, немного.", opts: [["すこし", "すみません", "そう", "いいえ"]] }] }
+];
+// Чтение (учебник Genki, стр. 299): пять человек рассказывают о себе + образец Аой для письма
+const DY_READ = [
+  { id: "mai", name: "たなか まい", ru: "Танака Май", f: true, lines: ["たなか まい です。", "かいしゃいん です。"], tr: "Я Танака Май. Работаю в компании." },
+  { id: "ryo", name: "はらだ りょう", ru: "Харада Рё", lines: ["はらだ りょう です。", "だいがくせい です。", "せんこう は れきし です。"], tr: "Я Харада Рё. Студент. Специальность — история." },
+  { id: "yuto", name: "かとう ゆうと", ru: "Като Юто", lines: ["かとう ゆうと です。", "だいがくいんせい です。", "せんこう は けいざい です。"], tr: "Я Като Юто. Магистрант. Специальность — экономика." },
+  { id: "hiromi", name: "きたの ひろみ", ru: "Китано Хироми", f: true, lines: ["わたし の なまえ は きたの ひろみ です。", "こうこう の さんねんせい です。"], tr: "Меня зовут Китано Хироми. Учусь в третьем классе старшей школы." },
+  { id: "makoto", name: "やまだ まこと", ru: "Ямада Макото", lines: ["やまだ まこと です。", "だいがくせい です。", "せんこう は にほんご です。"], tr: "Я Ямада Макото. Студент. Специальность — японский язык." },
+  { id: "aoi", name: "まえかわ あおい", ru: "Маэкава Аой", f: true, lines: ["はじめまして、まえかわ あおい です。", "にほんじん です。", "だいがく の いちねんせい です。", "せんこう は えいご です。", "よろしく おねがい します。"], tr: "Приятно познакомиться, я Маэкава Аой. Японка. Первокурсница университета. Специальность — английский язык. Рада знакомству." }
+];
+const rdById = (id) => DY_READ.find((x) => x.id === id);
+const MAJ4 = ["れきし", "けいざい", "にほんご", "えいご"], YEARS4 = ["いちねんせい", "にねんせい", "さんねんせい", "よねんせい"];
+// вопросы к чтению: who — кто это (ответ — имя), иначе — ответ словом из opts; первые четыре — из учебника
+const DY_RQ = [
+  { q: "Кто работает в компании?", who: "mai" },
+  { q: "У кого специальность — японский язык?", who: "makoto" },
+  { q: "Кто учится в старшей школе?", who: "hiromi" },
+  { q: "Какая специальность у Харады?", p: "ryo", a: "れきし", opts: MAJ4 },
+  { q: "Кто магистрант?", who: "yuto" },
+  { q: "Какая специальность у Като?", p: "yuto", a: "けいざい", opts: MAJ4 },
+  { q: "В каком классе Хироми?", p: "hiromi", a: "さんねんせい", opts: YEARS4 },
+  { q: "На каком курсе Аой?", p: "aoi", a: "いちねんせい", opts: YEARS4 },
+  { q: "Какая специальность у Аой?", p: "aoi", a: "えいご", opts: MAJ4 },
+  { q: "Кто японка, первокурсница университета?", who: "aoi" }
+];
+
+function dyState() {
+  if (!S.dy) S.dy = {};
+  return S.dy;
+}
+const dyPic = (p, cls = "") => wordIcon("p:" + p.id, cls);
+const dyLine = (s, ru) => ipLine(s, ru);
+// карточка героя: что о нём известно — кто он (✓) и кем его можно посчитать (✗)
+function dyCard(p, mode) {
+  const facts = [];
+  if (mode === "is") facts.push(h("div", { class: "dy-fact yes" }, wordIcon(p.is, "in-flag"), h("b", { lang: "ja" }, kanaText(p.is)), h("span", {}, dyNoun(p, p.is))));
+  if (mode === "not") facts.push(h("div", { class: "dy-fact no" }, wordIcon(p.not, "in-flag"), h("b", { lang: "ja" }, kanaText(p.not)), h("span", {}, "нет")));
+  return h("div", { class: "v-card in-card" }, dyPic(p, "v-pic"), h("div", { class: "in-name", lang: "ja" }, kanaText(p.call)), facts);
+}
+// карточка «кто на каком языке»
+const LV_TXT = ["не говорит", "немного", "говорит"];
+function canCard(c) {
+  const p = ipById(c.p);
+  return h("div", { class: "v-card in-card" }, wordIcon("p:" + p.id, "v-pic"), h("div", { class: "in-name", lang: "ja" }, kanaText(p.call)),
+    h("div", { class: "dy-fact " + ["no", "bit", "yes"][c.lv] }, wordIcon(c.l, "in-flag"), h("b", { lang: "ja" }, kanaText(c.l)), h("span", {}, LV_TXT[c.lv])));
+}
+const pRuName = (p) => p.ruCall || p.ru;
+// --- задания: onDone(ok) ---
+// Учебник, стр. 38 (1): «キム さん は せんせい ですか» — ответ «じゃないです» и кто на самом деле
+function dyTaskIs(p, onDone) {
+  const askNot = Math.random() < 0.6, q = `${p.call} は ${askNot ? p.not : p.is} ですか。`;
+  const right = askNot ? `いいえ、${p.not} じゃないです。${p.is} です。` : `はい、${p.is} です。`;
+  const wrong = askNot ? [`はい、${p.not} です。`, `いいえ、${p.is} じゃないです。${p.not} です。`, `はい、${p.is} です。`]
+    : [`いいえ、${p.is} じゃないです。`, `はい、${p.not} です。`, `いいえ、${p.is} じゃないです。${p.not} です。`];
+  const ru = askNot ? `Нет, не ${dyNoun(p, p.not)}. ${dyNoun(p, p.is)[0].toUpperCase() + dyNoun(p, p.is).slice(1)}.` : `Да, ${dyNoun(p, p.is)}.`;
+  return inTask(choiceTask({ label: "Ответь за героя", card: h("div", { class: "in-q" }, h("div", { class: "gr-card ph-heard in-heard" }, h("div", { class: "gr-line", lang: "ja" }, "— ", kanaText(q)), sayBtn(q)), dyCard(p, "is")),
+    kind: "ja", say: right, hideSay: true, options: shuffle([right].concat(wrong)), answer: right, reveal: dyLine(right, ru), onDone: ({ ok }) => onDone(ok) }));
+}
+// Схема стр. 38 (2): A は B です / A は B じゃないです
+function dyTaskBuild(p, neg, onDone) {
+  const w = neg ? p.not : p.is, s = `${p.call} は ${w} ${neg ? "じゃないです" : "です"}。`;
+  const ru = `${pRuName(p)} — ${neg ? "не " : ""}${dyNoun(p, w)}.`;
+  return tileTask({ label: "Собери фразу по карточке", top: h("div", { class: "in-q" }, h("div", { class: "gr-card" }, h("div", { class: "gr-ru big" }, ru)), dyCard(p, neg ? "not" : "is")),
+    toks: p.call.split(" ").concat("は", w, neg ? "じゃないです" : "です"), decoys: [neg ? "です" : "じゃないです", "か"], sayText: s,
+    reveal: dyLine(s, ru), hint: neg ? "Схема: имя は кто じゃないです." : "Схема: имя は кто です.", onDone });
+}
+// Учебник, стр. 39: вывеска, первая строчка и выбор «です / じゃないです»
+function dyTaskSign(x, onDone) {
+  const right = x.ask === x.lang ? "です" : "じゃないです";
+  const full = `${x.ask} ${right}。`;
+  return grTask(choiceTask({ label: "Посмотри на вывеску и выбери", card: h("div", { class: "in-q" }, signPic(x),
+    h("div", { class: "gr-card" }, h("div", { class: "gr-line", lang: "ja" }, kanaText(x.first)), h("div", { class: "gr-line", lang: "ja" }, kanaText(x.ask + " （ "), h("span", { class: "gr-gap" }), kanaText(" ）。")))),
+    kind: "ja", say: x.first + " " + full, hideSay: true, options: ["です", "じゃないです"], answer: right,
+    reveal: h("span", {}, dyLine(full, `${x.ru}. Это ${vByW(x.lang).ru}, ${right === "です" ? "значит" : "а не"} ${vByW(x.ask).ru}.`)), onDone: ({ ok }) => onDone(ok) }));
+}
+// Какой это язык?
+function dyTaskLang(x, onDone) {
+  const others = shuffle(DY_SIGNS.filter((y) => y.lang !== x.lang).map((y) => y.lang).concat("にほんご", "アラビアご").filter((l, i, a) => l !== x.lang && a.indexOf(l) === i)).slice(0, 3);
+  const right = `${x.lang} です。`;
+  return grTask(choiceTask({ label: "Какой это язык?", card: h("div", { class: "in-q" }, signPic(x)), kind: "ja", say: right, hideSay: true,
+    options: shuffle([x.lang].concat(others).map((l) => l + " です。")), answer: right, reveal: dyLine(right, `${x.ru}: это ${vByW(x.lang).ru}.`), onDone: ({ ok }) => onDone(ok) }));
+}
+// Стр. 40: «… が できますか» — ответ по карточке
+function dyTaskCanQ(c, onDone) {
+  const p = ipById(c.p), q = `${p.call} は ${c.l} が できますか。`;
+  const A = ["いいえ、できません。", "はい、すこし できます。", "はい、できます。"], right = A[c.lv];
+  return inTask(choiceTask({ label: "Ответь за героя", card: h("div", { class: "in-q" }, h("div", { class: "gr-card ph-heard in-heard" }, h("div", { class: "gr-line", lang: "ja" }, "— ", kanaText(q)), sayBtn(q)), canCard(c)),
+    kind: "ja", say: right, hideSay: true, options: shuffle(A.concat(`はい、${c.l} です。`)), answer: right,
+    reveal: dyLine(right, ["Нет, не говорю.", "Да, немного говорю.", "Да, говорю."][c.lv]), onDone: ({ ok }) => onDone(ok) }));
+}
+// Стр. 40 (2): A は B が できます / B は できません
+function dyTaskCanBuild(c, onDone) {
+  const p = ipById(c.p), toks = p.call.split(" ").concat("は", c.l);
+  if (c.lv === 0) toks.push("は", "できません"); else if (c.lv === 1) toks.push("が", "すこし", "できます"); else toks.push("が", "できます");
+  const s = toks.slice(0, 2).join(" ") + " " + toks.slice(2).join(" ") + "。";
+  const ru = `${pRuName(p)} ${["не говорит", "немного говорит", "говорит"][c.lv]} ${LANG_RU[c.l]}.`;
+  return tileTask({ label: "Собери фразу по карточке", top: h("div", { class: "in-q" }, h("div", { class: "gr-card" }, h("div", { class: "gr-ru big" }, ru)), canCard(c)),
+    toks, decoys: c.lv === 0 ? ["が", "できます"] : ["できません", "です"], sayText: s, reveal: dyLine(s, ru),
+    hint: c.lv === 0 ? "В отрицании частица меняется: язык は できません." : "Схема: имя は язык が (すこし) できます.", onDone });
+}
+// Чтение: мини-карточки с рассказами
+function rdCard(x, big) {
+  return h("div", { class: "rd-card" + (big ? " big" : "") }, wordIcon("p:" + x.id, "rd-ava"),
+    h("div", { class: "rd-text", lang: "ja" }, x.lines.map((l) => h("div", { class: "gr-line" }, kanaText(l))), big ? h("div", { class: "gr-ru" }, x.tr) : null),
+    big ? sayBtn(x.lines.join(" ")) : null);
+}
+function dyTaskRead(i, onDone) {
+  const Q = DY_RQ[i];
+  if (Q.who) {
+    const x = rdById(Q.who), show = shuffle([x].concat(shuffle(DY_READ.filter((y) => y !== x)).slice(0, 3)));
+    return grTask(choiceTask({ label: "Прочитай и ответь", card: h("div", { class: "in-q" }, h("div", { class: "gr-card" }, h("div", { class: "gr-ru big" }, Q.q)), h("div", { class: "rd-list" }, show.map((y) => rdCard(y)))),
+      kind: "ja", say: x.name, hideSay: true, options: shuffle(show.map((y) => y.name)), answer: x.name, reveal: h("span", {}, h("b", {}, x.ru), " — ", x.tr), onDone: ({ ok }) => onDone(ok) }));
+  }
+  const x = rdById(Q.p), show = shuffle([x].concat(shuffle(DY_READ.filter((y) => y !== x)).slice(0, 2)));
+  return grTask(choiceTask({ label: "Прочитай и ответь", card: h("div", { class: "in-q" }, h("div", { class: "gr-card" }, h("div", { class: "gr-ru big" }, Q.q)), h("div", { class: "rd-list" }, show.map((y) => rdCard(y)))),
+    kind: "ja", say: Q.a, hideSay: true, options: shuffle(Q.opts.slice()), answer: Q.a, reveal: h("span", {}, h("b", { lang: "ja" }, kanaText(Q.a)), ` — ${(vByW(Q.a) || {}).ru || ["первый", "второй", "третий", "четвёртый"][YEARS4.indexOf(Q.a)] + " курс (класс)"}. ${x.tr}`), onDone: ({ ok }) => onDone(ok) }));
+}
+
+function startDY(mode = "learn") {
+  const D = dyState();
+  const sh = openShell(mode === "learn" ? "どうぞ よろしく" : "Тренировка");
+  const IS = DY_PEOPLE.filter((p) => p.is), SIGN4 = DY_SIGNS.filter((x) => x.ask);
+  const phases = mode === "learn"
+    ? [{ t: "intro" }, { t: "meet" }, { t: "dlg", d: "kimkara" }, { t: "is" }, { t: "build" }, { t: "signs" }, { t: "lang" }, { t: "dlg", d: "nodakara" }, { t: "rule" }, { t: "can" }, { t: "read" }, { t: "rq" }, { t: "finish" }]
+    : [{ t: "mix" }, { t: "testEnd" }];
+  const stats = { ok: 0, tot: 0 };
+  let pi = -1;
+  const saved = mode === "learn" ? D.res : null;
+  const keep = () => { if (mode === "learn" && pi > 0 && pi < phases.length - 1) { D.res = { pi, stats: Object.assign({}, stats), at: Date.now() }; save(); } };
+  const next = () => { pi++; sh.progress(pi / (phases.length - 1)); keep(); run(phases[pi]); };
+  const run = (ph) => { sh.count(""); ({ intro, meet, dlg, is, build, signs, lang, rule, can, read, rq, mix, finish, testEnd })[ph.t](ph); };
+  const taskOf = (it, done) => {
+    if (it.k === "dlg") return sh.set(iTaskDlg(it, done));
+    if (it.k === "is") return sh.set(dyTaskIs(ipById(it.p), done));
+    if (it.k === "bd") return sh.set(dyTaskBuild(ipById(it.p), it.neg, done));
+    if (it.k === "sign") return sh.set(dyTaskSign(signById(it.s), done));
+    if (it.k === "lang") return sh.set(dyTaskLang(signById(it.s), done));
+    if (it.k === "canq") return sh.set(dyTaskCanQ(canByKey(it.c), done));
+    if (it.k === "canb") return sh.set(dyTaskCanBuild(canByKey(it.c), done));
+    if (it.k === "rq") return sh.set(dyTaskRead(it.i, done));
+  };
+  function queueRun(stage, queue, again = true, onAns = null) {
+    const total = queue.length;
+    let doneN = 0;
+    const serve = () => {
+      sh.stage(stage); sh.count(`${doneN} / ${total}`);
+      if (!queue.length) return next();
+      const it = queue.shift();
+      taskOf(it, (ok) => {
+        stats.tot++; if (ok) stats.ok++; save();
+        if (onAns) onAns(it, ok);
+        if (ok || !again) doneN++; else queue.splice(Math.min(queue.length, 2 + Math.floor(Math.random() * 2)), 0, it);
+        serve();
+      });
+    };
+    serve();
+  }
+  const canPool = () => DY_CAN.map((c) => canKey(c));
+  function intro() {
+    sh.stage("начало");
+    const parts = [h("div", { class: "eyebrow", lang: "ja" }, "どうぞ よろしく"), h("h2", {}, "Работа и языки"),
+      dyChart(dySheet),
+      h("p", {}, "Новые герои учебника: Ким, Кара, Ян, Танака-сан и Нода-сан. Сначала диалог Ким и Кары — «おしごと は なん ですか», потом отвечаешь за героев с じゃないです и собираешь фразы по схеме A は B です / じゃないです."),
+      h("p", {}, "Дальше — вывески на разных языках (ちゅうごくご, かんこくご, フランスご, ドイツご…), диалог Ноды и Кары и が できます / は できません. В конце — чтение: пять человек рассказывают о себе."),
+      h("p", { class: "muted" }, "Можно выйти в любой момент: продолжишь с того же места.")];
+    const go = h("button", { class: "btn primary", type: "button", onclick: next }, "Начать");
+    if (saved && saved.pi > 0 && saved.pi < phases.length - 1) {
+      go.textContent = "Начать сначала"; go.className = "btn";
+      const resume = () => { Object.assign(stats, saved.stats || {}); pi = saved.pi - 1; next(); };
+      parts.unshift(h("div", { class: "resume-note" }, "Ты остановилась посреди занятия. Продолжим с того же места?"));
+      return sh.set(h("div", { class: "task explain" }, parts, h("div", { class: "row" }, h("button", { class: "btn primary", type: "button", onclick: resume }, "Продолжить"), go)));
+    }
+    sh.set(h("div", { class: "task explain" }, parts, h("div", { class: "row" }, go)));
+  }
+  // диалог целиком — прочитать и послушать, потом пропуски
+  function dlg(ph) {
+    const Dl = dlgById(ph.d);
+    sh.stage("диалог"); sh.count("");
+    const all = Dl.lines.map(dlgPlain).join(" ");
+    const listen = h("button", { class: "btn v-listen", type: "button", onclick: () => say(all) }, icon("speaker"), " Послушать диалог");
+    listen.hidden = !jaVoice;
+    sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, "ききましょう"), h("h2", {}, Dl.title),
+      h("div", { class: "ph-dlg in-dlg" }, Dl.lines.map((ln) => {
+        const side = ln.who === Dl.lines[0].who ? "a" : "b";
+        return h("div", { class: "in-line " + side }, wordIcon("p:" + ln.who, "in-ava"),
+          h("div", { class: "ph-say " + side }, h("div", {}, h("div", { class: "gr-line", lang: "ja" }, kanaText(dlgPlain(ln))), h("div", { class: "gr-ru" }, ln.ru)), sayBtn(dlgPlain(ln))));
+      })), listen,
+      h("p", { class: "muted" }, "Прочитай и послушай. Потом в диалоге будут пропуски — вставишь пропущенные слова."),
+      h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: () => queueRun("диалог · пропуски", dlgSteps(ph.d), false) }, "Заполнить пропуски"))));
+  }
+  function meet() {
+    let i = 0;
+    const show = () => {
+      sh.stage("герои"); sh.count(`${i} / ${DY_PEOPLE.length}`);
+      if (i >= DY_PEOPLE.length) return next();
+      const p = DY_PEOPLE[i];
+      sh.set(h("div", { class: "task" },
+        h("div", { class: "v-known" }, DY_PEOPLE.map((y, j) => h("span", { class: j < i ? "seen" : j === i ? "cur" : "" }, dyPic(y), j <= i ? h("span", { lang: "ja" }, y.call.split(" ")[0]) : null))),
+        dyPerson(p),
+        h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: () => { i++; show(); } }, i + 1 < DY_PEOPLE.length ? "Следующий герой" : "К диалогу"))));
+    };
+    show();
+  }
+  function is() { queueRun("せんせい ですか？", shuffle(IS.map((p) => ({ k: "is", p: p.id })))); }
+  function build() { queueRun("です / じゃないです", shuffle(IS.flatMap((p) => [{ k: "bd", p: p.id, neg: false }, { k: "bd", p: p.id, neg: true }])).slice(0, 6), false); }
+  function signs() { queueRun("вывески", SIGN4.map((x) => ({ k: "sign", s: x.id }))); }
+  function lang() { queueRun("какой это язык?", shuffle(DY_SIGNS.map((x) => ({ k: "lang", s: x.id })))); }
+  function rule() {
+    sh.stage("правило"); sh.count("");
+    const ex = (jp, ru) => h("div", { class: "gr-ex" }, ipLine(jp, ru), sayBtn(jp));
+    sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, "ぶんぽう"), h("h2", {}, "が できます / は できません"),
+      grPattern(grById("dekimasu")), grPattern(grById("dekimasen")),
+      h("p", {}, "できます — «умею, могу». Язык, которым владеешь, отмечают が. «Немного» — すこし перед できます. В отрицании が меняется на は."),
+      h("div", { class: "gr-exs" }, ex("カーラ さん は フランスご が できます。", "Кара говорит по-французски."), ex("カーラ さん は にほんご が すこし できます。", "Кара немного говорит по-японски."), ex("のだ さん は フランスご は できません。", "Нода-сан не говорит по-французски.")),
+      h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: next }, "Потренироваться"))));
+  }
+  function can() {
+    const keys = canPool();
+    const q = shuffle(keys.map((c) => ({ k: "canq", c }))).slice(0, 5).concat(shuffle(keys.map((c) => ({ k: "canb", c }))).slice(0, 4));
+    // Нода и французский — единственное «не говорит»: обязательно и в вопросах, и в сборке
+    ["canq", "canb"].forEach((k) => { if (!q.some((it) => it.k === k && it.c === "noda:フランスご")) q.push({ k, c: "noda:フランスご" }); });
+    queueRun("が できます", shuffle(q));
+  }
+  function read() {
+    sh.stage("чтение"); sh.count("");
+    sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, "よみましょう"), h("h2", {}, "Кто о себе рассказывает"),
+      h("p", { class: "muted" }, "Прочитай рассказы (учебник Genki, стр. 299). Нажми на динамик — послушаешь. Потом будут вопросы."),
+      h("div", { class: "rd-list" }, DY_READ.map((x) => rdCard(x, true))),
+      h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: next }, "К вопросам"))));
+  }
+  function rq() { queueRun("вопросы к чтению", DY_RQ.map((_, i) => ({ k: "rq", i }))); }
+  function mix() {
+    const pool = [].concat(IS.map((p) => ({ k: "is", p: p.id })), IS.map((p) => ({ k: "bd", p: p.id, neg: Math.random() < 0.5 })), SIGN4.map((x) => ({ k: "sign", s: x.id })),
+      DY_SIGNS.map((x) => ({ k: "lang", s: x.id })), dlgSteps("kimkara"), dlgSteps("nodakara"), canPool().map((c) => ({ k: Math.random() < 0.5 ? "canq" : "canb", c })), DY_RQ.map((_, i) => ({ k: "rq", i })));
+    queueRun("вперемешку", shuffle(pool).slice(0, 14), false);
+  }
+  function testEnd() {
+    sh.stage("итог"); sh.count("");
+    const score = stats.ok, tot = stats.tot;
+    if (!D.best || score > D.best.score) D.best = { score, tot, at: Date.now() };
+    save();
+    const great = score >= tot - 1;
+    sh.set(h("div", { class: "summary" },
+      h("div", { class: "say-row" }, mascot(great ? "happy" : "normal", great), bubble(great ? "congrats" : "cheer", great ? "Отлично! じゃないです и できます — твои" : "Загляни к героям и попробуй ещё")),
+      h("h2", {}, `${score} из ${tot}`),
+      h("div", { class: "row", style: "justify-content:center" },
+        h("button", { class: "btn primary", type: "button", onclick: () => { closeShell(); startDY("review"); } }, "Ещё раз"),
+        h("button", { class: "btn", type: "button", onclick: () => closeShell() }, "Готово"))));
+    if (great) petalBurst(document.querySelector(".summary"));
+  }
+  function finish() {
+    sh.stage("готово"); sh.count("");
+    delete D.res; D.done = true; award(10);
+    save();
+    sh.set(h("div", { class: "summary" },
+      h("div", { class: "say-row" }, mascot("happy", true), bubble("yay", "どうぞ よろしく！ Урок пройден")),
+      h("div", { class: "big-stats" }, h("div", {}, h("b", {}, stats.tot ? Math.round((100 * stats.ok) / stats.tot) + "%" : "—"), h("span", {}, "верно с первого раза"))),
+      h("p", { class: "note" }, "Теперь добавь в рассказ о себе, на каких языках ты говоришь, — как в упражнении 4 на стр. 40."),
+      h("div", { class: "row", style: "justify-content:center" },
+        h("button", { class: "btn primary", type: "button", onclick: () => { closeShell(); startMe(); } }, "Рассказать о себе"),
+        h("button", { class: "btn", type: "button", onclick: () => closeShell() }, "Готово"))));
+    petalBurst(document.querySelector(".summary"));
+  }
+  next();
+}
+// Карточка героя: кто он, откуда, на каких языках говорит
+function dyFacts(p) {
+  const out = [];
+  if (p.is) out.push(h("span", {}, wordIcon(p.is, "in-flag"), dyNoun(p, p.is)));
+  if (p.c && !p.is?.endsWith("じん")) out.push(h("span", {}, wordIcon("f:" + p.c, "in-flag"), vByW(p.c).ru));
+  if (p.langs) Object.keys(p.langs).forEach((l) => out.push(h("span", {}, wordIcon(l, "in-flag"), `${LANG_RU[l]}: ${["нет", "немного", "да"][p.langs[l]]}`)));
+  return h("div", { class: "in-facts" }, out);
+}
+function dyLines(p) {
+  const L = [];
+  if (p.is) L.push([`${p.call} は ${p.is} です。`, `${pRuName(p)} — ${dyNoun(p, p.is)}.`]);
+  if (p.not) L.push([`${p.not} じゃないです。`, `Не ${dyNoun(p, p.not)}.`]);
+  if (p.c && !p.is?.endsWith("じん")) L.push([`おくに は ${p.c} です。`, `Страна — ${vByW(p.c).ru}.`]);
+  if (p.langs) Object.keys(p.langs).sort((a, b) => p.langs[b] - p.langs[a]).forEach((l) => L.push([canLine(l, p.langs[l])[0], `${["Не говорит", "Немного говорит", "Говорит"][p.langs[l]]} ${LANG_RU[l]}.`]));
+  return L;
+}
+function dyPerson(p) {
+  const L = dyLines(p);
+  return h("div", { class: "meet in-meet" }, dyPic(p, "v-pic-big"), h("div", { class: "in-name big", lang: "ja" }, kanaText(p.call)), h("div", { class: "facts" }, h("span", {}, p.ru)), dyFacts(p),
+    ipListen(L, "Послушать"), ipSpeech(L), h("div", { class: "v-trap" }, h("b", { lang: "ja" }, "ポイント"), " ", p.tip));
+}
+function dySheet(p) {
+  openSheet(p.ru, (close) => [
+    h("div", { class: "sheet-head" }, h("div", {}, h("div", { class: "eyebrow", lang: "ja" }, "どうぞ よろしく"), h("h2", {}, p.ru)), h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))),
+    dyPerson(p),
+    h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn", type: "button", onclick: close }, "Закрыть"))]);
+}
+function dyChart(onPick) {
+  return h("div", { class: "in-chart" }, DY_PEOPLE.map((p) => h("button", { class: "in-person", type: "button", onclick: () => onPick(p), "aria-label": p.ru },
+    dyPic(p, "in-pic"), h("b", { lang: "ja" }, kanaText(p.call.split(" ")[0])), h("span", { class: "in-hon", lang: "ja" }, p.call.split(" ")[1]),
+    p.is ? h("span", { class: "dy-mini" }, wordIcon(p.is.endsWith("じん") ? "f:" + p.c : p.is, "in-flag"), p.is.endsWith("じん") ? vByW(p.c).ru : p.is === "かいしゃいん" ? "в компании" : dyNoun(p, p.is))
+      : h("span", { class: "dy-mini" }, wordIcon("フランスご", "in-flag"), h("span", { lang: "ja" }, "フランスご ✗")))));
+}
+
+/* ===================== Катакана: страны и столицы, «переставь знаки» (учебник Genki, стр. 302) ===================== */
+// [страна, по-русски, столица, по-русски]; первые девять — из учебника
+const KW_CAPS = [["マレーシア", "Малайзия", "クアラルンプール", "Куала-Лумпур"], ["オランダ", "Нидерланды", "アムステルダム", "Амстердам"], ["アメリカ", "США", "ワシントンDC", "Вашингтон"],
+  ["エジプト", "Египет", "カイロ", "Каир"], ["オーストラリア", "Австралия", "キャンベラ", "Канберра"], ["スウェーデン", "Швеция", "ストックホルム", "Стокгольм"],
+  ["インド", "Индия", "ニューデリー", "Нью-Дели"], ["アルゼンチン", "Аргентина", "ブエノスアイレス", "Буэнос-Айрес"], ["カナダ", "Канада", "オタワ", "Оттава"],
+  ["ロシア", "Россия", "モスクワ", "Москва"], ["イギリス", "Великобритания", "ロンドン", "Лондон"], ["フランス", "Франция", "パリ", "Париж"],
+  ["ドイツ", "Германия", "ベルリン", "Берлин"], ["スペイン", "Испания", "マドリード", "Мадрид"], ["イタリア", "Италия", "ローマ", "Рим"]];
+// «переставь знаки»: из учебника + слова катаканой из тем
+const KW_ANA_BOOK = ["ノート", "ペン", "メニュー", "ジーンズ"];
+const kwAnaWords = () => VOCAB_ALL.filter((x) => isKata(x.w) && !/[ぁ-ゖ]/.test(x.w)).map((x) => x.w);
+function kwState() {
+  if (!S.kw) S.kw = {};
+  return S.kw;
+}
+// Сопоставить: слева страны, справа столицы
+function matchTask(pairs, onDone) {
+  const right = shuffle(pairs.slice());
+  let sel = null, miss = 0, left = pairs.length;
+  const lb = new Map(), rb = new Map();
+  const fb = h("div", { class: "act-bar", hidden: true });
+  const mk = (pr, side) => {
+    const b = h("button", { class: "mt-btn", type: "button", lang: "ja" }, h("b", {}, kanaText(side ? pr[2] : pr[0])), h("small", { hidden: true }, side ? pr[3] : pr[1]));
+    b.addEventListener("click", () => {
+      if (b.classList.contains("ok")) return;
+      if (!side) { if (sel) lb.get(sel).classList.remove("sel"); sel = pr; b.classList.add("sel"); say(pr[0]); return; }
+      if (!sel) { b.classList.add("bad"); setTimeout(() => b.classList.remove("bad"), 400); return; }
+      if (sel === pr) {
+        [lb.get(pr), b].forEach((x) => { x.classList.remove("sel"); x.classList.add("ok"); x.querySelector("small").hidden = false; });
+        say(pr[2]); sel = null; left--;
+        if (!left) finish();
+      } else { miss++; b.classList.add("bad"); setTimeout(() => b.classList.remove("bad"), 400); }
+    });
+    (side ? rb : lb).set(pr, b);
+    return b;
+  };
+  function finish() {
+    const ok = miss <= 1;
+    if (ok) award(1);
+    fb.hidden = false;
+    fb.replaceChildren(h("div", { class: "act-verdict " + (ok ? "ok" : "bad") }, mascot(ok ? "happy" : "normal"),
+      h("div", {}, h("div", { class: "verdict-title" }, jpTitle(ok ? "good" : "oops"), miss ? `Ошибок: ${miss}` : "Без ошибок!", ok ? h("span", { class: "gain" }, "+1 ★") : null),
+        h("div", { class: "act-reveal" }, "Под каждым словом — как это по-русски."))), h("button", { class: "btn primary", type: "button", onclick: () => onDone(miss === 0, miss) }, "Дальше"));
+  }
+  return h("div", { class: "task gr-task" }, h("div", { class: "task-head" }, h("div", { class: "task-label" }, "Соедини страну со столицей: нажми страну, потом её столицу")),
+    h("div", { class: "mt-board" }, h("div", { class: "mt-col" }, pairs.map((pr) => mk(pr, 0))), h("div", { class: "mt-col" }, right.map((pr) => mk(pr, 1)))), fb);
+}
+// Прочитай катакану: что это за страна?
+function kwTaskRead(pr, onDone) {
+  const others = shuffle(KW_CAPS.filter((y) => y !== pr)).slice(0, 3).map((y) => y[1]);
+  return grTask(choiceTask({ label: "Прочитай: что это за страна?", show: pr[0], showJa: true, kind: "txt", say: pr[0],
+    options: shuffle([pr[1]].concat(others)), answer: pr[1], reveal: h("span", {}, h("b", { lang: "ja" }, kanaText(pr[0])), ` — ${pr[1]}, столица ${pr[2]} — ${pr[3]}`), onDone: ({ ok }) => onDone(ok) }));
+}
+// Переставь знаки, чтобы получилось слово (знаки — по слогам: ニュ вместе)
+function kwTaskAna(w, onDone) {
+  const x = vByW(w), toks = tokenize(w), need = toks.length, picked = [];
+  let mixd = toks.slice();
+  for (let t = 0; t < 10 && mixd.join("") === w; t++) mixd = shuffle(toks.slice());
+  const tiles = mixd.map((t, j) => ({ t, id: "a" + j }));
+  const slots = h("div", { class: "num-slots" }), pool = h("div", { class: "num-tiles" });
+  const fb = h("div", { class: "act-bar", hidden: true });
+  const hintBox = h("div", { class: "kw-hint" }, h("button", { class: "hint-chip as-btn", type: "button", onclick: () => hintBox.replaceChildren(wordIcon(w, "v-pic-s"), h("span", {}, x.ru)) }, "подсказка"));
+  let done = false, tries = 0;
+  const draw = () => {
+    slots.replaceChildren(...Array.from({ length: need }, (_, j) => h("button", { class: "num-slot v-slot" + (picked[j] ? " full" : ""), type: "button", lang: "ja", disabled: done || !picked[j], onclick: () => { picked.splice(j, 1); draw(); } }, picked[j] ? kanaText(picked[j].t) : "")));
+    pool.replaceChildren(...tiles.map((tl) => h("button", { class: "num-tile v-tile", type: "button", lang: "ja", disabled: done || picked.includes(tl), onclick: () => { picked.push(tl); draw(); if (picked.length === need) check(); } }, kanaText(tl.t))));
+  };
+  function check() {
+    done = true; tries++; draw();
+    const ok = picked.map((y) => y.t).join("") === w;
+    if (ok && tries === 1) award(1);
+    fb.hidden = false;
+    const nextBtn = h("button", { class: "btn primary", type: "button", onclick: () => onDone(tries === 1 && ok) }, "Дальше");
+    const again = h("button", { class: "btn", type: "button", onclick: () => { done = false; picked.length = 0; fb.hidden = true; draw(); } }, "Ещё раз");
+    fb.replaceChildren(h("div", { class: "act-verdict " + (ok ? "ok" : "bad") }, mascot(ok ? "happy" : "sad"),
+      h("div", {}, h("div", { class: "verdict-title" }, jpTitle(ok ? "good" : "oops"), ok ? "Верно" : "Не совсем", ok && tries === 1 ? h("span", { class: "gain" }, "+1 ★") : null),
+        h("div", { class: "act-reveal" }, ok ? h("span", { class: "kw-hint" }, wordIcon(w, "v-pic-s"), vReveal(x)) : "Попробуй ещё раз. Помни: ー тянет гласную, маленькие ッ и ュ — не в начале."))), ok ? nextBtn : again);
+    if (ok) say(w);
+  }
+  draw();
+  return h("div", { class: "task" }, h("div", { class: "task-head" }, h("div", { class: "task-label" }, "Переставь знаки, чтобы получилось слово")),
+    h("div", { class: "choice-card ja kw-mixed", lang: "ja" }, h("span", {}, kanaText(mixd.join("")))), hintBox, slots, pool, fb);
+}
+// mode: "caps" — страны и столицы, "ana" — переставь знаки
+function startKW(mode) {
+  const K = kwState();
+  const sh = openShell(mode === "caps" ? "Страны и столицы" : "Переставь знаки");
+  const stats = { ok: 0, tot: 0 };
+  let steps;
+  if (mode === "caps") {
+    const book = KW_CAPS.slice(0, 9), more = shuffle(KW_CAPS.slice(9));
+    steps = [{ k: "m", list: shuffle(book.slice()).slice(0, 5) }];
+    steps.push({ k: "m", list: book.filter((pr) => !steps[0].list.includes(pr)).concat(more.slice(0, 1)) });
+    steps.push({ k: "m", list: more.slice(1, 6) });
+    shuffle(KW_CAPS.slice()).slice(0, 6).forEach((pr) => steps.push({ k: "r", pr }));
+  } else {
+    const rest = shuffle(kwAnaWords().filter((w) => !KW_ANA_BOOK.includes(w))).slice(0, 6);
+    steps = KW_ANA_BOOK.concat(rest).map((w) => ({ k: "a", w }));
+  }
+  let i = 0;
+  const serve = () => {
+    sh.progress(i / steps.length); sh.count(`${i} / ${steps.length}`);
+    sh.stage(mode === "caps" ? (steps[i] && steps[i].k === "r" ? "читаем катакану" : "соедини пары") : i < KW_ANA_BOOK.length ? "из учебника" : "слова из тем");
+    if (i >= steps.length) return end();
+    const st = steps[i], done = (ok) => { stats.tot++; if (ok) stats.ok++; save(); i++; serve(); };
+    if (st.k === "m") sh.set(matchTask(st.list, done));
+    else if (st.k === "r") sh.set(kwTaskRead(st.pr, done));
+    else sh.set(kwTaskAna(st.w, done));
+  };
+  const end = () => {
+    sh.progress(1); sh.stage("готово"); sh.count("");
+    const key = mode === "caps" ? "capsBest" : "anaBest";
+    if (!K[key] || stats.ok > K[key].score) K[key] = { score: stats.ok, tot: stats.tot, at: Date.now() };
+    save();
+    const great = stats.ok >= stats.tot - 1;
+    sh.set(h("div", { class: "summary" },
+      h("div", { class: "say-row" }, mascot(great ? "happy" : "normal", great), bubble(great ? "congrats" : "cheer", great ? "Катакана читается как родная!" : "Ещё разок — и будет легко")),
+      h("h2", {}, `${stats.ok} из ${stats.tot}`),
+      h("div", { class: "row", style: "justify-content:center" },
+        h("button", { class: "btn primary", type: "button", onclick: () => { closeShell(); startKW(mode); } }, "Ещё раз"),
+        h("button", { class: "btn", type: "button", onclick: () => closeShell() }, "Готово"))));
+    if (great) petalBurst(document.querySelector(".summary"));
+  };
+  serve();
 }
 
 /* Игра «Апорт»: чтение знаков */
@@ -6908,7 +7728,8 @@ function wordsView() {
   const dict = h("div", { class: "v-dict" }, groups.length ? groups.map(([st, l]) => [h("div", { class: "v-dict-h" }, st.title), l.map(wordRow)])
     : h("p", { class: "muted" }, wordsFilter === "known" ? "Пока пусто: слово попадает сюда после трёх верных ответов подряд." : "Все слова выучены!"));
   return h("div", {}, head, h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Темы"), cats,
-    h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Знакомство"), introPanel(),
+    h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Знакомство"), introPanel(), dyPanel(),
+    h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Катакана"), kwPanel(),
     h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Фразы"), phrPanel(),
     h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Грамматика"), gramPanel(),
     h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Словарик"), seg, dict);
@@ -6927,6 +7748,37 @@ function introPanel() {
       btn(I.res ? "Продолжить" : "Учить", () => startIntro("learn"), !I.done),
       btn("Тренировка", () => startIntro("review"), !!I.done),
       btn("О себе", () => startMe())));
+}
+// Урок «どうぞ よろしく»: герои (нажатие — карточка), занятие и тренировка
+function dyPanel() {
+  const D = dyState();
+  const btn = (t, f, primary) => h("button", { class: "btn" + (primary ? " primary" : ""), type: "button", onclick: f }, t);
+  return h("section", { class: "panel gr-panel in-panel" },
+    h("div", { class: "gr-panel-top" },
+      h("div", {}, h("div", { class: "eyebrow", lang: "ja" }, "どうぞ よろしく"), h("h3", {}, "Работа и языки")),
+      h("span", { class: "v-cat-n num" }, D.done ? "✓" : "", D.res ? h("i", { class: "v-cat-dot", title: "Начато" }) : null)),
+    h("div", { class: "muted v-line" }, "Кем вы работаете, откуда вы, на каких языках говорите: じゃないです, が できます, вывески на разных языках и чтение." + (D.best ? ` Лучшая тренировка ${D.best.score}/${D.best.tot}.` : "")),
+    dyChart(dySheet),
+    h("div", { class: "v-actions three" },
+      btn(D.res ? "Продолжить" : "Учить", () => startDY("learn"), !D.done),
+      btn("Тренировка", () => startDY("review"), !!D.done),
+      btn("О себе", () => startMe())));
+}
+// Катакана: игры по учебнику и темы со словами катаканой
+function kwPanel() {
+  const K = kwState(), best = (b) => (b ? ` · лучший ${b.score}/${b.tot}` : "");
+  const game = (ico, title, sub, f) => h("button", { class: "v-cat", type: "button", onclick: f }, wordIcon(ico, "v-cat-ico"),
+    h("span", { class: "v-cat-main" }, h("b", {}, title), h("span", { class: "muted" }, sub)), h("span", { class: "v-cat-n" }, "▶"));
+  const theme = (id) => { const st = vSet(id), n = vKnownN(st.words);
+    return h("button", { class: "v-cat" + (n === st.words.length ? " done" : ""), type: "button", onclick: () => catSheet(st) }, wordIcon(st.icon, "v-cat-ico"),
+      h("span", { class: "v-cat-main" }, h("b", {}, st.title), h("span", { class: "muted", lang: "ja" }, st.jp), h("span", { class: "v-progress thin" }, h("span", { style: `width:${(n / st.words.length) * 100}%` }))),
+      h("span", { class: "v-cat-n num" }, `${n}/${st.words.length}`)); };
+  return h("section", { class: "panel gr-panel kw-panel" },
+    h("div", { class: "gr-panel-top" }, h("div", {}, h("div", { class: "eyebrow", lang: "ja" }, "カタカナ れんしゅう"), h("h3", {}, "Читаем и собираем"))),
+    h("div", { class: "muted v-line" }, "Упражнения с листков: тэнтэн и мару, маленькая ッ, страны и столицы, «переставь знаки». Следи за парами シ/ツ и ソ/ン!"),
+    h("div", { class: "v-cats" }, theme("kdaku"), theme("ktsu"),
+      game("くに", "Страны и столицы", "オランダ — アムステルダム" + best(K.capsBest), () => startKW("caps")),
+      game("メニュー", "Переставь знаки", "ニュメー → メニュー" + best(K.anaBest), () => startKW("ana"))));
 }
 // Фразы: разговорник по порциям (строчка открывает фразу с диалогом) и занятия
 function phrPanel() {
