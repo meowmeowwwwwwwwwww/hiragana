@@ -473,6 +473,112 @@ const WordIcons = (() => {
       "おしごとは？": fr("#F1ECFF", kim(34, 54, 16) + think(70, 30, `<rect x="61" y="26" width="18" height="12" rx="2" fill="#C98E5A" ${st(2.2)}/><path d="M66 26 V23 H74 V26" fill="none" ${st(2)}/>`) +
         `<text x="86" y="62" font-size="18" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" fill="#FF7FA8">?</text>`)
     });
+    // ---- урок «かぞくは 3にんです»: семья, люди, счёт людей, города Японии, страны ----
+    // фигуры членов семьи (cx, cy, r) — для картинок к словам и «фотографий» в уроке (ключ "fm:id")
+    const bun = (cx, cy, r, c) => `<circle cx="${cx}" cy="${cy - r * 1.02}" r="${r * 0.42}" fill="${c}" ${st(4)}/>`;
+    const pigtails = (cx, cy, r, c) => [-1, 1].map((s) => `<path d="M${cx + s * r * 0.8} ${cy - r * 0.5} Q${cx + s * r * 1.75} ${cy - r * 0.3} ${cx + s * r * 1.45} ${cy + r * 0.85} Q${cx + s * r * 1.2} ${cy + r * 0.2} ${cx + s * r * 0.92} ${cy + r * 0.05} Z" fill="${c}" ${st(3.4)}/>`).join("");
+    const mustache = (cx, cy, r) => { const k = r / 30, y = cy + r * 0.2 + 2.6 * k; return `<path d="M${cx - 9 * k} ${y + 2 * k} Q${cx - 4.5 * k} ${y - 2.5 * k} ${cx} ${y + 0.5 * k} Q${cx + 4.5 * k} ${y - 2.5 * k} ${cx + 9 * k} ${y + 2 * k}" fill="#8A8290" ${st(2 * k)}/>`; };
+    const FIG = {
+      father: (cx, cy, r) => person(cx, cy, r, { hair: "#A8A0B0", shirt: "#3E4A6E", collar: "#fff", tie: "#FF7FA8" }) + mustache(cx, cy, r),
+      mother: (cx, cy, r) => bun(cx, cy, r, "#5E3B2A") + person(cx, cy, r, { hair: "#5E3B2A", shirt: "#9FD49A", collar: "#fff" }),
+      obro: (cx, cy, r) => person(cx, cy, r, { hair: "#3E2A2A", shirt: "#5E6478", collar: "#fff", tie: "#AED8FF" }),
+      osis: (cx, cy, r) => person(cx, cy, r, { long: true, hair: "#6E4632", shirt: "#5FC2B0" }),
+      ybro: (cx, cy, r) => spiky(cx, cy, r, "#2E2630") + person(cx, cy, r, { hair: "#2E2630", shirt: "#AED8FF" }),
+      ysis: (cx, cy, r) => pigtails(cx, cy, r, "#3E2A2A") + person(cx, cy, r, { hair: "#3E2A2A", shirt: "#FFB347" }),
+      hus: (cx, cy, r) => person(cx, cy, r, { hair: "#2E2630", shirt: "#FFE27A", collar: "#fff" }) + glasses(cx, cy, r),
+      wife: (cx, cy, r) => bob(cx, cy, r, "#7A4E36") + person(cx, cy, r, { hair: "#7A4E36", shirt: "#FFB0CD" }),
+      kid: (cx, cy, r) => person(cx, cy + r * 0.28, r * 0.78, { hair: "#2E2630", shirt: "#8FC9A8" }),
+      kid2: (cx, cy, r) => person(cx, cy + r * 0.28, r * 0.78, { long: true, hair: "#4A3530", shirt: "#FFD2E2" }) + ribbon(cx + r * 0.62, cy - r * 0.32, "#FF7FA8", r / 30),
+      meF: (cx, cy, r) => person(cx, cy, r, { long: true, hair: "#8A5A3C", shirt: "#FF7F9C" }),
+      meM: (cx, cy, r) => person(cx, cy, r, { hair: "#4A3530", shirt: "#fff", collar: "#AED8FF" }),
+      suzuki: (cx, cy, r) => person(cx, cy, r, { long: true, hair: "#2E2630", shirt: "#E8606E" }) + bangs(cx, cy, r, "#2E2630")
+    };
+    const FIG_BG = { father: "#E3F0FF", mother: "#E8F6E2", obro: "#EDE6FF", osis: "#E0F5F1", ybro: "#E3F0FF", ysis: "#FFF3D6", hus: "#FFF3D6", wife: "#FFE1EC", kid: "#E8F6E2", kid2: "#FFE8F0", meF: "#FFE8F0", meM: "#E3F0FF", suzuki: "#FFE8EC" };
+    const figPic = (id) => portrait(FIG_BG[id], FIG[id](50, 42, 24));
+    Object.keys(FIG).forEach((id) => { I["fm:" + id] = figPic(id); });
+    I["p:suzuki"] = figPic("suzuki");
+    // о своей семье — домик в уголке, о чужой (вежливо) — цветок
+    const houseB = `<circle cx="80" cy="80" r="15" fill="#fff" ${st(3.4)}/><path d="M71 80 L80 71 L89 80 V89 H71 Z" fill="#FFB0CD" ${st(2.6)}/><rect x="77.5" y="82" width="5" height="7" fill="#fff" ${st(2)}/>`;
+    const politeB = `<circle cx="80" cy="80" r="15" fill="#FFF1C4" ${st(3.4)}/>` + flower(80, 80, 4.6, "#FF9EC0", 2.2);
+    const FAM_WORDS = [["father", "ちち", "おとうさん"], ["mother", "はは", "おかあさん"], ["obro", "あに", "おにいさん"], ["osis", "あね", "おねえさん"], ["ybro", "おとうと", "おとうとさん"],
+      ["ysis", "いもうと", "いもうとさん"], ["hus", "おっと", "ごしゅじん"], ["wife", "つま", "おくさん"], ["kid", "こども", "おこさん"]];
+    FAM_WORDS.forEach(([id, my, your]) => { I[my] = figPic(id) + houseB; I[your] = figPic(id) + politeB; });
+    // люди
+    Object.assign(I, {
+      "わたしたち": fr("#FFF1F6", FIG.wife(24, 46, 12) + FIG.hus(76, 46, 12) + FIG.meF(50, 40, 15) + heart(50, 16, 0.55) + spark(16, 22, 4) + spark(84, 22, 4, "#9A7BFF") +
+        `<path d="M14 82 Q50 92 86 82" fill="none" stroke="#FF9EC0" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 6"/>`),
+      "おとこのひと": fr("#E3F0FF", person(50, 40, 22, { hair: "#3E2A2A", shirt: "#5E6FA8", collar: "#fff", tie: "#FFE27A" }) + spark(16, 22, 5)),
+      "おんなのひと": fr("#FFE8F0", person(50, 40, 22, { long: true, hair: "#5E3B2A", shirt: "#FF9EC0" }) + spark(84, 22, 5, "#9A7BFF")),
+      "おとこのこ": fr("#E8F6E2", spiky(50, 50, 17, "#2E2630") + person(50, 50, 17, { hair: "#2E2630", shirt: "#FFE27A" }) + spark(18, 24, 5) + spark(82, 28, 4, "#FFB0CD")),
+      "おんなのこ": fr("#FFF3D6", pigtails(50, 50, 17, "#4A3530") + person(50, 50, 17, { hair: "#4A3530", shirt: "#FFB0CD" }) + ribbon(50 + 17 * 0.8, 50 - 17 * 0.8, "#FF7FA8", 0.75) + spark(18, 24, 5, "#9A7BFF"))
+    });
+    // счёт людей: n человечков; 0 — «сколько?»
+    const CROWD = { 1: [[50, 40, 20]], 2: [[30, 42, 15], [70, 42, 15]], 3: [[22, 46, 12], [50, 38, 13], [78, 46, 12]], 4: [[30, 26, 10.5], [70, 26, 10.5], [30, 60, 10.5], [70, 60, 10.5]],
+      5: [[20, 26, 9.5], [50, 26, 9.5], [80, 26, 9.5], [34, 60, 9.5], [66, 60, 9.5]], 6: [[20, 26, 9.5], [50, 26, 9.5], [80, 26, 9.5], [20, 60, 9.5], [50, 60, 9.5], [80, 60, 9.5]] };
+    const CROWD_O = [{ shirt: "#FF9EC0", long: true }, { shirt: "#AED8FF", hair: "#2E2630" }, { shirt: "#FFE27A", hair: "#5E3B2A" }, { shirt: "#9FD49A", long: true, hair: "#3E2A2A" },
+      { shirt: "#D8BDFF", hair: "#A8A0B0" }, { shirt: "#FFB347", long: true, hair: "#8A5A3C" }];
+    const crowd = (n) => fr("#FFF8EE", CROWD[n].map(([x, y, r], i) => person(x, y, r, CROWD_O[i])).join("") +
+      `<circle cx="84" cy="80" r="11" fill="#FF7FA8" ${st(3)}/><text x="84" y="86" font-size="16" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" fill="#fff">${n}</text>`);
+    Object.assign(I, { "ひとり": crowd(1), "ふたり": crowd(2), "さんにん": crowd(3), "よにん": crowd(4), "ごにん": crowd(5), "ろくにん": crowd(6),
+      "なんにん": fr("#F1ECFF", [[22, 46, 12], [50, 38, 13], [78, 46, 12]].map(([x, y, r]) => person(x, y, r, { hair: "#B8AEC0", shirt: "#D9CCD3" })).join("") + bubble(60, 66, 26, "?")),
+      "どこ": `<path d="M10 30 L36 20 L64 30 L90 20 V80 L64 90 L36 80 L10 90 Z" fill="#E6F6EE" ${st()}/><path d="M36 20 V80 M64 30 V90" stroke="${O}" stroke-width="3" opacity=".35"/>` +
+        `<path d="M18 62 Q30 52 44 60 T76 56" fill="none" stroke="#AED8FF" stroke-width="5" stroke-linecap="round"/>` +
+        `<path d="M58 54 Q44 36 44 26 A14 14 0 0 1 72 26 Q72 36 58 54 Z" fill="#FF7FA8" ${st(4)}/><text x="58" y="33" font-size="16" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" fill="#fff">?</text>`
+    });
+    // города и места Японии
+    const sea = (y = 70) => `<path d="M6 ${y} Q20 ${y - 5} 34 ${y} T62 ${y} T94 ${y} V78 Q94 92 80 92 H20 Q6 92 6 78 Z" fill="#AED8FF"/><path d="M14 ${y + 10} q6 -4 12 0 M58 ${y + 12} q6 -4 12 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+    Object.assign(I, {
+      // замок Осаки: каменное основание, белые стены, зелёные крыши
+      "おおさか": fr("#EAF4FF", `<path d="M16 90 L24 66 H76 L84 90 Z" fill="#C9C2CC" ${st(4)}/><path d="M30 76 h8 M46 82 h8 M62 76 h8" stroke="${O}" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>` +
+        `<rect x="30" y="50" width="40" height="16" fill="#fff" ${st(4)}/><path d="M22 52 Q50 42 78 52 L72 44 H28 Z" fill="#5FAE8A" ${st(3.4)}/>` +
+        `<rect x="36" y="32" width="28" height="12" fill="#fff" ${st(4)}/><path d="M28 34 Q50 24 72 34 L66 26 H34 Z" fill="#5FAE8A" ${st(3.4)}/>` +
+        `<path d="M40 26 Q50 12 60 26 Z" fill="#5FAE8A" ${st(3.4)}/><path d="M42 18 l-4 -6 M58 18 l4 -6" stroke="#FFD84D" stroke-width="4" stroke-linecap="round"/>` +
+        `<rect x="45" y="56" width="10" height="10" rx="2" fill="#5A3848" opacity=".2"/><rect x="46" y="36" width="8" height="7" rx="2" fill="#5A3848" opacity=".2"/>` + spark(14, 22, 5) + spark(86, 24, 4, "#FFB0CD")),
+      // Хоккайдо: снежная гора и корова
+      "ほっかいどう": fr("#E3F0FF", `<path d="M6 60 L32 22 L52 50 L66 34 L94 62 V78 Q94 92 80 92 H20 Q6 92 6 78 Z" fill="#B9E6A8"/><path d="M6 60 L32 22 L52 50 L66 34 L94 62" fill="none" ${st(4)}/>` +
+        `<path d="M24 34 L32 22 L40 34 L36 32 L32 36 L28 32 Z" fill="#fff" ${st(2.6)}/><path d="M60 42 L66 34 L72 42 L68 40 L64 43 Z" fill="#fff" ${st(2.6)}/>` +
+        `<ellipse cx="52" cy="72" rx="22" ry="13" fill="#fff" ${st(4)}/><path d="M42 64 q6 2 4 8 q-6 2 -8 -4 Z M58 70 q8 -2 8 6 q-6 4 -10 -2 Z" fill="${O}"/>` +
+        `<rect x="34" y="80" width="6" height="10" rx="2" fill="#fff" ${st(3)}/><rect x="62" y="80" width="6" height="10" rx="2" fill="#fff" ${st(3)}/>` +
+        `<circle cx="28" cy="64" r="10" fill="#fff" ${st(4)}/><ellipse cx="25" cy="69" rx="7" ry="5" fill="#FFC0D6" ${st(2.6)}/><circle cx="25" cy="61" r="1.8" fill="${O}"/><path d="M22 54 l-4 -4 M32 55 l4 -4" stroke="${O}" stroke-width="3" stroke-linecap="round"/>` +
+        `<path d="M82 14 v10 M77 19 h10 M78.5 15.5 l7 7 M85.5 15.5 l-7 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M14 14 v8 M10 18 h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`),
+      // Хиросима: красные ворота тории в море
+      "ひろしま": fr("#FFF1E6", `<circle cx="78" cy="26" r="9" fill="#FFD84D" ${st(3)}/>` + sea(66) +
+        `<path d="M14 26 Q50 18 86 26 L84 34 Q50 28 16 34 Z" fill="#FF5C6C" ${st(4)}/><rect x="20" y="40" width="60" height="7" fill="#FF5C6C" ${st(3.4)}/>` +
+        `<rect x="27" y="32" width="9" height="50" fill="#FF5C6C" ${st(4)}/><rect x="64" y="32" width="9" height="50" fill="#FF5C6C" ${st(4)}/><rect x="46" y="34" width="8" height="7" fill="#FF5C6C" ${st(3)}/>`),
+      // Окинава: море, солнце, пальма и гибискус
+      "おきなわ": fr("#E6F7FF", `<circle cx="24" cy="26" r="10" fill="#FFD84D" ${st(3)}/><path d="M24 10 v-2 M10 26 h-2 M13 15 l-2 -2 M35 15 l2 -2" stroke="#FFB347" stroke-width="3" stroke-linecap="round"/>` + sea(64) +
+        `<path d="M66 82 Q64 56 72 34" fill="none" stroke="${O}" stroke-width="11" stroke-linecap="round"/><path d="M66 82 Q64 56 72 34" fill="none" stroke="#C98E5A" stroke-width="6" stroke-linecap="round"/>` +
+        `<path d="M72 34 Q60 22 46 30 Q60 28 72 34 Z M72 34 Q78 18 92 22 Q80 24 72 34 Z M72 34 Q86 34 92 46 Q82 38 72 34 Z M72 34 Q64 40 56 50 Q60 40 72 34 Z" fill="#5FAE58" ${st(3)}/>` +
+        `<path d="M6 92 V84 Q20 76 40 82 Q46 86 46 92 Z" fill="#FFE8B0"/>` + flower(26, 80, 5, "#FF5C6C", 2.4)),
+      // прочее
+      "かわいい": fr("#FFE8F0", FIG.kid2(50, 46, 26) + heart(18, 26, 0.6) + heart(82, 24, 0.75) + heart(84, 62, 0.45, "#FFB0CD") + spark(20, 66, 5)),
+      "しゃしん": `<g transform="rotate(-8 50 50)"><rect x="12" y="16" width="76" height="68" rx="4" fill="#fff" ${st()}/><rect x="20" y="24" width="60" height="44" fill="#AED8FF" ${st(3)}/>` +
+        `<path d="M20 58 Q40 50 50 56 T80 54 V68 H20 Z" fill="#B9E6A8"/>` + FIG.hus(38, 46, 7.5) + FIG.wife(54, 46, 7.5) + FIG.kid(66, 52, 6) + `<rect x="20" y="24" width="60" height="44" fill="none" ${st(3)}/></g>` +
+        `<rect x="40" y="6" width="20" height="10" rx="2" fill="#FFE27A" opacity=".85" transform="rotate(-8 50 11)"/>`
+    });
+    // фразы урока: かわいい ですね, おいくつ ですか
+    const snap = (x, y, s, inner) => `<g transform="translate(${x} ${y}) rotate(6) scale(${s})"><rect x="-20" y="-18" width="40" height="38" rx="3" fill="#fff" ${st(4 / s)}/><rect x="-15" y="-13" width="30" height="24" fill="#FFE8F0"/>${inner}<rect x="-15" y="-13" width="30" height="24" fill="none" ${st(2.4 / s)}/></g>`;
+    const cake = (x, y) => `<rect x="${x - 14}" y="${y}" width="28" height="14" rx="4" fill="#FFE1EC" ${st(3)}/><path d="M${x - 14} ${y + 5} q4.7 4 9.3 0 q4.7 4 9.3 0 q4.7 4 9.4 0" fill="none" stroke="#FF9EC0" stroke-width="2.6"/>` +
+      [-7, 0, 7].map((d) => `<rect x="${x + d - 1.6}" y="${y - 9}" width="3.2" height="9" rx="1" fill="#AED8FF" ${st(1.8)}/><path d="M${x + d} ${y - 15} q-2.6 3.4 0 5 q2.6 -1.6 0 -5 Z" fill="#FFB347"/>`).join("");
+    Object.assign(I, {
+      "かわいい ですね": fr("#FFE8F0", kim(30, 48, 15) + snap(70, 46, 1.15, FIG.kid(0, -6, 9)) + heart(66, 16, 0.55) + heart(84, 24, 0.4, "#FFB0CD") + spark(14, 20, 4)),
+      "おいくつ ですか": fr("#FFF3D6", FIG.kid(34, 46, 22) + bubble(58, 14, 26, "?") + cake(72, 70) + spark(16, 20, 4, "#9A7BFF"))
+    });
+    // страны из учебника Genki (стр. 302): флаги
+    const h3 = (a, b, c) => `<rect width="70" height="50" rx="4" fill="${b}"/><path d="M4 0 H66 Q70 0 70 4 V16.7 H0 V4 Q0 0 4 0 Z" fill="${a}"/><path d="M0 33.3 H70 V46 Q70 50 66 50 H4 Q0 50 0 46 Z" fill="${c}"/>`;
+    const v3 = (a, b, c) => `<rect width="70" height="50" rx="4" fill="${b}"/><path d="M4 0 H23.3 V50 H4 Q0 50 0 46 V4 Q0 0 4 0 Z" fill="${a}"/><path d="M46.7 0 H66 Q70 0 70 4 V46 Q70 50 66 50 H46.7 Z" fill="${c}"/>`;
+    const maple = `<path d="M35 9 L38 16 L42 14 L41 23 L47 18 L48 22 L54 21 L51 27 L54 29 L44 35 L45 39 L36 37 V44 H34 V37 L25 39 L26 35 L16 29 L19 27 L16 21 L22 22 L23 18 L29 23 L28 14 L32 16 Z" fill="#FF5C6C"/>`;
+    Object.assign(FLAG, {
+      nl: h3("#FF5C6C", "#fff", "#4A6FC8"),
+      eg: h3("#FF5C6C", "#fff", "#3E3A4A") + `<path d="M35 19 L39 22 L38 30 H32 L31 22 Z" fill="#E8B23C"/><circle cx="35" cy="20" r="2.6" fill="#E8B23C"/>`,
+      au: `<rect width="70" height="50" rx="4" fill="#3E4A9E"/><g transform="scale(0.5)">${FLAG.uk}</g>` + pstar(17.5, 38, 6, "#fff") + pstar(52, 12, 3.2, "#fff") + pstar(60, 24, 3.2, "#fff") + pstar(52, 38, 3.4, "#fff") + pstar(44, 24, 3, "#fff"),
+      se: `<rect width="70" height="50" rx="4" fill="#4A7FD8"/><rect x="20" width="10" height="50" fill="#FFD84D"/><rect y="20" width="70" height="10" fill="#FFD84D"/>`,
+      in: h3("#FF9E4A", "#fff", "#3FA86B") + `<circle cx="35" cy="25" r="6" fill="none" stroke="#3E4A9E" stroke-width="1.8"/><circle cx="35" cy="25" r="1.6" fill="#3E4A9E"/>` +
+        [0, 45, 90, 135].map((a) => `<path d="M35 19 V31" stroke="#3E4A9E" stroke-width="1" transform="rotate(${a} 35 25)"/>`).join(""),
+      ar: h3("#7EC8F0", "#fff", "#7EC8F0") + `<circle cx="35" cy="25" r="5" fill="#FFD84D" stroke="#E8955A" stroke-width="1.4"/>`,
+      ca: v3("#FF5C6C", "#fff", "#FF5C6C").replace(/H23\.3/g, "H17.5").replace(/M46\.7 0/, "M52.5 0").replace(/H46\.7 Z/, "H52.5 Z") + maple
+    });
+    Object.assign(I, { "オランダ": country("nl"), "エジプト": country("eg"), "オーストラリア": country("au"), "スウェーデン": country("se"), "インド": country("in"), "アルゼンチン": country("ar"), "カナダ": country("ca") });
   }
   return { get: (w) => I[w], has: (w) => !!I[w], all: () => Object.keys(I) };
 })();
