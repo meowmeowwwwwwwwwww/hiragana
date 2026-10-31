@@ -722,6 +722,8 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .v-count { font-size: 18px; font-weight: 800; color: var(--primary); }
 .v-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .v-actions .btn { width: 100%; }
+.v-actions.one { grid-template-columns: 1fr; margin-top: 8px; }
+.v-actions .btn.wide { grid-column: 1 / -1; }
 .v-seg { margin: 4px 0 10px; }
 .v-dict { display: grid; gap: 6px; }
 .v-row { display: grid; grid-template-columns: 44px 1fr auto auto; align-items: center; gap: 10px; width: 100%; padding: 6px 12px 6px 6px; border-radius: 18px; border: 3px solid #fff; background: rgb(255 255 255 / .85); box-shadow: 0 2px 0 var(--line); text-align: left; color: var(--ink); }
@@ -4608,7 +4610,7 @@ function startVocab(mode, only, setId = "all") {
   const SET = vSet(setId), WORDS = SET.words;
   const GROUPS = []; for (let g = 0; g < WORDS.length; g += 5) GROUPS.push(WORDS.slice(g, g + 5));
   const v = vState();
-  const titles = { learn: SET.title, review: "Повторение", test: "Тест" };
+  const titles = { learn: SET.title, review: "Повторение", write: "Письмо", test: "Тест" };
   const sh = openShell(titles[mode]);
   const phases = [];
   if (mode === "learn") {
@@ -4618,6 +4620,7 @@ function startVocab(mode, only, setId = "all") {
     if (GROUPS.length > 1) phases.push({ t: "mix" });
     phases.push({ t: "finish" });
   } else if (mode === "review") phases.push({ t: "review" }, { t: "finish" });
+  else if (mode === "write") phases.push({ t: "writeAll" }, { t: "finish" });
   else phases.push({ t: "test" }, { t: "testEnd" });
   const stats = { ok: 0, tot: 0 };
   let pi = -1, sub = null;
@@ -4629,7 +4632,7 @@ function startVocab(mode, only, setId = "all") {
   const gname = (g) => (GROUPS.length > 1 ? `${g * 5 + 1}–${g * 5 + GROUPS[g].length}` : SET.title.toLowerCase());
   function run(ph) {
     sh.count("");
-    ({ intro, meet, quiz, build, write, traps, mix, review, test, finish, testEnd })[ph.t](ph.g);
+    ({ intro, meet, quiz, build, write, traps, mix, review, writeAll, test, finish, testEnd })[ph.t](ph.g);
   }
   // очередь заданий: ошибка — задание вернётся через пару шагов
   function queueRun(stage, st, makeQueue, serveOne, again = true) {
@@ -4725,6 +4728,11 @@ function startVocab(mode, only, setId = "all") {
     const kinds = canListen() ? ["pk", "kr", "bd", "ls"] : ["pk", "kr", "bd"];
     queueRun(only && only.length ? "повторение" : `${SET.title.toLowerCase()} · все слова`, null, () => shuffle(words.map((x, j) => ({ w: x.w, k: j < nWrite ? "wr" : x.trap && Math.random() < 0.5 ? "sp" : pick1(kinds) }))), (it, done) => taskOf(it, done));
   }
+  function writeAll() {
+    // все слова темы только письмом, сначала самые слабые
+    const words = only && only.length ? only.map(vByW) : shuffle(WORDS.slice()).sort((a, b) => vLevel(a.w) - vLevel(b.w));
+    queueRun(only && only.length ? "повторение" : SET.title.toLowerCase(), null, () => words.map((x) => ({ w: x.w, k: "wr" })), (it, done) => taskOf(it, done), false);
+  }
   const misses = [];
   function test() {
     // как на тесте: каждое слово по одному разу, без повторов
@@ -4760,7 +4768,7 @@ function startVocab(mode, only, setId = "all") {
     save();
     const n = vKnownN(WORDS);
     sh.set(h("div", { class: "summary" },
-      h("div", { class: "say-row" }, mascot("happy", true), bubble("yay", mode === "learn" ? `Тема «${SET.title}» пройдена!` : "Повторение готово")),
+      h("div", { class: "say-row" }, mascot("happy", true), bubble("yay", mode === "learn" ? `Тема «${SET.title}» пройдена!` : mode === "write" ? "Все слова написаны!" : "Повторение готово")),
       h("div", { class: "big-stats" }, h("div", {}, h("b", {}, stats.tot ? Math.round((100 * stats.ok) / stats.tot) + "%" : "—"), h("span", {}, "верно с первого раза")), h("div", {}, h("b", {}, `${n}/${WORDS.length}`), h("span", {}, "слов выучено"))),
       h("p", { class: "note" }, "Слово считается выученным после трёх верных ответов подряд. Повторяй понемногу каждый день, а накануне теста пройди пробный тест."),
       h("div", { class: "row", style: "justify-content:center" },
@@ -6921,7 +6929,8 @@ function wordsView() {
     h("div", { class: "v-actions three" },
       btn("Карточки", () => startCards("all")),
       btn("Повторить всё", () => startVocab("review", null, "all"), true),
-      btn("Тест", () => startVocab("test", null, "all"))));
+      btn("Тест", () => startVocab("test", null, "all"))),
+    h("div", { class: "v-actions one" }, btn("Повторить всё письмом", () => startVocab("write", null, "all"))));
   const cats = h("div", { class: "v-cats" }, VOCAB_SETS.map((st) => {
     const n = vKnownN(st.words), res = v.res[st.id];
     return h("button", { class: "v-cat" + (n === st.words.length ? " done" : ""), type: "button", onclick: () => catSheet(st) },
@@ -7058,7 +7067,8 @@ function catSheet(st) {
         h("button", { class: "btn primary", type: "button", onclick: go(() => startVocab("learn", null, st.id)) }, res ? "Продолжить" : "Учить"),
         h("button", { class: "btn", type: "button", onclick: go(() => startCards(st.id)) }, "Карточки"),
         h("button", { class: "btn", type: "button", onclick: go(() => startVocab("review", null, st.id)) }, `Повторить все ${st.words.length}`),
-        h("button", { class: "btn", type: "button", onclick: go(() => startVocab("test", null, st.id)) }, "Тест"))];
+        h("button", { class: "btn", type: "button", onclick: go(() => startVocab("test", null, st.id)) }, "Тест"),
+        h("button", { class: "btn wide", type: "button", onclick: go(() => startVocab("write", null, st.id)) }, "Повторить все письмом"))];
   });
 }
 function wordSheet(x) {
