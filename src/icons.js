@@ -579,33 +579,16 @@ const WordIcons = (() => {
       ca: v3("#FF5C6C", "#fff", "#FF5C6C").replace(/H23\.3/g, "H17.5").replace(/M46\.7 0/, "M52.5 0").replace(/H46\.7 Z/, "H52.5 Z") + maple
     });
     Object.assign(I, { "オランダ": country("nl"), "エジプト": country("eg"), "オーストラリア": country("au"), "スウェーデン": country("se"), "インド": country("in"), "アルゼンチン": country("ar"), "カナダ": country("ca") });
-    // ---- катакана с листков (Маругото, стр. 22–25), звуки 外来音 и урок «わたし も» (стр. 41–42) ----
+    // ---- катакана с листков (Маругото, стр. 22–25), слова со звуками 外来音, работа и «круто!» (стр. 41) ----
     {
       const steam = (xs, y = 30) => xs.map((x) => `<path d="M${x} ${y} q-5 -6 0 -11 q5 -5 0 -11" fill="none" stroke="#C9B6C0" stroke-width="3.4" stroke-linecap="round"/>`).join("");
       const note = (x, y, c = "#FF7FA8", k = 1) => `<path d="M${x + 6 * k} ${y} V${y - 18 * k} l${8 * k} ${3 * k}" fill="none" ${st(3)}/><ellipse cx="${x + 2 * k}" cy="${y}" rx="${5 * k}" ry="${4 * k}" fill="${c}" ${st(2.6)} transform="rotate(-20 ${x + 2 * k} ${y})"/>`;
       const drop = (x, y, k = 1) => `<path d="M${x} ${y - 6 * k} Q${x + 4.6 * k} ${y} ${x} ${y + 3 * k} Q${x - 4.6 * k} ${y} ${x} ${y - 6 * k} Z" fill="#9FD3FF" ${st(2.2)}/>`;
-      const curls = (cx, cy, r, c) => [-0.75, -0.4, 0, 0.4, 0.75].map((d, i) => `<circle cx="${(cx + r * d).toFixed(1)}" cy="${(cy - r * (0.92 - Math.abs(d) * 0.35) - (i % 2 ? 2 : 0)).toFixed(1)}" r="${(r * 0.32).toFixed(1)}" fill="${c}" ${st(3)}/>`).join("");
-      const darkSkin = (s, c) => s.replace('fill="#FFE6D4"', `fill="${c}"`);
       const hardhat = (cx, cy, r) => `<path d="M${cx - r * 1.05} ${cy - r * 0.35} Q${cx - r} ${cy - r * 1.35} ${cx} ${cy - r * 1.35} Q${cx + r} ${cy - r * 1.35} ${cx + r * 1.05} ${cy - r * 0.35} Z" fill="#FFD84D" ${st(4)}/>` +
         `<rect x="${cx - r * 1.3}" y="${cy - r * 0.48}" width="${r * 2.6}" height="${r * 0.26}" rx="${r * 0.12}" fill="#FFD84D" ${st(3.4)}/><path d="M${cx} ${cy - r * 1.33} V${cy - r * 0.5}" ${st(3)}/>`;
-      // герои стр. 41 и чтения «ふたりの ことば»
-      const SATO = { hair: "#3E2A2A", shirt: "#FFB347", collar: "#fff" }, SHIN = { hair: "#2E2630", shirt: "#8FA8E8", collar: "#fff" },
-        KIMURA = { hair: "#2E2630", shirt: "#5E6FA8", collar: "#fff", tie: "#AED8FF" }, YAGI = { hair: "#4A3530", shirt: "#9FD49A", collar: "#fff" },
-        AI = { long: true, hair: "#2E2630", shirt: "#FFD2B0", collar: "#fff" }, ARAN = { hair: "#5E3B2A", shirt: "#7A8CC8" };
-      const sato = (cx, cy, r) => bob(cx, cy, r, SATO.hair) + person(cx, cy, r, SATO);
-      const shin = (cx, cy, r) => darkSkin(person(cx, cy, r, SHIN), "#C98E64");
-      const kimura = (cx, cy, r) => person(cx, cy, r, KIMURA) + glasses(cx, cy, r);
+      // Яги-сан из учебника (стр. 41) — для сценки «すごい ですね»
+      const YAGI = { hair: "#4A3530", shirt: "#9FD49A", collar: "#fff" };
       const yagi = (cx, cy, r) => person(cx, cy, r, YAGI);
-      const ai = (cx, cy, r) => person(cx, cy, r, AI) + bangs(cx, cy, r, AI.hair);
-      const aran = (cx, cy, r) => person(cx, cy, r, ARAN) + curls(cx, cy, r, ARAN.hair);
-      Object.assign(I, {
-        "p:sato": portrait("#FFF0E0", sato(50, 42, 24)),
-        "p:shin": portrait("#E3F0FF", shin(50, 42, 24)),
-        "p:kimura": portrait("#EDE6FF", kimura(50, 42, 24)),
-        "p:yagi": portrait("#E8F6E2", yagi(50, 42, 24)),
-        "p:ai": portrait("#FFE1EC", ai(50, 42, 24)),
-        "p:aran": portrait("#E3F0FF", aran(50, 42, 24))
-      });
       // ---- работа: инженер и госслужащий; «круто!» ----
       Object.assign(I, {
         "エンジニア": person(40, 44, 20, { hair: "#2E2630", shirt: "#5E9EDB", collar: "#fff" }) + hardhat(40, 44, 20) +
