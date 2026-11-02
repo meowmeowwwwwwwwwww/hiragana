@@ -1392,11 +1392,16 @@ const KATA_LESSONS = [
     words: [["パン","пан","pan","хлеб"],["バス","басу","basu","автобус"],["ペン","пэн","pen","ручка"],["バナナ","банана","banana","банан"],["テレビ","тэрэби","terebi","телевизор"],["ピアノ","пиано","piano","пианино"],["デパート","дэпа:то","depāto","универмаг"]] },
   { title: "Слияния, маленькая ッ и итоговая проверка", kana: "", kind: "yoon",
     tip: "Маленькие ャ ュ ョ сливаются с предыдущим знаком, маленькая ッ удваивает согласный, а ァ ィ ゥ ェ ォ помогают записать чужие звуки. В конце — 15 случайных знаков по памяти.",
-    words: [["シャツ","сяцу","shatsu","рубашка"],["カップ","каппу","kappu","чашка"],["ベッド","бэддо","beddo","кровать"],["メニュー","мэню:","menyū","меню"],["ジュース","дзю:су","jūsu","сок"],["サッカー","сакка:","sakkā","футбол"],["フォーク","фо:ку","fōku","вилка"],["パーティー","па:ти:","pātī","вечеринка"],["チョコレート","тёкорэ:то","chokorēto","шоколад"],["コンピューター","компю:та:","konpyūtā","компьютер"]] }
+    words: [["シャツ","сяцу","shatsu","рубашка"],["カップ","каппу","kappu","чашка"],["ベッド","бэддо","beddo","кровать"],["メニュー","мэню:","menyū","меню"],["ジュース","дзю:су","jūsu","сок"],["サッカー","сакка:","sakkā","футбол"],["フォーク","фо:ку","fōku","вилка"],["パーティー","па:ти:","pātī","вечеринка"],["チョコレート","тёкорэ:то","chokorēto","шоколад"],["コンピューター","компю:та:","konpyūtā","компьютер"]] },
+  { title: "Звуки иностранного происхождения", kana: "ヴ", tile: "ヴァ", kind: "ext",
+    tip: "がいらいおん «гайрайон» — звуки из других языков, которых нет в японском: «ва», «фа», «ца», «ти», «дю», «шэ». Катакана записывает их обычным знаком и маленькой ァ ィ ゥ ェ ォ (или ュ).",
+    words: [["チェーン","чэ:н","chēn","цепь"],["ジェット","джэтто","jetto","струя (воды, газа)"],["スウェーデン","суэ:дэн","suwēden","Швеция"],["ユニフォーム","юнифо:му","yunifōmu","униформа"],["ファッション","фассён","fasshon","мода"],
+      ["クオリティー","куорити:","kuoritī","качество"],["デュエット","дюэтто","dyuetto","дуэт"],["モーツァルト","мо:царуто","mōtsaruto","Моцарт"],["エンゼルフィッシュ","эндзэруфиссю","enzerufisshu","рыбка-ангел"],["フロッピーディスク","фуроппи:дисуку","furoppīdisuku","дискета"]] }
 ];
-Object.assign(HINT, { "オ": "гласная", "ヲ": "редкий", "ジ": "от シ", "ヂ": "от チ", "ズ": "от ス", "ヅ": "от ツ" });
+Object.assign(HINT, { "オ": "гласная", "ヲ": "редкий", "ジ": "от シ", "ヂ": "от チ", "ズ": "от ス", "ヅ": "от ツ", "ヴ": "от ウ" });
 Object.assign(NOTES, {
   "ア": "Две черты: перекладина с крючком и наклонная вниз влево. Не путай с マ.",
+  "ヴ": "ウ с тэнтэн: сначала все три черты ウ, потом два штриха справа сверху. Звук «в» — его нет в японском, поэтому знак живёт только в катакане.",
   "イ": "Две черты: наклонная и вертикаль, которая начинается с её середины.",
   "ウ": "Три черты: чёрточка сверху, короткая вертикаль слева и крыша с хвостом вниз.",
   "エ": "Три черты: верхняя горизонталь, вертикаль и нижняя горизонталь — она длиннее верхней.",
@@ -2160,6 +2165,7 @@ Object.assign(KANA, KATA_DATA);
 const KATA_KANA = ALL_KANA.map(toKata);
 for (const k of ALL_KANA) { const kk = toKata(k); INFO[kk] = INFO[k]; if (ALT[k]) ALT[kk] = ALT[k]; }
 INFO["ー"] = ["долгота", "ー"];
+INFO["ヴ"] = ["ву", "vu"]; // ウ с тэнтэн: в таблицу и счётчики не входит, как ー
 const KATA_GOJUON = GOJUON.map((r) => r.map(toKata)), KATA_DAKUTEN = DAKUTEN.map((r) => r.map(toKata));
 const KATA_YOON = YOON.map(toKata);
 // звуки, которых нет в хирагане: катакана пишет их с маленькими ァィゥェォ
@@ -2167,11 +2173,27 @@ const KATA_EXT = ["ファ", "フィ", "フェ", "フォ", "ティ", "ディ", "�
 const EXT_READ = { "ふぁ": [["фа"], ["fa"]], "ふぃ": [["фи"], ["fi"]], "ふぇ": [["фэ"], ["fe"]], "ふぉ": [["фо"], ["fo"]], "てぃ": [["ти"], ["ti"]], "でぃ": [["ди"], ["di"]],
   "とぅ": [["ту"], ["tu"]], "どぅ": [["ду"], ["du"]], "うぃ": [["уи", "ви"], ["wi", "ui"]], "うぇ": [["уэ", "вэ"], ["we", "ue"]], "うぉ": [["уо", "во"], ["wo", "uo"]],
   "しぇ": [["сэ", "шэ"], ["she"]], "じぇ": [["дзэ", "джэ"], ["je"]], "ちぇ": [["тэ", "чэ"], ["che"]],
-  // звуки иностранного происхождения (外来音) из слов катаканы: ヴ — это ウ с тэнтэн
+  // урок катаканы «Звуки иностранного происхождения» (外来音): ヴ — это ウ с тэнтэн
   "ゔ": [["ву", "бу"], ["vu", "bu"]], "ゔぁ": [["ва", "ба"], ["va", "ba"]], "ゔぃ": [["ви", "би"], ["vi", "bi"]], "ゔぇ": [["вэ", "бэ"], ["ve", "be"]], "ゔぉ": [["во", "бо"], ["vo", "bo"]],
   "ゔゅ": [["вю"], ["vyu", "vju"]], "いぇ": [["йэ", "е"], ["ye"]], "くぉ": [["куо", "кво"], ["kwo", "kuo"]], "すぃ": [["си"], ["si"]], "ずぃ": [["дзи", "зи"], ["zi"]],
   "ふゅ": [["фю"], ["fyu", "fju"]], "つぁ": [["ца"], ["tsa"]], "つぃ": [["ци"], ["tsi"]], "つぇ": [["цэ"], ["tse"]], "つぉ": [["цо"], ["tso"]],
   "てゅ": [["тю"], ["tyu", "tju"]], "でゅ": [["дю"], ["dyu", "dju"]] };
+// Звуки иностранного происхождения по группам (листок «カタカナ練習 8 外来音»): ex — слово-пример
+const GAIRAI = [
+  { title: "У + гласная", sounds: ["ウィ", "ウェ", "ウォ", "イェ", "クォ"], ex: ["スウェーデン", "Швеция", "суэ:дэн"],
+    tip: "ウ + маленькая ィ ェ ォ — «уи, уэ, уо» (часто слышится как «ви, вэ, во»). イェ — «йэ», クォ — «куо». В словах «куо» пишут и クォ, и クオ: クオリティー «качество»." },
+  { title: "Звук «в»: ヴ", sounds: ["ヴァ", "ヴィ", "ヴ", "ヴェ", "ヴォ", "ヴュ"], ex: ["ヴァイオリン", "скрипка", "ваиорин"], kana: "ヴ",
+    tip: "ヴ — это ウ с тэнтэн. С маленькими ァ ィ ェ ォ ュ получается «ва, ви, вэ, во, вю». Японцы часто произносят ヴ как «б», и многие слова пишут через バ: ヴァイオリン = バイオリン." },
+  { title: "Звук «ф»", sounds: ["ファ", "フィ", "フュ", "フェ", "フォ"], ex: ["ファッション", "мода", "фассён"],
+    tip: "フ + маленькая гласная — «фа, фи, фю, фэ, фо». Без маленького знака フ читается «фу»: フロッピー «фуроппи:»." },
+  { title: "Звук «ц»", sounds: ["ツァ", "ツィ", "ツェ", "ツォ"], ex: ["モーツァルト", "Моцарт", "мо:царуто"],
+    tip: "ツ + маленькая гласная — «ца, ци, цэ, цо». Так пишут немецкие и итальянские имена: モーツァルト «Мо:царуто»." },
+  { title: "Звуки «т» и «д»", sounds: ["ティ", "トゥ", "テュ", "ディ", "ドゥ", "デュ"], ex: ["デュエット", "дуэт", "дюэтто"],
+    tip: "ティ «ти» и ディ «ди» — не チ «ти (чи)» и ヂ. トゥ, ドゥ — «ту, ду», テュ, デュ — «тю, дю»: デュエット «дюэтто»." },
+  { title: "С, дз, ш, дж, ч", sounds: ["スィ", "ズィ", "シェ", "ジェ", "チェ"], ex: ["チェーン", "цепь", "чэ:н"],
+    tip: "スィ «си» и ズィ «дзи» — не シ и ジ. シェ, ジェ, チェ — «шэ, джэ, чэ»: チェーン «чэ:н», ジェット «джэтто»." }
+];
+const GAIRAI_ALL = GAIRAI.flatMap((g) => g.sounds);
 // Маленькие ゃゅょっ: эталон — обычный знак, уменьшенный и опущенный вниз клетки, как пишут в японских тетрадях.
 // Добавляются в KANA после ALL_KANA, поэтому в таблицу и счётчики знаков не попадают.
 const SMALL = { "ゃ": "や", "ゅ": "ゆ", "ょ": "よ", "っ": "つ", "ャ": "ヤ", "ュ": "ユ", "ョ": "ヨ", "ッ": "ツ", "ァ": "ア", "ィ": "イ", "ゥ": "ウ", "ェ": "エ", "ォ": "オ" };
@@ -3112,7 +3134,7 @@ function startLesson(li) {
   const L = LL[li];
   const sh = openShell(isK ? `Катакана ${li + 1}` : `Урок ${li + 1}`);
   const kana = [...L.kana];
-  const light = L.kind === "dakuten";
+  const light = L.kind === "dakuten" || L.kind === "ext";
   const phases = [];
   phases.push({ t: "intro" });
   if (L.kind === "numbers") {
@@ -3120,6 +3142,10 @@ function startLesson(li) {
     phases.push({ t: "nquiz", g: "mix" }, { t: "nbuild", r: "tens" });
     phases.push({ t: "nmeet", g: 2 }, { t: "nquiz", g: 2 }, { t: "nwrite", g: 2 });
     phases.push({ t: "nbuild", r: "big" }, { t: "nfinal" });
+  } else if (L.kind === "ext") {
+    // звуки из других языков: по группам — знакомство и чтение; ヴ — новый знак, его пишем
+    GAIRAI.forEach((g, gi) => { phases.push({ t: "xmeet", g: gi }); if (g.kana) phases.push({ t: "meet", k: g.kana }); phases.push({ t: "xread", g: gi }); });
+    phases.push({ t: "xmix" }, { t: "xwrite" });
   } else if (L.kind !== "yoon") {
     kana.forEach((k) => phases.push({ t: "meet", k }));
     phases.push({ t: "drill" });
@@ -3160,6 +3186,10 @@ function startLesson(li) {
     if (ph.t === "meet") return meet(ph.k);
     if (ph.t === "drill") return drill();
     if (ph.t === "yoon") return yoonDrill();
+    if (ph.t === "xmeet") return extMeet(ph.g);
+    if (ph.t === "xread") return extRead(ph.g);
+    if (ph.t === "xmix") return extMix();
+    if (ph.t === "xwrite") return extWrite();
     if (ph.t === "words") return words();
     if (ph.t === "dict") return dictation();
     if (ph.t === "final") return finalTest();
@@ -3173,12 +3203,14 @@ function startLesson(li) {
 
   function phaseName(ph) {
     if (ph.t === "meet") return `знакомство с ${ph.k}`;
+    if (ph.t === "xmeet") return `звуки: ${GAIRAI[ph.g].title}`;
+    if (ph.t === "xread") return `читаем: ${GAIRAI[ph.g].title}`;
     const gn = ph.g === "mix" ? "1–10" : NUM_GROUP_NAME[ph.g];
     if (ph.t === "nmeet") return `знакомство: ${gn}`;
     if (ph.t === "nquiz") return `узнаём числа ${gn}`;
     if (ph.t === "nwrite") return `пишем ${gn}`;
     if (ph.t === "nbuild") return ph.r === "tens" ? "числа до 99" : "сотни и тысячи";
-    return { nfinal: "итоговая проверка чисел", drill: "закрепление", yoon: "слияния", words: "чтение слов", dict: "диктант", final: "итоговая проверка" }[ph.t] || "начало";
+    return { nfinal: "итоговая проверка чисел", drill: "закрепление", yoon: "слияния", xmix: "звуки вперемешку", xwrite: "пишем звуки", words: "чтение слов", dict: "диктант", final: "итоговая проверка" }[ph.t] || "начало";
   }
   function intro() {
     sh.stage("начало");
@@ -3196,6 +3228,11 @@ function startLesson(li) {
       parts.push(h("div", { class: "num-plan" }, ["1–5", "6–10", "до 99", "100 · 1000 · 10 000", "сотни и тысячи"].map((x, i) => h("span", {}, h("b", { class: "num" }, String(i + 1)), x))),
         h("p", {}, "С каждым числом сначала знакомишься: слово, звук и подсказка, как запомнить. Потом узнаёшь его среди других и пишешь рукой. Так за раз нужно удержать в голове только пять слов."),
         h("p", { class: "muted" }, "Все знаки ты уже знаешь по урокам. Здесь главное — запомнить, какое слово за каким числом."));
+    } else if (L.kind === "ext") {
+      parts.push(h("p", {}, "Это звуки с листка «Катакана, практика 8»: обычный знак + маленькая гласная читаются одним слогом. フ «фу» + ァ = ファ «фа»."),
+        h("div", { class: "pairs" }, ["ヴァ", "ウィ", "ファ", "ツァ", "ティ", "デュ", "シェ", "チェ"].map((y) => h("span", { class: "pair" }, h("span", { class: "ja", lang: "ja" }, y), h("span", {}, sylOpts(y, 0)[0] + " · " + sylOpts(y, 1)[0])))),
+        h("p", {}, "Новый знак здесь только один — ヴ «ву»: это ウ с тэнтэн. Его напишешь рукой."),
+        h("p", { class: "muted" }, `Звуки идут шестью группами: посмотри и послушай группу, потом прочитай её. В конце — все звуки вперемешку, письмо, ${L.words.length} слов с листка и короткий диктант.`));
     } else if (L.kind === "yoon" && isK) {
       parts.push(h("p", {}, "キ + маленькая ャ = キャ «кя». Слияния устроены так же, как в хирагане."),
         h("div", { class: "pairs" }, ["キャ", "シュ", "チョ", "ジャ", "リョ"].map((y) => h("span", { class: "pair" }, h("span", { class: "ja", lang: "ja" }, y), h("span", {}, sylOpts(y, 0)[0] + " · " + sylOpts(y, 1)[0])))),
@@ -3252,7 +3289,7 @@ function startLesson(li) {
     }
     function memory() {
       sh.set(h("div", { class: "task" }, stepBar(light ? 1 : 2), writeTask({ reward: true,
-        k, mode: "memory", label: "Теперь без образца: напиши по памяти", nextLabel: idx + 1 < kana.length ? "Следующий знак" : "К закреплению",
+        k, mode: "memory", label: "Теперь без образца: напиши по памяти", nextLabel: L.kind === "ext" ? "Дальше" : idx + 1 < kana.length ? "Следующий знак" : "К закреплению",
         onDone: (r) => { stats.wTot++; if (r.firstOk) stats.wOk++; learn(k); save(); next(); }
       })));
     }
@@ -3304,6 +3341,42 @@ function startLesson(li) {
     serve();
   }
 
+  // ---- урок «Звуки иностранного происхождения» ----
+  const extPair = (y) => h("span", { class: "pair" }, h("span", { class: "ja", lang: "ja" }, kanaText(y)), h("span", {}, sylOpts(y, 0)[0] + " · " + sylOpts(y, 1)[0]), sayBtn(y));
+  function extMeet(g) {
+    const G = GAIRAI[g];
+    sh.stage(`звуки · ${g + 1} из ${GAIRAI.length}`);
+    const [ew, eru, ecyr] = G.ex;
+    sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, "がいらいおん"), h("h2", {}, G.title),
+      h("div", { class: "pairs" }, G.sounds.map(extPair)),
+      h("p", {}, G.tip),
+      h("div", { class: "gr-ex" }, ipLine(ew, `«${ecyr}» — ${eru}`), sayBtn(ew)),
+      h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: next }, G.kana ? `Дальше: знак ${G.kana}` : "Прочитать"))));
+  }
+  // чтение звуков: ошибка — звук вернётся чуть позже
+  function readSounds(stage, fresh) {
+    const st = takeSub();
+    const queue = st && st.queue ? st.queue : fresh();
+    const total = st && st.total ? st.total : queue.length;
+    let doneN = st ? st.doneN || 0 : 0;
+    const serve = () => {
+      sh.stage(stage); sh.count(`${doneN} / ${total}`);
+      if (!queue.length) return next();
+      keep({ queue, total, doneN });
+      const y = queue.shift();
+      sh.set(readTask({ reward: true, show: y, answers: answersFor(y), reveal: `${sylOpts(y, 0)[0]} · ${sylOpts(y, 1)[0]}`, sayText: y, onDone: (r) => {
+        stats.rTot++; if (r.ok) { stats.rOk++; doneN++; } else queue.splice(Math.min(queue.length, 2 + Math.floor(Math.random() * 2)), 0, y);
+        serve();
+      } }));
+    };
+    serve();
+  }
+  function extRead(g) { readSounds(`читаем · ${GAIRAI[g].title}`, () => shuffle(GAIRAI[g].sounds.slice())); }
+  function extMix() { readSounds("звуки вперемешку", () => shuffle(GAIRAI_ALL.slice()).slice(0, 12)); }
+  function extWrite() {
+    writeWords("пишем звуки", () => shuffle(GAIRAI.map((G) => pick1(G.sounds))).map((y) => [y, sylOpts(y, 0)[0], sylOpts(y, 1)[0], "звук из другого языка"]), "звук");
+  }
+
   function words() {
     const list = lessonWords(L);
     const st = takeSub();
@@ -3319,19 +3392,27 @@ function startLesson(li) {
   }
 
   function dictation() {
-    const list = L.words.filter((w) => [...w[0]].every((c) => KANA[c]) && w[0].length <= 3).slice(0, 3);
+    // в уроке звуков слова длинные — берём три самых коротких
+    const ok = L.words.filter((w) => [...w[0]].every((c) => KANA[c]));
+    writeWords("диктант", () => (L.kind === "ext" ? ok.slice().sort((x, y) => [...x[0]].length - [...y[0]].length) : ok.filter((w) => w[0].length <= 3)).slice(0, 3));
+  }
+  // письмо по знаку: list — [слово, кириллица, латиница, перевод]; список запоминается вместе с местом
+  function writeWords(stage, make, noun = "слово") {
     const st = takeSub();
+    const list = st && st.list ? st.list : make();
     let wi = st ? st.wi || 0 : 0;
+    const askLabel = (c) => c === "ー" ? "Тянем гласную: какой знак?" : c === "ッ" || c === "っ" ? "Удвоение согласного: какой маленький знак?"
+      : isSmall(c) ? `Какой маленький знак даёт «${SMALL_RU[toHira(c)]}»?` : `Какой знак ${isK ? "катаканы " : ""}даёт «${INFO[c][0]}»?`;
     function word() {
-      sh.stage("диктант"); sh.count(`${wi} / ${list.length}`);
+      sh.stage(stage); sh.count(`${wi} / ${list.length}`);
       if (wi >= list.length) return next();
-      keep({ wi });
+      keep({ wi, list });
       const w = list[wi], chars = [...w[0]];
       let ci = 0;
       function one() {
         const slots = h("div", { class: "slots", "aria-label": "Слово" }, chars.map((c, j) => h("span", { class: "slot" + (j < ci ? "" : " empty") + (j === ci ? " cur" : ""), lang: "ja" }, c)));
-        const head = h("div", { class: "task-head" }, h("div", { class: "task-label" }, `Запиши слово: знак ${ci + 1} из ${chars.length}`), h("div", { class: "task-big" }, w[1]), h("div", { class: "task-sub" }, `${w[2]} — ${w[3]}`, sayBtn(w[0])));
-        const task = writeTask({ reward: true, compact: true, k: chars[ci], mode: "memory", label: chars[ci] === "ー" ? "Тянем гласную: какой знак?" : `Какой знак ${isK ? "катаканы " : ""}даёт «${INFO[chars[ci]][0]}»?`, nextLabel: ci + 1 < chars.length ? "Следующий знак" : "Готово", onDone: (r) => { stats.wTot++; if (r.firstOk) stats.wOk++; ci++; if (ci < chars.length) one(); else { wi++; word(); } } });
+        const head = h("div", { class: "task-head" }, h("div", { class: "task-label" }, `Запиши ${noun}: знак ${ci + 1} из ${chars.length}`), h("div", { class: "task-big" }, w[1]), h("div", { class: "task-sub" }, `${w[2]} — ${w[3]}`, sayBtn(w[0])));
+        const task = writeTask({ reward: true, compact: true, k: chars[ci], mode: "memory", label: askLabel(chars[ci]), nextLabel: ci + 1 < chars.length ? "Следующий знак" : "Готово", onDone: (r) => { stats.wTot++; if (r.firstOk) stats.wOk++; ci++; if (ci < chars.length) one(); else { wi++; word(); } } });
         sh.set(h("div", { class: "task word-task" }, head, slots, task));
       }
       one();
@@ -3550,7 +3631,7 @@ function startLesson(li) {
       h("div", { class: "big-stats" },
         h("div", {}, h("b", {}, pct(stats.wOk, stats.wTot)), h("span", {}, "письмо с первой попытки")),
         h("div", {}, h("b", {}, pct(stats.rOk, stats.rTot)), h("span", {}, "чтение"))),
-      h("p", { class: "note" }, L.kind === "numbers" ? "Числа пройдены! Если в задании попадётся число вроде 47, складывай его по кусочкам: よん じゅう なな." : kana.length ? `Новые знаки попали в повторение. Завтра начни с него: так знаки переходят в долгую память.` : `${SCRIPT_NAME[sc][1]} пройдена целиком. Дальше — только повторение по расписанию.`),
+      h("p", { class: "note" }, L.kind === "numbers" ? "Числа пройдены! Если в задании попадётся число вроде 47, складывай его по кусочкам: よん じゅう なな." : L.kind === "ext" ? "Теперь ты читаешь звуки из других языков: ファ, ティ, ヴァ, ツァ, デュ, チェ… Слова с листка — на вкладке «Слова», их можно повторять вместе с остальными." : kana.length ? `Новые знаки попали в повторение. Завтра начни с него: так знаки переходят в долгую память.` : `${SCRIPT_NAME[sc][1]} пройдена целиком. Дальше — только повторение по расписанию.`),
       h("div", { class: "row", style: "justify-content:center" },
         h("button", { class: "btn primary", type: "button", onclick: () => closeShell() }, "К урокам"),
         nxt >= 0 && nxt !== li ? h("button", { class: "btn", type: "button", onclick: () => { closeShell(); startLesson(nxt); } }, `Урок ${nxt + 1}`) : null)));
@@ -7240,7 +7321,7 @@ function homeView() {
   } else if (ni >= 0) {
     const L = lessonList()[ni];
     today.append(h("h2", {}, `Урок ${ni + 1}. ${L.title}`),
-      h("div", { class: "lesson-kana", lang: "ja" }, L.kana || (L.kind === "numbers" ? "いち に さん … まん" : curScript() === "kata" ? "キャ キュ キョ ッ ー" : "きゃ きゅ きょ っ")),
+      h("div", { class: "lesson-kana", lang: "ja" }, L.kind === "ext" ? GAIRAI.map((g) => g.sounds[0]).join(" ") : L.kana || (L.kind === "numbers" ? "いち に さん … まん" : curScript() === "kata" ? "キャ キュ キョ ッ ー" : "きゃ きゅ きょ っ")),
       h("p", { class: "muted" }, "Около 20 минут."));
     actions.append(h("button", { class: "btn primary", type: "button", onclick: () => startLesson(ni) }, lessonResume(ni) ? `Продолжить урок ${ni + 1}` : ni === 0 ? "Начать первый урок" : `Начать урок ${ni + 1}`));
   } else {
@@ -7256,7 +7337,7 @@ function homeView() {
   // карта уроков: 12 плиток вместо длинного списка
   const path = h("div", { class: "path" }, LL.map((L, i) => {
     const done = lessonDone(i), res = lessonResume(i), next = i === ni;
-    const kana = [...(L.kana || (L.kind === "numbers" ? "いちにさん" : curScript() === "kata" ? "キャッ" : "きゃっ"))];
+    const kana = [...(L.tile || L.kana || (L.kind === "numbers" ? "いちにさん" : curScript() === "kata" ? "キャッ" : "きゃっ"))];
     return h("button", { class: "path-tile" + (done ? " done" : "") + (next ? " next" : ""), type: "button", onclick: () => startLesson(i), "aria-label": `Урок ${i + 1}. ${L.title}${done ? ", пройден" : res ? ", начат" : next ? ", следующий" : ""}` },
       h("span", { class: "path-no" }, String(i + 1)),
       h("span", { class: "path-kana", lang: "ja" }, kana.slice(0, 3).join("") + (kana.length > 3 ? "…" : "")),
