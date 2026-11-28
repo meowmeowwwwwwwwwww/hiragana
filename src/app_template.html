@@ -1118,6 +1118,69 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
   .sp-deco { animation: none; transform: translate(var(--x), var(--y)); }
   .g-machine.turning .g-handle, .g-machine.turning .g-caps, .g-cap-btn, .g-capsule, .g-reveal { animation: none; }
 }
+/* кандзи с фуриганой, раздел «Кандзи» и урок «なにが すきですか» */
+ruby.kj { ruby-position: over; }
+ruby.kj rt { font-family: var(--ui, inherit); font-size: .48em; font-weight: 700; color: var(--primary-deep); letter-spacing: 0; }
+.kj-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.kj-tile { display: grid; justify-items: center; gap: 1px; min-width: 0; padding: 8px 2px; border-radius: 18px; border: 2px solid #fff; background: rgb(255 255 255 / .85); box-shadow: 0 2px 0 var(--line); color: var(--ink); font: inherit; }
+.kj-tile:active { transform: translateY(2px); box-shadow: none; }
+.kj-tile-pic { width: 40px; height: 40px; }
+.kj-tile b { font-family: var(--kana); font-weight: 600; font-size: 34px; line-height: 1.15; }
+.kj-tile span { font-family: var(--kana); font-weight: 600; font-size: 13px; }
+.kj-tile .kj-ru { font-family: inherit; font-size: 11px; font-weight: 800; color: var(--muted); }
+.kj-origin { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.kj-pic { width: 64px; height: 64px; }
+.kj-origin.big .kj-pic { width: 88px; height: 88px; }
+.kj-arrow { font-size: 26px; font-weight: 800; color: var(--muted); }
+.kj-char { font-family: var(--kana); font-weight: 600; font-size: 64px; line-height: 1; color: var(--ink); }
+.kj-origin.big .kj-char { font-size: 88px; }
+.kj-reads { font-size: 14px; }
+.kj-word { width: auto; }
+.kj-big { font-size: 80px !important; }
+.kj-sent { font-size: 28px; }
+.kj-strip { display: flex; gap: 8px; justify-content: center; font-family: var(--kana); font-weight: 600; font-size: 34px; }
+.kj-strip span { padding: 2px 10px; border-radius: 14px; background: rgb(255 255 255 / .6); opacity: .6; }
+.kj-strip span.ok { background: #fff; opacity: 1; box-shadow: 0 0 0 2px var(--ok); }
+.v-kj { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 46ch; padding: 8px 14px; border-radius: 18px; border: 2px solid #fff; background: #fff; box-shadow: 0 2px 0 var(--line); text-align: left; font: inherit; color: var(--ink); font-size: 14px; }
+.v-kj > b { font-family: var(--kana); font-weight: 600; font-size: 40px; line-height: 1; color: var(--primary); }
+.fd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: 100%; }
+.fd-grid.six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.fd-grid.six .fam-pic { width: 40px; height: 40px; }
+.fd-grid.six .fam-node b { font-size: 10.5px; word-break: break-all; }
+.fd-two { display: grid; gap: 10px; width: 100%; }
+.fd-two .fd-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fd-h { font-family: var(--kana); font-weight: 600; font-size: 16px; color: var(--primary-deep); margin-bottom: 4px; }
+.fd-pic { position: relative; display: grid; justify-items: center; gap: 4px; padding: 12px 18px; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+.fd-pic .fd-who { position: absolute; left: -10px; top: -10px; width: 40px; height: 40px; }
+.fd-pic .fd-cal { position: absolute; right: -12px; bottom: 18px; width: 44px; height: 44px; }
+.fd-pic .v-pic { width: 104px; height: 104px; }
+.fd-pic .fd-ru { font-size: 14px; font-weight: 800; color: var(--muted); }
+.fd-mark { position: absolute; right: 6px; top: 4px; font-style: normal; font-size: 26px; font-weight: 900; line-height: 1; }
+.fd-pic.yes .fd-mark, .fd-pick.like .fd-mark { color: var(--ok); }
+.fd-pick.like .fd-mark, .fd-pic.like .fd-mark { color: #FF5C8A; }
+.fd-pic.no .fd-mark, .fd-pick.no .fd-mark { color: var(--berry-deep, #C8204A); }
+.fd-pic.no .word-ico, .fd-pick.no .word-ico { opacity: .55; }
+.fd-pair { display: flex; gap: 14px; justify-content: center; }
+.fd-freq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.fd-freq .fam-pic { width: 60px; height: 60px; }
+.fd-table { display: grid; gap: 4px; width: 100%; max-width: 40ch; }
+.fd-row { display: grid; grid-template-columns: 34px 1fr 64px 64px; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 14px; background: rgb(255 255 255 / .85); border: 2px solid transparent; }
+.fd-row.hi { border-color: var(--primary); background: #FFF0F5; }
+.fd-row b { font-family: var(--kana); font-weight: 600; font-size: 15px; }
+.fd-who { width: 34px; height: 34px; }
+.fd-cell { display: flex; align-items: center; gap: 2px; font-weight: 900; }
+.fd-cell.like { color: #FF5C8A; }
+.fd-cell.no { color: var(--berry-deep, #C8204A); }
+.fd-ico { width: 34px; height: 34px; }
+.fd-parts { display: grid; gap: 6px; width: 100%; }
+.fd-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.fd-pick { position: relative; display: grid; justify-items: center; gap: 1px; min-width: 0; padding: 6px 2px; border-radius: 16px; border: 2px solid #fff; background: rgb(255 255 255 / .85); color: var(--ink); font: inherit; }
+.fd-pick b { font-family: var(--kana); font-weight: 600; font-size: 13px; line-height: 1.2; word-break: keep-all; }
+.fd-pick span { font-size: 10.5px; font-weight: 800; color: var(--muted); text-align: center; line-height: 1.15; }
+.fd-pick.like { border-color: #FF8FB0; background: #FFF0F5; }
+.fd-pick.no { border-color: #E7C3CC; background: #F7F1F3; }
+.fd-pick .fd-mark { right: 4px; top: 2px; font-size: 18px; }
+.fd-compact .gr-line { font-size: 15px; }
 </style>
 
 <div class="wrap" id="app">
@@ -1156,6 +1219,7 @@ html.sheet-open, html.sheet-open body { overflow: hidden; }
 const IS_PWA = __IS_PWA__;
 const KANA = __KANA__;
 const KATA_DATA = __KATA__; // катакана и черта долготы ー: эталоны AnimCJK в том же формате
+const KANJI_DATA = __KANJI__; // кандзи (раздел «Кандзи»): эталоны AnimCJK svgsJa, тот же формат — src/make_kanji.py
 __RECOG__
 __STAB__
 __PUPPY__
@@ -1770,13 +1834,38 @@ const VOCAB_WORDS = [
   // ---- урок «どうぞ よろしく», стр. 41: работа и «круто!» ----
   { w: "エンジニア", cyr: "эндзиниа", lat: "enjinia", ru: "инженер", mn: "От «engineer»: *эн-дзи-ни-а*. Сато-сан: わたし も エンジニア です — «я тоже инженер»." },
   { w: "こうむいん", cyr: "ко:муин", lat: "koomuin", ru: "госслужащий, чиновник", mn: "*こうむ* — государственные дела, *いん* — сотрудник (как в かいしゃいん). Яги-сан и Кимура-сан — こうむいん.", trap: "Долгое «о:» — через う: こ・う・む・い・ん." },
-  { w: "すごい", cyr: "сугои", lat: "sugoi", ru: "круто, здорово, потрясающе", mn: "«*Су-гои!*» — восхищаешься: «ого, круто!». Вежливо — すごい ですね.", trap: "ご — こ с тэнтэн: «го». すこい — ошибка." }
+  { w: "すごい", cyr: "сугои", lat: "sugoi", ru: "круто, здорово, потрясающе", mn: "«*Су-гои!*» — восхищаешься: «ого, круто!». Вежливо — すごい ですね.", trap: "ご — こ с тэнтэн: «го». すこい — ошибка." },
+  // ---- урок «なにが すきですか» (Нюмон Рикай A1, урок 5): еда, напитки, что любим ----
+  { w: "ごはん", cyr: "гохан", lat: "gohan", ru: "рис; еда (завтрак, обед)", mn: "«*Го*, *хан*!» — зовут к столу, а там миска риса: «*гохан*». あさごはん — завтрак." },
+  { w: "みず", cyr: "мидзу", lat: "mizu", ru: "вода", mn: "Воды в стакане — на *миз*инец: «*мидзу*».", trap: "ず — す с тэнтэн: «дзу». Не みす." },
+  { w: "にく", cyr: "нику", lat: "niku", ru: "мясо", mn: "Мясо *ник*ак не прожуёшь — «*нику*»." },
+  { w: "ぎゅうにゅう", cyr: "гю:ню:", lat: "gyuunyuu", ru: "молоко", mn: "Корова мычит «*гю:*», молоко льётся «*ню:*» — «*гю:ню:*». ぎゅう — «корова».", trap: "Дважды маленькая ゅ и долгое う: ぎゅ・う・にゅ・う." },
+  { w: "くだもの", cyr: "кудамоно", lat: "kudamono", ru: "фрукты", mn: "«*Куда* столько?» — целая корзина фруктов: «*кудамоно*».", trap: "だ — с тэнтэн: く・だ・も・の." },
+  { w: "みそしる", cyr: "мисосиру", lat: "misoshiru", ru: "мисо-суп", mn: "*みそ* — паста мисо, *しる* — бульон. Суп японцы пьют из чашки: みそしる を のみます." },
+  { w: "こうちゃ", cyr: "ко:тя", lat: "koocha", ru: "чёрный чай", mn: "*こう* — «красный», *ちゃ* — чай. Чёрный чай японцы зовут «красным»: «*ко:тя*». おちゃ — зелёный.", trap: "Долгое «о:» — через う, ちゃ — с маленькой ゃ: こ・う・ちゃ." },
+  { w: "ワイン", cyr: "ваин", lat: "wain", ru: "вино", mn: "От «wine»: *ва-ин*. ワ — «ва», ン — «н»." },
+  { w: "ビール", cyr: "би:ру", lat: "biiru", ru: "пиво", mn: "От голландского «bier»: *би:-ру*.", trap: "Не забудь ー: ビール. Без черты ビル — «здание»!" },
+  { w: "コーラ", cyr: "ко:ра", lat: "koora", ru: "кола", mn: "От «cola»: *ко:-ра*. Долгое «о:» — черта ー.", trap: "コ・ー・ラ — с чертой. コラ без неё — окрик «эй!»." },
+  { w: "テキーラ", cyr: "тэки:ра", lat: "tekiira", ru: "текила", mn: "От «tequila»: *тэ-ки:-ра*. Ударное долгое «и:» — черта ー после キ.", trap: "Черта ー после キ: テ・キ・ー・ラ. Без неё テキラ — ошибка." },
+  { w: "そば", cyr: "соба", lat: "soba", ru: "соба (гречневая лапша)", mn: "*Соба* — гречневая лапша. Японцы втягивают её с шумом — так вкуснее." },
+  { w: "あさごはん", cyr: "асагохан", lat: "asagohan", ru: "завтрак", mn: "*あさ* — утро, *ごはん* — еда. Утренняя еда — завтрак." },
+  { w: "たべもの", cyr: "табэмоно", lat: "tabemono", ru: "еда", mn: "*たべ*(ます) — есть, *もの* — вещь. То, что едят, — еда." },
+  { w: "のみもの", cyr: "номимоно", lat: "nomimono", ru: "напитки", mn: "*のみ*(ます) — пить, *もの* — вещь. То, что пьют, — напитки." },
+  { w: "たべます", cyr: "табэмас", lat: "tabemasu", ru: "ем, есть", mn: "Сажусь на *табу*ретку и ем: «*табэмас*». Не ем — たべません.", trap: "ます читается «мас»: «у» почти не слышно. Что едят — с を: パン を たべます." },
+  { w: "のみます", cyr: "номимас", lat: "nomimasu", ru: "пью, пить", mn: "Пью воду из стакана *ном*ер один: «*номимас*». Не пью — のみません.", trap: "Суп мисо тоже «пьют»: みそしる を のみます." },
+  { w: "すき", cyr: "суки", lat: "suki", ru: "нравится, люблю", mn: "Звучит почти как «ски»: «у» глотается. Люблю *ски*: «*суки*» — すき です.", trap: "Что нравится — с が: にく が すき です. Не нравится — は すきじゃない です." },
+  { w: "いつも", cyr: "ицумо", lat: "itsumo", ru: "всегда", mn: "«*И цу-мо*мент, и каждый день» — всегда: «*ицумо*»." },
+  { w: "よく", cyr: "ёку", lat: "yoku", ru: "часто", mn: "*Ёк*-макарёк, опять пицца! Часто — «*ёку*». После よく — ます." },
+  { w: "あまり", cyr: "амари", lat: "amari", ru: "не очень, редко (с ません)", mn: "*Амари*ллис не очень люблю — «*амари*». После あまり — всегда ません.", trap: "あまり — только с отрицанием: あまり たべません. あまり たべます — ошибка." },
+  { w: "なに", cyr: "нани", lat: "nani", ru: "что", mn: "«*На ни*что не похоже — это *что*?» — «*нани*?»", trap: "Перед を и が — なに: なにを, なにが. Перед です — なん: なん ですか." }
 ];
 // Темы (раздел «Слова»): каждое слово — ровно в одной теме; новые слова добавляются в VOCAB_WORDS и сюда
 const VOCAB_CATS = [
   { id: "time", title: "Время", jp: "じかん", icon: "あさ", words: ["あさ", "ひる", "よる", "あき"] },
   { id: "nature", title: "Природа и животные", jp: "しぜん と どうぶつ", icon: "やま", words: ["うみ", "やま", "いぬ", "ねこ", "パンダ", "ゴリラ", "ハイビスカス", "エンゼルフィッシュ", "ジェット"] },
-  { id: "food", title: "Еда", jp: "たべもの", icon: "おちゃ", words: ["おちゃ", "やさい", "さかな", "たまご", "てんぷら", "アスパラガス", "パイナップル", "ホットドッグ", "メニュー", "パン", "コーヒー", "ジュース"] },
+  { id: "food", title: "Еда", jp: "たべもの", icon: "ごはん", words: ["たべもの", "ごはん", "あさごはん", "パン", "にく", "さかな", "たまご", "やさい", "くだもの", "そば", "てんぷら", "アスパラガス", "パイナップル", "ホットドッグ", "メニュー"] },
+  { id: "drinks", title: "Напитки", jp: "のみもの", icon: "おちゃ", words: ["のみもの", "みず", "おちゃ", "こうちゃ", "コーヒー", "ぎゅうにゅう", "ジュース", "コーラ", "みそしる", "ワイン", "ビール", "テキーラ"] },
+  { id: "eat", title: "Едим, пьём, любим", jp: "たべます・のみます", icon: "たべます", words: ["たべます", "のみます", "すき", "いつも", "よく", "あまり"] },
   { id: "home", title: "Дом", jp: "いえ", icon: "まど", words: ["まど", "いす", "つくえ", "とけい", "ベッド", "キッチン", "ラジオ", "テレビ", "ソファ", "テーブル", "エアコン", "シャワー", "トイレ"] },
   { id: "things", title: "Вещи", jp: "もの", icon: "ノート", words: ["ペン", "ノート", "ざっし", "しゃしん", "マッチ", "ロボット", "クレジット", "プラスチック", "カメラ", "チェーン", "フロッピーディスク", "クオリティー"] },
   { id: "clothes", title: "Одежда и мода", jp: "ふく", icon: "ジーンズ", words: ["ズボン", "ブラウス", "ジーンズ", "ネックレス", "シャツ", "ユニフォーム", "ファッション"] },
@@ -1786,7 +1875,7 @@ const VOCAB_CATS = [
   { id: "family", title: "Моя семья", jp: "わたし の かぞく", icon: "かぞく", words: ["かぞく", "ちち", "はは", "あに", "あね", "おとうと", "いもうと", "おっと", "つま", "こども"] },
   { id: "family2", title: "Чужая семья (вежливо)", jp: "ほか の ひと の かぞく", icon: "おかあさん", words: ["おとうさん", "おかあさん", "おにいさん", "おねえさん", "おとうとさん", "いもうとさん", "ごしゅじん", "おくさん", "おこさん"] },
   { id: "count", title: "Сколько людей и лет", jp: "にんずう と とし", icon: "さんにん", words: ["ひとり", "ふたり", "さんにん", "よにん", "ごにん", "ろくにん", "はたち"] },
-  { id: "questions", title: "Вопросительные слова", jp: "しつもん の ことば", icon: "だれ", words: ["だれ", "どこ", "なにご", "なんさい", "なんねんせい", "なんにん"] },
+  { id: "questions", title: "Вопросительные слова", jp: "しつもん の ことば", icon: "だれ", words: ["だれ", "なに", "どこ", "なにご", "なんさい", "なんねんせい", "なんにん"] },
   { id: "jobs", title: "Профессии", jp: "しごと", icon: "いしゃ", words: ["いしゃ", "きょうし", "しゅふ", "べんごし", "ぎんこういん", "かいしゃいん", "エンジニア", "こうむいん", "しごと"] },
   { id: "uni", title: "Учёба", jp: "がっこう", icon: "りゅうがくせい", words: ["だいがく", "こうこう", "がくせい", "だいがくせい", "だいがくいんせい", "こうこうせい", "りゅうがくせい", "せんせい", "せんぱい", "こうはい", "せんこう", "れきし", "けいざい"] },
   { id: "countries", title: "Страны", jp: "くに", icon: "にほん", words: ["くに", "にほん", "かんこく", "ちゅうごく", "アメリカ", "イギリス", "ロシア", "フランス", "ドイツ", "マレーシア", "オランダ", "エジプト", "オーストラリア", "スウェーデン", "インド", "アルゼンチン", "カナダ", "イタリア", "インドネシア", "スペイン", "タイ", "ハンガリー", "フィリピン", "ブラジル", "ベトナム", "メキシコ"] },
@@ -1822,7 +1911,9 @@ const VOCAB_TRAPS = { "ソファ": ["ソフア", "ンファ", "ソハ"], "フィ
   "わたしたち": ["わたしだち", "わたしたぢ", "わたちたち"], "おとこのひと": ["おとこのびと", "おどこのひと", "おとこのこと"], "おんなのひと": ["おんなのびと", "おなのひと", "おんあのひと"], "おとこのこ": ["おとこのご", "おどこのこ", "おとこのて"], "おんなのこ": ["おんなのご", "おなのこ", "おんあのこ"],
   "ひとり": ["ひどり", "ひとい", "しとり"], "ふたり": ["ぶたり", "ふだり", "ふたい"], "さんにん": ["さんに", "さにん", "ざんにん"], "よにん": ["よんにん", "しにん", "よに"], "ごにん": ["こにん", "ごにに", "ごんにん"], "ろくにん": ["ろくに", "ろっにん", "るくにん"],
   "なんにん": ["なにん", "なんにに", "なんじん"], "どこ": ["とこ", "どご", "どっこ"], "おおさか": ["おうさか", "おさか", "おおざか"], "ほっかいどう": ["ほつかいどう", "ほかいどう", "ほっかいど"], "ひろしま": ["ひるしま", "びろしま", "ひろしも"],
-  "おきなわ": ["おきなは", "おぎなわ", "おきわな"], "かわいい": ["かわい", "がわいい", "かわいえ"], "しゃしん": ["しやしん", "しゃし", "さしん"], "オランダ": ["オランタ", "オラング", "オフンダ"], "エジプト": ["エシプト", "エジプド", "エヅプト"],
+  "おきなわ": ["おきなは", "おぎなわ", "おきわな"], "ぎゅうにゅう": ["ぎゅにゅう", "ぎゆうにゆう", "ぎゅうにゅ"], "こうちゃ": ["こおちゃ", "こうちや", "こちゃ"], "ビール": ["ビル", "ピール", "ビーレ"],
+  "コーラ": ["コラ", "ユーラ", "コーフ"], "テキーラ": ["テキラ", "テキーフ", "テギーラ"], "くだもの": ["くたもの", "くだもん", "ぐだもの"], "みそしる": ["みそじる", "みそしろ", "みしょしる"], "あさごはん": ["あさごばん", "あさこはん", "あさごは"],
+  "ワイン": ["ウイン", "ワイソ", "ライン"], "たべます": ["たべまず", "だべます", "たべまする"], "のみます": ["のみまず", "のみまして", "のめます"], "あまり": ["あまい", "あまる", "おまり"], "なに": ["なん", "なね", "たに"], "みず": ["みす", "みづ", "めず"], "かわいい": ["かわい", "がわいい", "かわいえ"], "しゃしん": ["しやしん", "しゃし", "さしん"], "オランダ": ["オランタ", "オラング", "オフンダ"], "エジプト": ["エシプト", "エジプド", "エヅプト"],
   "オーストラリア": ["オストラリア", "オーストラリヤ", "オーズトラリア"], "スウェーデン": ["スエーデン", "スウエーデン", "スウェデン"], "インド": ["イント", "イシド", "イソド"], "アルゼンチン": ["アルセンチン", "アルゼンテン", "アルゼソチン"], "カナダ": ["カナタ", "ガナダ", "カメダ"] };
 // Грамматика из учебника (вкладка «Слова» → «Грамматика»). g — форма, ru — значение, pat — схема и её перевод, about — правило,
 // ex — примеры: в s форма взята в [скобки] (в задании «вставь» там пропуск), q — вопрос собеседника перед ответом, r — как читается.
@@ -1963,7 +2054,61 @@ const GRAMMAR = [
     trap: "Перед すんでいます — に: とうきょう に すんでいます. Не は и не で.",
     ex: [{ s: "わたしたち は おおさか [に すんでいます]。", r: "ватаситати ва о:сака ни сундэ имас", ru: "Мы живём в Осаке." },
       { q: "どこ に すんでいますか。", s: "ほっかいどう [に すんでいます]。", r: "хоккайдо: ни сундэ имас", ru: "— Где вы живёте? — На Хоккайдо." },
-      { s: "わたしたち は おきなわ [に すんでいます]。", r: "ватаситати ва окинава ни сундэ имас", ru: "Мы живём на Окинаве." }] }
+      { s: "わたしたち は おきなわ [に すんでいます]。", r: "ватаситати ва окинава ни сундэ имас", ru: "Мы живём на Окинаве." }] },
+  // ---- урок «なにが すきですか»: что ешь, что пьёшь, что любишь ----
+  { id: "wo", g: "を", cyr: "о", ru: "что? кого? (то, что едят, пьют, делают)", fam: "p", pat: ["A を たべます", "ем A"],
+    about: "を ставится после того, что едят, пьют, делают: パン を たべます — «ем хлеб», みず を のみます — «пью воду». На русский отдельным словом не переводится — это как окончание винительного падежа: ем (что?) хлеб.",
+    trap: "Частица を читается «о», как お, но пишется только を — это особый знак, его ставят только как частицу.",
+    ex: [{ s: "わたし は パン [を] たべます。", r: "ватаси ва пан о табэмас", ru: "Я ем хлеб." },
+      { s: "ホセ さん は コーヒー [を] のみます。", r: "Хосэ-сан ва ко:хи: о номимас", ru: "Хосе пьёт кофе." },
+      { q: "なに を たべますか。", s: "くだもの [を] たべます。", r: "кудамоно о табэмас", ru: "— Что ты ешь? — Ем фрукты." }] },
+  { id: "masu", g: "ます", cyr: "мас", ru: "делаю (вежливая форма глагола)", fam: "v", kind: "Окончание глагола", pat: ["A を たべます", "ем A"],
+    about: "Вежливый глагол кончается на ます: たべます — «ем», のみます — «пью». Одна форма на «я, ты, он, мы» и на настоящее и будущее время: たべます — «ем» и «буду есть». Вопрос — с か: たべますか — «ешь?».",
+    trap: "ます читается «мас»: «у» в конце почти не слышно, но пишется ます.",
+    ex: [{ s: "あさごはん を たべ[ます]。", r: "асагохан о табэмас", ru: "Я завтракаю (ем завтрак)." },
+      { s: "まいにち みず を のみ[ます]。", r: "майнити мидзу о номимас", ru: "Каждый день пью воду." },
+      { q: "あさごはん を たべますか。", s: "はい、たべ[ます]。", r: "хай, табэмас", ru: "— Ты завтракаешь? — Да, завтракаю." }] },
+  { id: "masen", g: "ません", cyr: "масэн", ru: "не делаю (отрицание глагола)", fam: "v", kind: "Окончание глагола", pat: ["A は たべません", "A не ем"],
+    about: "Отрицание: ます → ません. たべます — «ем», たべません — «не ем». Обычно и частица меняется: を → は. たまご は たべません — «яйца (вот их) не ем»: は выделяет то, чего не делаешь.",
+    trap: "В отрицании чаще は, а не を: パン は たべません. Ответ «нет»: いいえ、たべません.",
+    ex: [{ s: "たまご は たべ[ません]。", r: "тамаго ва табэмасэн", ru: "Яйца я не ем." },
+      { s: "わたし は ビール は のみ[ません]。", r: "ватаси ва би:ру ва номимасэн", ru: "Я не пью пиво." },
+      { q: "あさごはん を たべますか。", s: "いいえ、たべ[ません]。", r: "ииэ, табэмасэн", ru: "— Ты завтракаешь? — Нет, не завтракаю." }] },
+  { id: "naniwo", g: "なに を", cyr: "нани о", ru: "что? (что ешь, что пьёшь)", fam: "s", kind: "Вопросительное слово", pat: ["なに を たべますか", "Что ты ешь?"],
+    about: "なに — «что». С を — вопрос о том, что едят или пьют: なに を たべますか — «что ты ешь?». В ответе на место なに встаёт еда: パン を たべます. С よく — «что ты часто ешь?»: なに を よく たべますか.",
+    trap: "Перед を и が — なに, а перед です — なん: なん ですか. なん を — ошибка.",
+    ex: [{ s: "[なに を] たべますか。", r: "нани о табэмас ка", ru: "Что ты ешь?" },
+      { s: "[なに を] よく のみますか。", r: "нани о ёку номимас ка", ru: "Что ты часто пьёшь?" },
+      { s: "あさごはん は [なに を] たべますか。", r: "асагохан ва нани о табэмас ка", ru: "Что ты ешь на завтрак?" }] },
+  { id: "suki", g: "が すきです", cyr: "га суки дэс", ru: "люблю, мне нравится", fam: "c", pat: ["A は B が すきです", "A любит B"],
+    about: "すき — «любимый, нравится». То, что нравится, отмечают が: にく が すきです — «я люблю мясо». Несколько вещей — через と: にく と やさい が すきです. Спросить: なに が すきですか — «что ты любишь?», а уточнить тему — с は: たべもの は なに が すきですか — «из еды что ты любишь?».",
+    trap: "Перед すきです — が, а не を: さかな が すきです. を ставят перед глаголами вроде たべます.",
+    ex: [{ s: "わたし は にく [が すきです]。", r: "ватаси ва нику га ски дэс", ru: "Я люблю мясо." },
+      { s: "のださん は やさい と さかな [が すきです]。", r: "Нода-сан ва ясай то сакана га ски дэс", ru: "Нода-сан любит овощи и рыбу." },
+      { q: "たべもの は なに が すきですか。", s: "くだもの [が すきです]。", r: "кудамоно га ски дэс", ru: "— Из еды что ты любишь? — Фрукты." }] },
+  { id: "sukijanai", g: "は すきじゃないです", cyr: "ва ски дзя наи дэс", ru: "не люблю, не нравится", fam: "c", pat: ["A は すきじゃないです", "A не люблю"],
+    about: "Отрицание: すきです → すきじゃないです. Частица меняется: が → は. やさい は すきじゃないです — «овощи не люблю». «И это тоже люблю» — も на месте が: さかな も すきです.",
+    trap: "Не нравится — с は: にく は すきじゃないです. Нравится — с が: にく が すきです.",
+    ex: [{ s: "やさい [は すきじゃないです]。", r: "ясай ва ски дзя наи дэс", ru: "Овощи не люблю." },
+      { q: "コーヒー が すきですか。", s: "いいえ、コーヒー [は すきじゃないです]。", r: "ииэ, ко:хи: ва ски дзя наи дэс", ru: "— Ты любишь кофе? — Нет, кофе не люблю." },
+      { s: "ヤンさん は さかな [は すきじゃないです]。", r: "Ян-сан ва сакана ва ски дзя наи дэс", ru: "Ян не любит рыбу." }] },
+  { id: "itsumo", g: "いつも", cyr: "ицумо", ru: "всегда", fam: "a", kind: "Как часто", pat: ["いつも … ます", "всегда …"],
+    about: "いつも — «всегда», ставится перед тем, что делаешь: いつも あさごはん を たべます — «я всегда завтракаю». Спросить: いつも … ますか.",
+    ex: [{ s: "[いつも] あさごはん を たべます。", r: "ицумо асагохан о табэмас", ru: "Я всегда завтракаю." },
+      { s: "ホセさん、[いつも] あさごはん を たべますか。", r: "Хосэ-сан, ицумо асагохан о табэмас ка", ru: "Хосе, ты всегда завтракаешь?" },
+      { s: "あさ は [いつも] コーヒー を のみます。", r: "аса ва ицумо ко:хи: о номимас", ru: "Утром я всегда пью кофе." }] },
+  { id: "yoku", g: "よく", cyr: "ёку", ru: "часто", fam: "a", kind: "Как часто", pat: ["よく … ます", "часто …"],
+    about: "よく — «часто»: パン と くだもの を よく たべます — «я часто ем хлеб и фрукты». Ставится прямо перед глаголом, глагол — на ます.",
+    trap: "После よく — утвердительный глагол на ます. Для «редко» есть отдельное あまり … ません.",
+    ex: [{ s: "わたし は パン と くだもの を [よく] たべます。", r: "ватаси ва пан то кудамоно о ёку табэмас", ru: "Я часто ем хлеб и фрукты." },
+      { s: "あべさん は やさい を [よく] たべます。", r: "Абэ-сан ва ясай о ёку табэмас", ru: "Абэ-сан часто ест овощи." },
+      { s: "ホセさん は コーヒー を [よく] のみます。", r: "Хосэ-сан ва ко:хи: о ёку номимас", ru: "Хосе часто пьёт кофе." }] },
+  { id: "amari", g: "あまり", cyr: "амари", ru: "не очень, редко (только с ません)", fam: "a", kind: "Как часто", pat: ["あまり … ません", "редко …, почти не …"],
+    about: "あまり — «не очень, почти не». Всегда с отрицанием: たまご は あまり たべません — «яйца я почти не ем». Частица — обычно は, как в любом отрицании.",
+    trap: "あまり без ません не бывает: あまり のみません. あまり のみます — ошибка.",
+    ex: [{ s: "たまご は [あまり] たべません。", r: "тамаго ва амари табэмасэн", ru: "Яйца я почти не ем." },
+      { s: "シンさん は こうちゃ は [あまり] のみません。", r: "Син-сан ва ко:тя ва амари номимасэн", ru: "Син почти не пьёт чёрный чай." },
+      { s: "わたし は パン は [あまり] たべません。", r: "ватаси ва пан ва амари табэмасэн", ru: "Хлеб я ем редко." }] }
 ];
 // Занятие «Учить» — порции
 const GRAM_GROUPS = [
@@ -1973,7 +2118,10 @@ const GRAM_GROUPS = [
   { title: "Знакомство: чей, откуда, сколько", short: "знакомство", ids: ["no", "jin", "nensei", "sai", "nan"] },
   { title: "Работа и языки", short: "работа и языки", ids: ["janai", "dekimasu", "dekimasen"] },
   { title: "И это тоже! Правда же?", short: "тоже и ね", ids: ["modeki", "ne"] },
-  { title: "Семья: и, сколько, где", short: "семья", ids: ["to", "nin", "sunde"] }
+  { title: "Семья: и, сколько, где", short: "семья", ids: ["to", "nin", "sunde"] },
+  { title: "Ем и пью: を, ます, ません", short: "ем и пью", ids: ["wo", "masu", "masen", "naniwo"] },
+  { title: "Люблю и не люблю", short: "люблю", ids: ["suki", "sukijanai"] },
+  { title: "Всегда, часто, редко", short: "как часто", ids: ["itsumo", "yoku", "amari"] }
 ];
 const grById = (id) => GRAMMAR.find((x) => x.id === id);
 // Вежливые фразы из учебника (вкладка «Слова» → «Фразы»). jp — фраза целиком, opt — хвост, который можно опустить (おやすみ(なさい)),
@@ -2161,13 +2309,43 @@ const ALL_KANA = Object.keys(KANA);
 const toHira = (s) => String(s).replace(/[\u30A1-\u30F6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 const toKata = (s) => String(s).replace(/[\u3041-\u3096]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x60));
 const isKata = (s) => /[\u30A1-\u30FA\u30FC]/.test(s);
-Object.assign(KANA, KATA_DATA);
+Object.assign(KANA, KATA_DATA, KANJI_DATA);
 const KATA_KANA = ALL_KANA.map(toKata);
 for (const k of ALL_KANA) { const kk = toKata(k); INFO[kk] = INFO[k]; if (ALT[k]) ALT[kk] = ALT[k]; }
 INFO["ー"] = ["долгота", "ー"];
 INFO["ヴ"] = ["ву", "vu"]; // ウ с тэнтэн: в таблицу и счётчики не входит, как ー
 const KATA_GOJUON = GOJUON.map((r) => r.map(toKata)), KATA_DAKUTEN = DAKUTEN.map((r) => r.map(toKata));
 const KATA_YOON = YOON.map(toKata);
+// Кандзи (вкладка «Слова» → «Кандзи»): k — знак, ru — значение, yomi — чтение в слове урока, kun / on — японские и китайские чтения,
+// w — слово из VOCAB_WORDS, from — откуда знак, note — на что обратить внимание, lesson — урок учебника. Черты — KANJI_DATA (src/kanji.json),
+// пиктограмма-предок — wordIcon("kp:" + k), картинка-ассоциация — Pics, подсказка — MNEMO. Примеры с кандзи — KANJI_SENT ({魚|さかな} — фуригана)
+const KANJI = [
+  { k: "魚", ru: "рыба", yomi: "さかな", kun: ["さかな", "うお"], on: ["ギョ"], w: "さかな", lesson: 5,
+    from: "Рыба головой вверх: сверху голова, посередине тело в чешуе, внизу хвост и плавники.",
+    note: "Китайское чтение — ギョ, коротко, без う: きんぎょ — золотая рыбка. Не ギョウ." },
+  { k: "肉", ru: "мясо", yomi: "にく", kun: [], on: ["ニク"], w: "にく", lesson: 5,
+    from: "Кусок мяса: рамка — край куска, внутри — волокна.",
+    note: "にく — на самом деле китайское чтение, но оно давно стало обычным японским словом. Внутри дважды 人 — «волокна»." },
+  { k: "卵", ru: "яйцо", yomi: "たまご", kun: ["たまご"], on: ["ラン"], w: "たまご", lesson: 5,
+    from: "Две половинки с икринками внутри — по точке в каждой.",
+    note: "В слове たまご — японское чтение. ラン — китайское, в сложных словах." },
+  { k: "水", ru: "вода", yomi: "みず", kun: ["みず"], on: ["スイ"], w: "みず", lesson: 5,
+    from: "Посередине — струя, по бокам — брызги: вода течёт.",
+    note: "Китайское чтение スイ — например, в すいようび «среда» (день воды)." }
+];
+const kjByK = (k) => KANJI.find((x) => x.k === k);
+const kjOfWord = (w) => KANJI.find((x) => x.w === w);
+for (const x of KANJI) { INFO[x.k] = [x.ru, x.yomi]; MNEMO[x.k] = x.from.replace(/^([^:]+):/, "*$1*:"); }
+// Предложения с кандзи (стр. 53 и диалоги урока 5)
+const KANJI_SENT = [
+  { s: "{魚|さかな} と {肉|にく} を たべます。", ru: "Ем рыбу и мясо.", k: ["魚", "肉"] },
+  { s: "{卵|たまご} は たべません。", ru: "Яйца не ем.", k: ["卵"] },
+  { s: "{水|みず} を のみます。", ru: "Пью воду.", k: ["水"] },
+  { s: "{肉|にく} が すきです。{魚|さかな} も すきです。", ru: "Люблю мясо. Рыбу тоже люблю.", k: ["肉", "魚"] },
+  { s: "{卵|たまご} は あまり たべません。", ru: "Яйца почти не ем.", k: ["卵"] },
+  { s: "わたし は {肉|にく} と やさい が すきです。", ru: "Я люблю мясо и овощи.", k: ["肉"] },
+  { s: "{水|みず} を よく のみます。", ru: "Часто пью воду.", k: ["水"] }
+];
 // звуки, которых нет в хирагане: катакана пишет их с маленькими ァィゥェォ
 const KATA_EXT = ["ファ", "フィ", "フェ", "フォ", "ティ", "ディ", "ウィ", "ウェ", "ウォ", "シェ", "ジェ", "チェ"];
 const EXT_READ = { "ふぁ": [["фа"], ["fa"]], "ふぃ": [["фи"], ["fi"]], "ふぇ": [["фэ"], ["fe"]], "ふぉ": [["фо"], ["fo"]], "てぃ": [["ти"], ["ti"]], "でぃ": [["ди"], ["di"]],
@@ -2222,7 +2400,7 @@ const isSmall = (k) => !!SMALL[k];
 // для проверки «похоже на другой знак» — только обычные знаки (маленькие повторяют форму больших)
 const BASE_KANA = Object.fromEntries(ALL_KANA.map((k) => [k, KANA[k]]));
 const KATA_BASE = Object.fromEntries(KATA_KANA.concat("ー").map((k) => [k, KANA[k]]));
-const othersFor = (k) => (isKata(k) ? KATA_BASE : BASE_KANA); // с чем сравнивать «похоже на другой знак»
+const othersFor = (k) => (KANJI_DATA[k] ? KANJI_DATA : isKata(k) ? KATA_BASE : BASE_KANA); // с чем сравнивать «похоже на другой знак»
 
 /* ===================== Ответы на чтение ===================== */
 function norm(s) {
@@ -2575,7 +2753,7 @@ function say(text) {
   if (!jaVoice) return;
   try {
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(rubyPlain(text));
     u.voice = jaVoice; u.lang = jaVoice.lang; u.rate = 0.8;
     speechSynthesis.speak(u);
   } catch (e) {}
@@ -2927,9 +3105,9 @@ function writeTask(opts) {
   const hint = HINT[k] ? h("span", { class: "hint-chip" }, HINT[k]) : null;
   // compact: над клеткой только одна строчка — когда сверху уже есть своя карточка (диктант, заказы)
   const head = opts.compact ? h("div", { class: "task-label compact-label" }, opts.label, " ", h("span", { class: "muted" }, "· " + Recog.cherta(KANA[k].length))) : h("div", { class: "task-head" },
-    h("div", { class: "task-label" }, opts.label || (trace ? "Обведи знак по розовому образцу" : isKata(k) ? "Напиши катаканой по памяти" : "Напиши по памяти")),
+    h("div", { class: "task-label" }, opts.label || (trace ? "Обведи знак по розовому образцу" : kjByK(k) ? "Напиши кандзи по памяти" : isKata(k) ? "Напиши катаканой по памяти" : "Напиши по памяти")),
     trace ? h("div", { class: "task-big ja", lang: "ja" }, k) : h("div", { class: "task-big" }, INFO[k][0]),
-    h("div", { class: "task-sub" }, trace ? readingLine(k) : INFO[k][1], hint, sayBtn(k), trace ? null : h("span", { class: "muted" }, "· " + Recog.cherta(KANA[k].length)))
+    h("div", { class: "task-sub" }, trace ? readingLine(k) : INFO[k][1], hint, sayBtn(kjByK(k) ? kjByK(k).yomi : k), trace ? null : h("span", { class: "muted" }, "· " + Recog.cherta(KANA[k].length)))
   );
   // Подсказка открывается шторкой: посмотрела — закрыла, и клетка прямо перед глазами
   function showHelp() {
@@ -3045,7 +3223,14 @@ function readTask(opts) {
 
 /* ===================== Задание: выбрать ответ ===================== */
 // хирагана с маленькими ゃゅょっ помельче
-const kanaText = (w) => [...w].map((c) => (isSmall(c) ? h("span", { class: "small-kana" }, c) : c));
+// {魚|さかな} в тексте — кандзи с фуриганой сверху (rubyPlain — для голоса и сравнения, rubyKanji — только знаки)
+const RUBY_RE = /\{([^|{}]+)\|([^{}]+)\}/g;
+const rubyPlain = (s) => String(s).replace(RUBY_RE, "$2");
+const rubyKanji = (s) => String(s).replace(RUBY_RE, "$1");
+const kanaText = (w) => String(w).split(/(\{[^|{}]+\|[^{}]+\})/).filter(Boolean).flatMap((part) => {
+  const m = /^\{([^|{}]+)\|([^{}]+)\}$/.exec(part);
+  return m ? [h("ruby", { class: "kj" }, m[1], h("rt", {}, m[2]))] : [...part].map((c) => (isSmall(c) ? h("span", { class: "small-kana" }, c) : c));
+});
 /* opts: label, show (строка) + showJa, или card (готовый узел); options, answer, kind ("ja" | "txt" | число), reveal, say, onDone({ok}) */
 function choiceTask(o) {
   let done = false;
@@ -4662,7 +4847,9 @@ function vState() {
   // набор «стр. 24» разложен по темам: его незаконченное занятие уже не продолжить
   if (v.res.p24) delete v.res.p24;
   // темы разложены по смыслу заново: незаконченные занятия по старым темам не продолжить, тесты бывших тем катаканы не нужны
-  if (v.cats !== 2) { v.res = {}; ["kdaku", "ktsu", "short"].forEach((id) => delete v.tests[id]); v.cats = 2; }
+  if ((v.cats || 0) < 2) { v.res = {}; ["kdaku", "ktsu", "short"].forEach((id) => delete v.tests[id]); v.cats = 2; }
+  // урок «なにが すきですか»: напитки ушли из «Еды» в свою тему — незаконченное занятие по «Еде» не продолжить
+  if (v.cats < 3) { delete v.res.food; v.cats = 3; }
   if (S.kw) delete S.kw; // бывшие игры с листков катаканы
   return v;
 }
@@ -5620,7 +5807,7 @@ const INTRO_PEOPLE = [
     tip: "К учителю обращаются не さん, а せんせい: やました せんせい. О себе он говорит просто やました です." }
 ];
 // герои уроков: «Новые друзья», «どうぞ よろしく» (DY_PEOPLE ниже) и «かぞく» (FAM_PEOPLE)
-const ipById = (id) => INTRO_PEOPLE.find((p) => p.id === id) || DY_PEOPLE.find((p) => p.id === id) || FAM_PEOPLE.find((p) => p.id === id);
+const ipById = (id) => INTRO_PEOPLE.find((p) => p.id === id) || DY_PEOPLE.find((p) => p.id === id) || FAM_PEOPLE.find((p) => p.id === id) || FOOD_PEOPLE.find((p) => p.id === id);
 // Страны для таблицы и «О себе»: первые пять — из «Новых друзей», дальше — из «どうぞ よろしく»
 const NAT_RU = { "ロシア": ["русский", "русская"], "にほん": ["японец", "японка"], "かんこく": ["кореец", "кореянка"], "アメリカ": ["американец", "американка"], "イギリス": ["британец", "британка"],
   "ちゅうごく": ["китаец", "китаянка"], "フランス": ["француз", "француженка"], "ドイツ": ["немец", "немка"], "マレーシア": ["малайзиец", "малайзийка"] };
@@ -5725,7 +5912,8 @@ function tileTask(o) {
     const again = h("button", { class: "btn", type: "button", onclick: () => { done = false; picked.length = 0; fb.hidden = true; draw(); } }, "Ещё раз");
     fb.replaceChildren(h("div", { class: "act-verdict " + (ok ? "ok" : "bad") }, mascot(ok ? "happy" : "sad"),
       h("div", {}, h("div", { class: "verdict-title" }, jpTitle(ok ? "good" : "oops"), ok ? "Верно" : "Не совсем", ok && tries === 1 ? h("span", { class: "gain" }, "+1 ★") : null),
-        h("div", { class: "act-reveal" }, ok ? o.reveal : o.hint))), ok ? nextBtn : again);
+        h("div", { class: "act-reveal" }, ok ? o.reveal : o.hint))), ok ? nextBtn : again,
+      !ok && tries >= 2 ? h("button", { class: "btn quiet", type: "button", onclick: () => o.onDone(false) }, "Пропустить") : null);
     if (ok) say(o.sayText);
   }
   draw();
@@ -5787,7 +5975,7 @@ const INTRO_DLG = [
     { who: "takeshi", s: "[よ]ねんせい です。", ru: "На четвёртом.", opts: [["よ", "よん", "し", "さん"]] }] }
 ];
 const dlgPlain = (ln) => ln.s.replace(/[\[\]]/g, "");
-const dlgById = (id) => INTRO_DLG.find((d) => d.id === id) || DY_DLG.find((d) => d.id === id) || FAM_DLG.find((d) => d.id === id);
+const dlgById = (id) => INTRO_DLG.find((d) => d.id === id) || DY_DLG.find((d) => d.id === id) || FAM_DLG.find((d) => d.id === id) || FOOD_DLG.find((d) => d.id === id);
 const dlgSteps = (id) => dlgById(id).lines.flatMap((ln, li) => (ln.opts || []).map((_, gi) => ({ k: "dlg", d: id, li, gi })));
 // Диалог целиком: текущий пропуск пустой, остальные заполнены и подсвечены
 function dlgView(D, li, gi) {
@@ -7071,6 +7259,617 @@ function updateBadge() {
 }
 /* ===================== Вкладка «Слова» ===================== */
 let wordsFilter = "all";
+/* ===================== Кандзи (вкладка «Слова» → «Кандзи») ===================== */
+// S.kanji: lv — уровень знака 0…5 (3+ — выучен), best — лучшая проверка { score, tot }
+function kjState() {
+  if (!S.kanji) S.kanji = { lv: {} };
+  if (!S.kanji.lv) S.kanji.lv = {};
+  return S.kanji;
+}
+const kjLevel = (k) => kjState().lv[k] || 0;
+function kjGrade(k, ok) { const st = kjState(); st.lv[k] = Math.max(0, Math.min(5, (st.lv[k] || 0) + (ok ? 1 : -1))); }
+const kjKnownN = () => KANJI.filter((x) => kjLevel(x.k) >= 3).length;
+const kjReads = (x) => [x.kun.length ? "кун: " + x.kun.join(", ") : null, "он: " + x.on.join(", ")].filter(Boolean).join(" · ");
+// пиктограмма → знак
+const kjOrigin = (x, big) => h("div", { class: "kj-origin" + (big ? " big" : "") }, wordIcon("kp:" + x.k, "kj-pic"), h("span", { class: "kj-arrow", "aria-hidden": "true" }, "→"), h("b", { class: "kj-char", lang: "ja" }, x.k));
+const kjSentLine = (e, ruby = true) => h("div", { class: "gr-sent" }, h("div", { class: "gr-line", lang: "ja" }, kanaText(ruby ? e.s : rubyKanji(e.s))), h("div", { class: "gr-ru" }, e.ru));
+function kjCard(x) {
+  const words = KANJI_SENT.filter((e) => e.k.includes(x.k));
+  return h("div", { class: "meet kj-meet" },
+    kjOrigin(x, true),
+    h("div", { class: "v-meaning" }, x.ru),
+    h("div", { class: "facts" }, h("span", { lang: "ja" }, "читается ", h("b", {}, x.yomi)), h("span", {}, Recog.cherta(KANA[x.k].length)), levelDots(null, kjLevel(x.k)), sayBtn(x.yomi)),
+    h("div", { class: "muted kj-reads", lang: "ja" }, kjReads(x)),
+    h("button", { class: "v-chip kj-word", type: "button", onclick: () => { const v = vByW(x.w); if (v) wordSheet(v); } }, wordIcon(x.w, "v-chip-ico"), h("b", { lang: "ja" }, kanaText(`{${x.k}|${x.yomi}}`)), h("span", {}, vByW(x.w) ? vByW(x.w).ru : x.ru)),
+    animBlock(x.k, true), mnemoNode(x.k),
+    h("div", { class: "v-trap" }, h("b", { lang: "ja" }, "ポイント"), " ", x.note),
+    words.length ? h("div", { class: "gr-exs" }, words.map((e) => h("div", { class: "gr-ex" }, kjSentLine(e), sayBtn(e.s)))) : null);
+}
+function kanjiSheet(x) {
+  openSheet(x.k, (close) => [
+    h("div", { class: "sheet-head" }, h("div", {}, h("div", { class: "eyebrow", lang: "ja" }, "かんじ"), h("h2", {}, h("span", { class: "ja", lang: "ja" }, x.k), "  ", x.ru)), h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))),
+    kjCard(x),
+    h("div", { class: "row", style: "justify-content:center" },
+      h("button", { class: "btn primary", type: "button", onclick: () => { closeAllSheets(); setTimeout(() => startKanji("write", [x.k]), 60); } }, "Написать"),
+      h("button", { class: "btn", type: "button", onclick: () => { closeAllSheets(); setTimeout(() => startKanji("review", [x.k]), 60); } }, "Потренировать"),
+      h("button", { class: "btn", type: "button", onclick: close }, "Закрыть"))]);
+}
+function kanjiPanel() {
+  const st = kjState(), n = kjKnownN();
+  const btn = (t, f, primary) => h("button", { class: "btn" + (primary ? " primary" : ""), type: "button", onclick: f }, t);
+  return h("section", { class: "panel gr-panel kj-panel" },
+    h("div", { class: "gr-panel-top" },
+      h("div", {}, h("div", { class: "eyebrow", lang: "ja" }, "かんじ"), h("h3", {}, "Первые иероглифы")),
+      h("span", { class: "v-cat-n num" }, `${n}/${KANJI.length}`)),
+    h("div", { class: "muted v-line" }, "Каждый знак вырос из рисунка. Нажми на знак — увидишь рисунок, чтение, порядок черт и примеры. Писать можно пальцем, как кану." + (st.best ? ` Лучшая проверка ${st.best.score}/${st.best.tot}.` : "")),
+    h("div", { class: "kj-grid" }, KANJI.map((x) => h("button", { class: "kj-tile", type: "button", "aria-label": `${x.k} — ${x.ru}`, onclick: () => kanjiSheet(x) },
+      wordIcon("kp:" + x.k, "kj-tile-pic"), h("b", { lang: "ja" }, x.k), h("span", { lang: "ja" }, x.yomi), h("span", { class: "kj-ru" }, x.ru), levelDots(null, kjLevel(x.k))))),
+    h("div", { class: "v-actions three" },
+      btn("Учить", () => startKanji("learn"), n < KANJI.length),
+      btn("Повторить", () => startKanji("review"), n === KANJI.length),
+      btn("Написать все", () => startKanji("write"))));
+}
+// --- задания: onDone(ok) ---
+const kjTask = (el) => { el.classList.add("gr-task", "kj-task"); return el; };
+const kjOpts = (x, f) => shuffle([x].concat(shuffle(KANJI.filter((y) => y !== x)).slice(0, 3))).map(f);
+const kjBig = (k) => h("div", { class: "choice-card ja kj-big", lang: "ja" }, h("span", {}, k));
+function kjTaskPic(x, onDone) {
+  return kjTask(choiceTask({ label: "Из этого рисунка вырос знак. Какой?", card: h("div", { class: "gr-card" }, wordIcon("kp:" + x.k, "v-pic-big"), h("div", { class: "muted" }, x.from)), kind: "ja",
+    options: kjOpts(x, (y) => y.k), answer: x.k, reveal: h("span", {}, h("b", { lang: "ja" }, x.k), ` — ${x.ru}, «${x.yomi}».`), onDone: ({ ok }) => onDone(ok) }));
+}
+function kjTaskRead(x, onDone) {
+  return kjTask(choiceTask({ label: "Как читается этот знак?", card: kjBig(x.k), kind: "ja", say: x.yomi, hideSay: true,
+    options: kjOpts(x, (y) => y.yomi), answer: x.yomi, reveal: h("span", {}, h("b", { lang: "ja" }, kanaText(`{${x.k}|${x.yomi}}`)), ` — ${x.ru}.`), onDone: ({ ok }) => onDone(ok) }));
+}
+function kjTaskMean(x, onDone) {
+  return kjTask(choiceTask({ label: "Что значит этот знак?", card: kjBig(x.k), kind: "txt", say: x.yomi, hideSay: true,
+    options: kjOpts(x, (y) => y.ru), answer: x.ru, reveal: h("span", {}, h("b", { lang: "ja" }, x.k), ` «${x.yomi}» — ${x.ru}.`), onDone: ({ ok }) => onDone(ok) }));
+}
+function kjTaskWord(x, onDone) {
+  return kjTask(choiceTask({ label: "Как это пишется иероглифом?", card: h("div", { class: "gr-card" }, wordIcon(x.w, "v-pic-big"), h("div", { class: "gr-line", lang: "ja" }, kanaText(x.yomi)), sayBtn(x.yomi)), kind: "ja",
+    options: kjOpts(x, (y) => y.k), answer: x.k, reveal: h("span", {}, h("b", { lang: "ja" }, kanaText(`{${x.k}|${x.yomi}}`)), ` — ${x.ru}.`), onDone: ({ ok }) => onDone(ok) }));
+}
+// Прочитай предложение без фуриганы и выбери перевод
+function kjTaskSent(e, onDone) {
+  const others = shuffle(KANJI_SENT.filter((y) => y !== e)).slice(0, 3).map((y) => y.ru);
+  return kjTask(choiceTask({ label: "Прочитай: что здесь написано?", card: h("div", { class: "gr-card" }, h("div", { class: "gr-line kj-sent", lang: "ja" }, kanaText(rubyKanji(e.s)))), kind: "txt", say: e.s, hideSay: true,
+    options: shuffle([e.ru].concat(others)), answer: e.ru, reveal: kjSentLine(e), onDone: ({ ok }) => onDone(ok) }));
+}
+const kjTaskOf = (it, done) => (it.t === "pic" ? kjTaskPic : it.t === "read" ? kjTaskRead : it.t === "mean" ? kjTaskMean : it.t === "word" ? kjTaskWord : null)(kjByK(it.k), done);
+
+function startKanji(mode = "learn", only = null) {
+  const list = (only || KANJI.map((x) => x.k)).map(kjByK);
+  const sh = openShell(mode === "learn" ? "Кандзи" : mode === "write" ? "Кандзи письмом" : "Кандзи: повторение");
+  const stats = { ok: 0, tot: 0 };
+  const steps = [];
+  const quiz = (k) => shuffle(["pic", "read", "mean", "word"]).map((t) => ({ t, k }));
+  const sents = (n) => shuffle(KANJI_SENT.filter((e) => e.k.some((k) => list.some((x) => x.k === k)))).slice(0, n).map((e) => ({ t: "sent", e }));
+  if (mode === "learn") {
+    list.forEach((x) => steps.push({ t: "meet", x }, { t: "trace", x }, { t: "write", x }));
+    steps.push({ t: "queue", stage: "узнаём знаки", items: shuffle(list.flatMap((x) => quiz(x.k))) });
+    steps.push({ t: "queue", stage: "читаем", items: sents(4) });
+    steps.push({ t: "queue", stage: "пишем по памяти", items: shuffle(list.map((x) => ({ t: "write", k: x.k }))), noAgain: true });
+  } else if (mode === "write") {
+    steps.push({ t: "queue", stage: "пишем по памяти", items: shuffle(list.map((x) => ({ t: "write", k: x.k }))), noAgain: true });
+  } else {
+    steps.push({ t: "queue", stage: "повторение", items: shuffle(list.flatMap((x) => shuffle(quiz(x.k)).slice(0, 2)).concat(sents(Math.min(3, list.length + 1)))) });
+    steps.push({ t: "queue", stage: "пишем по памяти", items: shuffle(list.map((x) => ({ t: "write", k: x.k }))), noAgain: true });
+  }
+  let si = -1;
+  const next = () => { si++; sh.progress(si / steps.length); if (si >= steps.length) return finish(); run(steps[si]); };
+  const writeOne = (k, trace, done) => sh.set(writeTask({ k, mode: trace ? "trace" : "write", reward: !trace, label: trace ? `Обведи кандзи ${k} по образцу` : null,
+    onDone: (r) => done(r.firstOk && !r.helped) }));
+  function run(st) {
+    sh.count("");
+    if (st.t === "meet") {
+      sh.stage("знакомство");
+      return sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, "あたらしい かんじ"), h("h2", {}, `${st.x.k} — ${st.x.ru}`), kjCard(st.x),
+        h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: next }, "Обвести по образцу"))));
+    }
+    if (st.t === "trace") { sh.stage("обводим"); return writeOne(st.x.k, true, () => next()); }
+    if (st.t === "write") { sh.stage("пишем сами"); return writeOne(st.x.k, false, (ok) => { stats.tot++; if (ok) stats.ok++; kjGrade(st.x.k, ok); save(); next(); }); }
+    const queue = st.items.slice(), total = queue.length;
+    let doneN = 0;
+    const serve = () => {
+      sh.stage(st.stage); sh.count(`${doneN} / ${total}`);
+      if (!queue.length) return next();
+      const it = queue.shift();
+      const after = (ok) => {
+        stats.tot++; if (ok) stats.ok++;
+        if (it.k) kjGrade(it.k, ok);
+        save();
+        if (ok || st.noAgain) doneN++; else queue.splice(Math.min(queue.length, 2), 0, it);
+        serve();
+      };
+      if (it.t === "write") writeOne(it.k, false, after);
+      else if (it.t === "sent") sh.set(kjTaskSent(it.e, after));
+      else sh.set(kjTaskOf(it, after));
+    };
+    serve();
+  }
+  function finish() {
+    sh.stage("готово"); sh.count(""); sh.progress(1);
+    const K = kjState(), great = stats.ok >= stats.tot - 1;
+    if (mode !== "learn" && !only && (!K.best || stats.ok > K.best.score)) K.best = { score: stats.ok, tot: stats.tot, at: Date.now() };
+    if (mode === "learn") award(5);
+    save();
+    sh.set(h("div", { class: "summary" },
+      h("div", { class: "say-row" }, mascot(great ? "happy" : "normal", great), bubble(great ? "congrats" : "cheer", great ? "すごい！ Иероглифы тебя слушаются" : "Загляни в карточки знаков и попробуй ещё")),
+      h("h2", {}, `${stats.ok} из ${stats.tot}`),
+      h("div", { class: "kj-strip" }, list.map((x) => h("span", { lang: "ja", class: kjLevel(x.k) >= 3 ? "ok" : "" }, x.k))),
+      h("div", { class: "row", style: "justify-content:center" },
+        h("button", { class: "btn primary", type: "button", onclick: () => closeShell() }, "Готово"),
+        h("button", { class: "btn", type: "button", onclick: () => { closeShell(); startKanji(mode === "learn" ? "review" : mode, only); } }, mode === "learn" ? "Повторить" : "Ещё раз"))));
+    if (great) petalBurst(document.querySelector(".summary"));
+  }
+  next();
+}
+
+/* ===================== Урок «なにが すきですか» (Нюмон Рикай A1, урок 5, стр. 52–56) ===================== */
+// S.food: res — место в «Учить» { pi, stats }, done, best — лучшая тренировка, me — «Что я люблю» { b, like, no }
+const FOOD_EAT = ["ごはん", "パン", "にく", "さかな", "たまご", "やさい", "くだもの"];
+const FOOD_DRINK = ["みず", "ぎゅうにゅう", "コーヒー", "ワイン", "みそしる"];
+const FOOD_WORDS = FOOD_EAT.concat(FOOD_DRINK);
+// картинки 1–8 со стр. 52
+const FOOD_PICS = ["パン", "コーヒー", "ごはん", "さかな", "くだもの", "たまご", "みず", "ぎゅうにゅう"];
+const FOOD_PEOPLE = [
+  { id: "joi", call: "ジョイ さん", ru: "Джой" },
+  { id: "shin", call: "シン さん", ru: "Син" },
+  { id: "abe", call: "あべ さん", ru: "Абэ-сан", f: true },
+  { id: "yoshida", call: "よしだ さん", ru: "Ёсида-сан" },
+  { id: "hose", call: "ホセ さん", ru: "Хосе" },
+  { id: "kawai", call: "かわい さん", ru: "Каваи-сан", f: true }
+];
+const isDrink = (w) => FOOD_DRINK.includes(w) || ["おちゃ", "こうちゃ", "ジュース", "ビール", "コーラ", "テキーラ"].includes(w);
+const verbOf = (w) => (isDrink(w) ? "のみます" : "たべます");
+const negOf = (v) => v.replace("ます", "ません");
+const fRu = (w) => (vByW(w) ? vByW(w).ru.replace(/ \(.*\)$/, "").replace(/; .*$/, "") : w);
+// Кто какие напитки любит (стр. 54, ответы с занятия)
+const FOOD_LIKES = [
+  { who: "shin", like: "コーヒー", no: "こうちゃ" },
+  { who: "abe", like: "こうちゃ", no: "おちゃ" },
+  { who: "yoshida", like: "ワイン", no: "ビール" },
+  { who: "joi", like: "ジュース", no: "コーヒー" },
+  { who: "hose", like: "ワイン", no: "ジュース" }
+];
+// よく / あまり — предложения со стр. 56: глагол после наречия выбирается по смыслу и по грамматике
+const FOOD_HOWOFTEN = [
+  { s: "あべさん は やさい を よく", a: "たべます", ru: "Абэ-сан часто ест овощи." },
+  { s: "シンさん は こうちゃ は あまり", a: "のみません", ru: "Син почти не пьёт чёрный чай." },
+  { s: "ホセさん は コーヒー を よく", a: "のみます", ru: "Хосе часто пьёт кофе." },
+  { s: "わたし は パン は あまり", a: "たべません", ru: "Хлеб я ем редко." }
+];
+// Диалоги учебника (формат INTRO_DLG); {肉|にく} — кандзи с фуриганой, как в учебнике
+const FOOD_DLG = [
+  { id: "hose", title: "Абэ-сан и Хосе: завтрак", lines: [
+    { who: "abe", s: "ホセさん、[いつも] あさごはん [を] たべますか。", ru: "Хосе, ты всегда завтракаешь?", opts: [["いつも", "よく", "あまり", "なに"], ["を", "が", "は", "と"]] },
+    { who: "hose", s: "はい、[たべます]。", ru: "Да, завтракаю.", opts: [["たべます", "たべません", "のみます", "すきです"]] },
+    { who: "abe", s: "[なに] を よく たべますか。", ru: "А что ты обычно ешь?", opts: [["なに", "なん", "だれ", "どこ"]] },
+    { who: "hose", s: "わたし は パン [と] くだもの を [よく] たべます。", ru: "Я часто ем хлеб и фрукты.", opts: [["と", "の", "が", "も"], ["よく", "あまり", "いつも", "なに"]] },
+    { who: "abe", s: "{卵|たまご} は？", ru: "А яйца?" },
+    { who: "hose", s: "{卵|たまご} は [あまり] [たべません]。", ru: "Яйца почти не ем.", opts: [["あまり", "よく", "いつも", "すこし"], ["たべません", "たべます", "のみません", "すきです"]] }] },
+  { id: "joi", title: "Джой и Танака: что любишь?", lines: [
+    { who: "joi", s: "たべもの [は] なに [が] すきですか。", ru: "Из еды что вы любите?", opts: [["は", "を", "と", "の"], ["が", "を", "は", "に"]] },
+    { who: "tanaka", s: "{肉|にく} が [すきです]。{魚|さかな} [も] すきです。", ru: "Люблю мясо. Рыбу тоже люблю.", opts: [["すきです", "たべます", "すきじゃないです", "のみます"], ["も", "と", "を", "の"]] },
+    { who: "joi", s: "やさい は？", ru: "А овощи?" },
+    { who: "tanaka", s: "やさい [は] [すきじゃないです]。", ru: "Овощи не люблю.", opts: [["は", "が", "を", "も"], ["すきじゃないです", "すきです", "たべます", "じゃないです"]] },
+    { who: "joi", s: "わたし は {肉|にく} [と] やさい が すきです。", ru: "А я люблю мясо и овощи.", opts: [["と", "も", "の", "を"]] }] },
+  { id: "noda", title: "Ян и Нода-сан: は, が, も или と?", lines: [
+    { who: "yan", s: "のださん、たべもの [は] なに [が] すきですか。", ru: "Нода-сан, из еды что вы любите?", opts: [["は", "が", "も", "と"], ["が", "は", "も", "と"]] },
+    { who: "noda", s: "やさい [と] さかな が すきです。くだもの [も] すきです。", ru: "Люблю овощи и рыбу. Фрукты тоже люблю.", opts: [["と", "は", "が", "も"], ["も", "と", "は", "が"]] },
+    { who: "noda", s: "にく [は] すきじゃないです。", ru: "Мясо не люблю.", opts: [["は", "が", "も", "と"]] },
+    { who: "yan", s: "わたし は にく が すきです。さかな [は] すきじゃないです。", ru: "А я люблю мясо. Рыбу не люблю.", opts: [["は", "が", "も", "と"]] }] }
+];
+function foodState() {
+  if (!S.food) S.food = {};
+  return S.food;
+}
+const fdTask = (el) => { el.classList.add("gr-task", "in-task"); return el; };
+const fdLine = (s, ru) => ipLine(s, ru);
+const fdAsk = (q, who) => h("div", { class: "gr-card ph-heard in-heard" }, who ? wordIcon("p:" + who, "v-pic-s") : null, h("div", { class: "gr-line", lang: "ja" }, "— ", kanaText(q)), sayBtn(q));
+// картинка еды с отметкой: ✓ — ест/любит, ✗ — нет; o.cal — календарик «как часто»
+function fdPic(w, mark, o = {}) {
+  return h("div", { class: "fd-pic" + (mark ? " " + mark : "") }, o.who ? wordIcon("p:" + o.who, "fd-who") : null, wordIcon(w, "v-pic"),
+    mark ? h("span", { class: "fd-mark" }, mark === "yes" ? "✓" : mark === "like" ? "♥" : "✗") : null, o.cal ? wordIcon(o.cal, "fd-cal") : null,
+    o.ru !== false ? h("span", { class: "fd-ru" }, fRu(w)) : null);
+}
+// --- задания: onDone(ok) ---
+// Картинка → слово
+function fdTaskPic(w, onDone) {
+  const pool = FOOD_WORDS.filter((y) => y !== w);
+  return fdTask(choiceTask({ label: "にほんごで なんですか。Что это?", card: h("div", { class: "gr-card" }, wordIcon(w, "v-pic-big")), kind: "ja", say: w, hideSay: true,
+    options: shuffle([w].concat(shuffle(pool).slice(0, 3))), answer: w, reveal: vReveal(vByW(w)), onDone: ({ ok }) => onDone(ok) }));
+}
+// Едят или пьют?
+function fdTaskSort(w, onDone) {
+  const right = `${w} を ${verbOf(w)}。`, wrong = `${w} を ${verbOf(w) === "たべます" ? "のみます" : "たべます"}。`;
+  return fdTask(choiceTask({ label: "たべます или のみます?", card: h("div", { class: "gr-card" }, wordIcon(w, "v-pic-big"), h("div", { class: "gr-ru" }, fRu(w))), kind: "ja", say: right, hideSay: true,
+    options: [`${w} を たべます。`, `${w} を のみます。`], answer: right,
+    reveal: h("span", {}, fdLine(right, `${verbOf(w) === "たべます" ? "Ем" : "Пью"}: ${fRu(w)}.`), w === "みそしる" ? h("div", { class: "muted" }, "Суп мисо пьют прямо из чашки — поэтому のみます.") : null), onDone: ({ ok }) => onDone(ok) }));
+}
+// ✓ или ✗: ест / не ест
+function fdTaskYesNo(w, yes, onDone) {
+  const v = verbOf(w), right = yes ? `${w} を ${v}。` : `${w} は ${negOf(v)}。`;
+  const wrong = yes ? [`${w} は ${negOf(v)}。`, `${w} が ${v}。`, `${w} を ${v === "たべます" ? "のみます" : "たべます"}。`] : [`${w} を ${v}。`, `${w} が ${negOf(v)}。`, `${w} は ${v === "たべます" ? "のみません" : "たべません"}。`];
+  return fdTask(choiceTask({ label: "Скажи за себя: ✓ — да, ✗ — нет", card: fdPic(w, yes ? "yes" : "no"), kind: "ja", say: right, hideSay: true,
+    options: shuffle([right].concat(wrong)), answer: right,
+    reveal: h("span", {}, fdLine(right, `${yes ? "" : "Не "}${v === "たべます" ? (yes ? "Ем" : "ем") : yes ? "Пью" : "пью"}: ${fRu(w)}.`), h("div", { class: "muted" }, yes ? "Что едят и пьют — с を, глагол на ます." : "Не ем — ません, и частица は вместо を.")), onDone: ({ ok }) => onDone(ok) }));
+}
+// Собери: わたし は … を たべます
+function fdTaskBuild(w, yes, onDone) {
+  const v = verbOf(w), s = yes ? `わたし は ${w} を ${v}。` : `わたし は ${w} は ${negOf(v)}。`, ru = `${yes ? "Я " + (v === "たべます" ? "ем" : "пью") : "Я не " + (v === "たべます" ? "ем" : "пью")}: ${fRu(w)}.`;
+  return tileTask({ label: "Собери фразу", top: h("div", { class: "in-q" }, h("div", { class: "gr-card" }, h("div", { class: "gr-ru big" }, ru)), fdPic(w, yes ? "yes" : "no", { ru: false })),
+    toks: yes ? ["わたし", "は", w, "を", v] : ["わたし", "は", w, "は", negOf(v)], decoys: yes ? ["が", negOf(v)] : ["を", v], sayText: s, reveal: fdLine(s, ru),
+    hint: yes ? "Схема: わたし は что を たべます / のみます." : "Схема: わたし は что は たべません / のみません.", onDone });
+}
+// なに を …ますか — ответ по картинке
+function fdTaskNani(w, onDone) {
+  const v = verbOf(w), q = `なに を ${v}か。`, right = `${w} を ${v}。`;
+  const others = shuffle(FOOD_WORDS.filter((y) => y !== w && verbOf(y) === v)).slice(0, 2).map((y) => `${y} を ${v}。`);
+  return fdTask(choiceTask({ label: "Ответь по картинке", card: h("div", { class: "in-q" }, fdAsk(q), fdPic(w)), kind: "ja", say: right, hideSay: true,
+    options: shuffle([right, `${w} が ${v}。`].concat(others)), answer: right, reveal: h("span", {}, fdLine(right, `${v === "たべます" ? "Ем" : "Пью"}: ${fRu(w)}.`), h("div", { class: "muted" }, "В ответе на место なに встаёт то, что ешь или пьёшь, и を остаётся.")),
+    onDone: ({ ok }) => onDone(ok) }));
+}
+// Как часто: календарик → いつも / よく / あまり
+const FREQ = [["いつも", "всегда"], ["よく", "часто"], ["あまり", "редко"]];
+const FREQ_RU = { "いつも": "Всегда", "よく": "Часто", "あまり": "Почти не" };
+const freqSent = (w, f) => { const v = verbOf(w); return f === "いつも" ? `いつも ${w} を ${v}。` : f === "よく" ? `${w} を よく ${v}。` : `${w} は あまり ${negOf(v)}。`; };
+function fdTaskFreq(w, f, onDone) {
+  const right = freqSent(w, f), v = verbOf(w);
+  const wrong = FREQ.filter(([x]) => x !== f).map(([x]) => freqSent(w, x)).concat(`${w} は あまり ${v}。`);
+  return fdTask(choiceTask({ label: "Как часто? Посмотри на календарик", card: fdPic(w, null, { cal: f }), kind: "ja", say: right, hideSay: true,
+    options: shuffle([right].concat(wrong)), answer: right,
+    reveal: h("span", {}, fdLine(right, `${FREQ_RU[f]} ${v === "たべます" ? "ем" : "пью"}: ${fRu(w)}.`), f === "あまり" ? h("div", { class: "muted" }, "あまり — только с ません.") : null), onDone: ({ ok }) => onDone(ok) }));
+}
+// よく … / あまり … — какой глагол?
+function fdTaskOften(i, onDone) {
+  const x = FOOD_HOWOFTEN[i], v = x.a.replace("ません", "ます"), opts = [v, negOf(v)];
+  return fdTask(choiceTask({ label: "たべますか、たべませんか。Выбери конец фразы", card: h("div", { class: "gr-card" }, h("div", { class: "gr-line", lang: "ja" }, kanaText(x.s + " "), h("span", { class: "gr-gap", "aria-label": "пропуск" }), "。")), kind: "ja",
+    say: `${x.s} ${x.a}。`, hideSay: true, options: opts, answer: x.a, reveal: h("span", {}, fdLine(`${x.s} ${x.a}。`, x.ru), h("div", { class: "muted" }, x.s.includes("あまり") ? "После あまり — всегда ません." : "После よく — ます.")), onDone: ({ ok }) => onDone(ok) }));
+}
+// Таблица напитков (стр. 54): что любит, что нет
+function fdLikesTable(hi) {
+  return h("div", { class: "fd-table" }, FOOD_LIKES.map((r, i) => h("div", { class: "fd-row" + (hi === i ? " hi" : "") }, wordIcon("p:" + r.who, "fd-who"), h("b", { lang: "ja" }, kanaText(ipById(r.who).call.split(" ")[0])),
+    h("span", { class: "fd-cell like" }, wordIcon(r.like, "fd-ico"), "♥"), h("span", { class: "fd-cell no" }, wordIcon(r.no, "fd-ico"), "✗"))));
+}
+function fdTaskLike(i, k, onDone) {
+  const r = FOOD_LIKES[i], P = ipById(r.who), name = P.call.replace(" ", "");
+  let q, right, wrong, ru;
+  if (k === "what") {
+    q = `${name} は のみもの は なに が すきですか。`; right = `${r.like} が すきです。`; ru = `${P.ru} любит: ${fRu(r.like)}.`;
+    wrong = [`${r.no} が すきです。`, `${r.like} は すきです。`, `${r.like} を すきです。`];
+  } else if (k === "no") {
+    q = `${name} は ${r.no} が すきですか。`; right = "いいえ、すきじゃないです。"; ru = `Нет, не любит: ${fRu(r.no)}.`;
+    wrong = ["はい、すきです。", "いいえ、すきです。", "はい、すきじゃないです。"];
+  } else {
+    q = `${name} は ${r.like} が すきですか。`; right = "はい、すきです。"; ru = `Да, любит: ${fRu(r.like)}.`;
+    wrong = ["いいえ、すきじゃないです。", "はい、すきじゃないです。", "いいえ、すきです。"];
+  }
+  return fdTask(choiceTask({ label: "Ответь по таблице", card: h("div", { class: "in-q" }, fdAsk(q), fdLikesTable(i)), kind: "ja", say: right, hideSay: true,
+    options: shuffle([right].concat(wrong)), answer: right, reveal: fdLine(right, ru), onDone: ({ ok }) => onDone(ok) }));
+}
+// Вопросы к диалогам
+const FOOD_DQ = [
+  { d: "hose", q: "ホセさん は いつも あさごはん を たべますか。", a: "はい、たべます。", w: ["いいえ、たべません。", "はい、のみます。", "あまり たべません。"], ru: "Да, всегда завтракает." },
+  { d: "hose", q: "ホセさん は なに を よく たべますか。", a: "パン と くだもの を たべます。", w: ["たまご と パン を たべます。", "ごはん と さかな を たべます。", "くだもの と やさい を たべます。"], ru: "Хлеб и фрукты." },
+  { d: "hose", q: "ホセさん は {卵|たまご} を よく たべますか。", a: "いいえ、あまり たべません。", w: ["はい、よく たべます。", "はい、いつも たべます。", "いいえ、あまり たべます。"], ru: "Нет, почти не ест." },
+  { d: "joi", q: "たなかさん は なに が すきですか。", a: "{肉|にく} と {魚|さかな} が すきです。", w: ["{肉|にく} と やさい が すきです。", "やさい が すきです。", "{魚|さかな} は すきじゃないです。"], ru: "Мясо и рыбу." },
+  { d: "joi", q: "たなかさん は やさい が すきですか。", a: "いいえ、すきじゃないです。", w: ["はい、すきです。", "はい、よく たべます。", "いいえ、すきです。"], ru: "Нет, не любит." },
+  { d: "joi", q: "ジョイさん は なに が すきですか。", a: "{肉|にく} と やさい が すきです。", w: ["{肉|にく} と {魚|さかな} が すきです。", "やさい は すきじゃないです。", "{魚|さかな} が すきです。"], ru: "Мясо и овощи." },
+  { d: "noda", q: "のださん は にく が すきですか。", a: "いいえ、すきじゃないです。", w: ["はい、すきです。", "はい、よく たべます。", "いいえ、すきです。"], ru: "Нет, Нода-сан не любит мясо." },
+  { d: "noda", q: "ヤンさん は なに が すきですか。", a: "にく が すきです。", w: ["さかな が すきです。", "やさい と さかな が すきです。", "くだもの が すきです。"], ru: "Ян любит мясо." }
+];
+function fdTaskDq(i, onDone) {
+  const x = FOOD_DQ[i], D = dlgById(x.d);
+  return fdTask(choiceTask({ label: `${D.title}: ответь на вопрос`, card: h("div", { class: "in-q" }, fdDlg(D, true), fdAsk(x.q)), kind: "ja", say: x.a, hideSay: true,
+    options: shuffle([x.a].concat(x.w)), answer: x.a, reveal: fdLine(x.a, x.ru), onDone: ({ ok }) => onDone(ok) }));
+}
+// Диалог целиком (compact — без перевода, для вопросов)
+function fdDlg(D, compact) {
+  return h("div", { class: "ph-dlg in-dlg" + (compact ? " fd-compact" : "") }, D.lines.map((ln) => {
+    const side = ln.who === D.lines[0].who ? "a" : "b";
+    return h("div", { class: "in-line " + side }, wordIcon("p:" + ln.who, "in-ava"),
+      h("div", { class: "ph-say " + side }, h("div", {}, h("div", { class: "gr-line", lang: "ja" }, kanaText(dlgPlain(ln))), compact ? null : h("div", { class: "gr-ru" }, ln.ru)), compact ? null : sayBtn(dlgPlain(ln))));
+  }));
+}
+
+function startFood(mode = "learn") {
+  const F = foodState();
+  const sh = openShell(mode === "learn" ? "Что ты любишь?" : "Тренировка");
+  const phases = mode === "learn"
+    ? [{ t: "intro" }, { t: "meet" }, { t: "pics" }, { t: "sort" }, { t: "ruleWo" }, { t: "yesno" }, { t: "build" }, { t: "ruleNani" }, { t: "nani" }, { t: "dlg", d: "hose" }, { t: "dq", d: "hose" },
+      { t: "ruleFreq" }, { t: "freq" }, { t: "ruleSuki" }, { t: "dlg", d: "joi" }, { t: "dq", d: "joi" }, { t: "table" }, { t: "ruleParts" }, { t: "dlg", d: "noda" }, { t: "kanji" }, { t: "finish" }]
+    : [{ t: "mix" }, { t: "testEnd" }];
+  const stats = { ok: 0, tot: 0 };
+  let pi = -1;
+  const saved = mode === "learn" ? F.res : null;
+  const keep = () => { if (mode === "learn" && pi > 0 && pi < phases.length - 1) { F.res = { pi, stats: Object.assign({}, stats), at: Date.now() }; save(); } };
+  const next = () => { pi++; sh.progress(pi / (phases.length - 1)); keep(); run(phases[pi]); };
+  const run = (ph) => { sh.count(""); ({ intro, meet, pics, sort, ruleWo, yesno, build, ruleNani, nani, dlg, dq, ruleFreq, freq, ruleSuki, table, ruleParts, kanji, mix, finish, testEnd })[ph.t](ph); };
+  const taskOf = (it, done) => {
+    if (it.k === "pic") return sh.set(fdTaskPic(it.w, done));
+    if (it.k === "sort") return sh.set(fdTaskSort(it.w, done));
+    if (it.k === "yn") return sh.set(fdTaskYesNo(it.w, it.yes, done));
+    if (it.k === "build") return sh.set(fdTaskBuild(it.w, it.yes, done));
+    if (it.k === "nani") return sh.set(fdTaskNani(it.w, done));
+    if (it.k === "freq") return sh.set(fdTaskFreq(it.w, it.f, done));
+    if (it.k === "often") return sh.set(fdTaskOften(it.i, done));
+    if (it.k === "like") return sh.set(fdTaskLike(it.i, it.q, done));
+    if (it.k === "dq") return sh.set(fdTaskDq(it.i, done));
+    if (it.k === "dlg") return sh.set(iTaskDlg(it, done));
+    if (it.k === "kj") return sh.set(kjTaskOf({ t: it.t, k: it.kj }, (ok) => { kjGrade(it.kj, ok); done(ok); }));
+    if (it.k === "kjs") return sh.set(kjTaskSent(it.e, done));
+  };
+  function queueRun(stage, queue, again = true) {
+    const total = queue.length;
+    let doneN = 0;
+    const serve = () => {
+      sh.stage(stage); sh.count(`${doneN} / ${total}`);
+      if (!queue.length) return next();
+      const it = queue.shift();
+      taskOf(it, (ok) => {
+        stats.tot++; if (ok) stats.ok++; save();
+        if (ok || !again) doneN++; else queue.splice(Math.min(queue.length, 2 + Math.floor(Math.random() * 2)), 0, it);
+        serve();
+      });
+    };
+    serve();
+  }
+  const btnNext = (t) => h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: next }, t));
+  const ex = (jp, ru) => h("div", { class: "gr-ex" }, fdLine(jp, ru), sayBtn(jp));
+  const explain = (stage, eyebrow, title, ...kids) => { sh.stage(stage); sh.count(""); sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, eyebrow), h("h2", {}, title), kids)); };
+  const grid = (words) => h("div", { class: "fd-grid" }, words.map((w) => h("button", { class: "fam-node", type: "button", onclick: () => say(w) }, wordIcon(w, "fam-pic"), h("b", { lang: "ja" }, kanaText(w)), h("span", {}, fRu(w)))));
+  const kjItems = () => shuffle(KANJI.filter((x) => x.lesson === 5).map((x) => ({ k: "kj", t: pick1(["pic", "read", "word"]), kj: x.k })));
+  function intro() {
+    sh.stage("начало");
+    const parts = [h("div", { class: "eyebrow", lang: "ja" }, "なにが すきですか"), h("h2", {}, "Что ты любишь?"),
+      h("div", { class: "fd-grid" }, ["ごはん", "パン", "さかな", "くだもの", "コーヒー", "みず"].map((w) => h("div", { class: "fam-node" }, wordIcon(w, "fam-pic"), h("b", { lang: "ja" }, kanaText(w))))),
+      h("p", {}, "Урок 5: еда и напитки, что ты ешь и пьёшь (パン を たべます, みず を のみます), что не ешь (たまご は たべません), как часто (いつも, よく, あまり) и что любишь (にく が すきです, やさい は すきじゃないです)."),
+      h("p", {}, "Три диалога учебника — Хосе и Абэ-сан, Джой и Танака, Ян и Нода-сан — и первые кандзи: 魚 肉 卵 水."),
+      h("p", { class: "muted" }, "Можно выйти в любой момент: продолжишь с того же места.")];
+    const go = h("button", { class: "btn primary", type: "button", onclick: next }, "Начать");
+    if (saved && saved.pi > 0 && saved.pi < phases.length - 1) {
+      go.textContent = "Начать сначала"; go.className = "btn";
+      const resume = () => { Object.assign(stats, saved.stats || {}); pi = saved.pi - 1; next(); };
+      parts.unshift(h("div", { class: "resume-note" }, "Ты остановилась посреди занятия. Продолжим с того же места?"));
+      return sh.set(h("div", { class: "task explain" }, parts, h("div", { class: "row" }, h("button", { class: "btn primary", type: "button", onclick: resume }, "Продолжить"), go)));
+    }
+    sh.set(h("div", { class: "task explain" }, parts, h("div", { class: "row" }, go)));
+  }
+  function meet() {
+    explain("слова", "もじと ことば", "Еда и напитки",
+      h("p", { class: "muted" }, "Нажми на картинку — услышишь слово. Слева то, что едят (たべもの), справа — что пьют (のみもの)."),
+      h("div", { class: "fd-two" }, h("div", {}, h("div", { class: "fd-h", lang: "ja" }, "たべもの"), grid(FOOD_EAT)), h("div", {}, h("div", { class: "fd-h", lang: "ja" }, "のみもの"), grid(FOOD_DRINK))),
+      h("div", { class: "v-trap" }, h("b", { lang: "ja" }, "ポイント"), " ごはん — и «рис», и «еда вообще»: あさごはん — завтрак. みそしる — суп, но его «пьют»."),
+      btnNext("Проверим себя"));
+  }
+  function pics() { queueRun("что это?", shuffle(FOOD_PICS.slice()).concat(shuffle(["にく", "やさい", "ワイン", "みそしる"]).slice(0, 2)).map((w) => ({ k: "pic", w }))); }
+  function sort() { queueRun("ем или пью?", shuffle(FOOD_WORDS.filter((w) => w !== "みそしる")).slice(0, 7).concat("みそしる").map((w) => ({ k: "sort", w }))); }
+  function ruleWo() {
+    explain("を и ます", "ぶんぽう", "パン を たべます",
+      grPattern(grById("wo")),
+      h("p", {}, "を отмечает то, что ешь или пьёшь. Глагол — в конце: たべます «ем», のみます «пью». Не ем — たべません, не пью — のみません, и вместо を обычно ставят は."),
+      h("div", { class: "fd-pair" }, fdPic("パン", "yes"), fdPic("たまご", "no")),
+      h("div", { class: "gr-exs" }, ex("パン を たべます。", "Ем хлеб."), ex("たまご は たべません。", "Яйца не ем."), ex("みず を のみます。", "Пью воду.")),
+      h("div", { class: "v-trap" }, h("b", { lang: "ja" }, "きを つけて！"), " を читается «о», но это не お: を пишут только как частицу."),
+      btnNext("Потренироваться"));
+  }
+  function yesno() { const ws = shuffle(FOOD_WORDS.slice()).slice(0, 6); queueRun("ем — не ем", ws.map((w, j) => ({ k: "yn", w, yes: j % 2 === 0 }))); }
+  function build() { const ws = shuffle(FOOD_WORDS.slice()).slice(0, 3); queueRun("собери фразу", ws.map((w, j) => ({ k: "build", w, yes: j !== 1 })), false); }
+  function ruleNani() {
+    explain("なに を", "ぶんぽう", "なに を たべますか",
+      grPattern(grById("naniwo")),
+      h("p", {}, "なに — «что». なに を たべますか — «что ты ешь?», なに を のみますか — «что ты пьёшь?». В ответе на место なに встаёт еда: パン を たべます. Вопрос «да или нет» — просто ますか: あさごはん を たべますか."),
+      h("div", { class: "gr-exs" }, ex("なに を のみますか。", "Что ты пьёшь?"), ex("コーヒー を のみます。", "Пью кофе."), ex("あさごはん を たべますか。", "Ты завтракаешь?")),
+      btnNext("Потренироваться"));
+  }
+  function nani() { queueRun("なに を…？", shuffle(FOOD_WORDS.slice()).slice(0, 4).map((w) => ({ k: "nani", w }))); }
+  function dlg(ph) {
+    const D = dlgById(ph.d), all = D.lines.map(dlgPlain).join(" ");
+    const listen = h("button", { class: "btn v-listen", type: "button", onclick: () => say(all) }, icon("speaker"), " Послушать диалог");
+    listen.hidden = !jaVoice;
+    const notes = { hose: "いつも — «всегда», よく — «часто», あまり … ません — «почти не». 卵 — это たまご, «яйцо», первый кандзи урока: над ним маленькими буквами написано чтение.",
+      joi: "たべもの は なに が すきですか — «из еды что ты любишь?». も — «тоже»: 魚 も すきです. と — «и»: 肉 と やさい.",
+      noda: "は — тема или отрицание (にく は すきじゃないです), が — что нравится (さかな が すきです), も — «тоже», と — «и» между словами." };
+    sh.stage("диалог"); sh.count("");
+    sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, "ききましょう"), h("h2", {}, D.title), fdDlg(D), listen,
+      h("p", { class: "muted" }, notes[ph.d]),
+      h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: () => queueRun("диалог · пропуски", dlgSteps(ph.d), false) }, "Заполнить пропуски"))));
+  }
+  function dq(ph) { queueRun("вопросы к диалогу", FOOD_DQ.map((x, i) => [x, i]).filter(([x]) => x.d === ph.d).map(([, i]) => ({ k: "dq", i }))); }
+  function ruleFreq() {
+    explain("как часто", "ぶんぽう", "いつも, よく, あまり",
+      h("div", { class: "fd-freq" }, FREQ.map(([f, ru]) => h("button", { class: "fam-node", type: "button", onclick: () => say(f) }, wordIcon(f, "fam-pic"), h("b", { lang: "ja" }, f), h("span", {}, ru)))),
+      h("p", {}, "いつも — «всегда», よく — «часто»: с ними глагол на ます. あまり — «почти не, редко»: с ним глагол всегда на ません."),
+      h("div", { class: "gr-exs" }, ex("いつも あさごはん を たべます。", "Всегда завтракаю."), ex("パン と くだもの を よく たべます。", "Часто ем хлеб и фрукты."), ex("{卵|たまご} は あまり たべません。", "Яйца почти не ем.")),
+      btnNext("Потренироваться"));
+  }
+  function freq() {
+    const ws = shuffle(FOOD_WORDS.slice()), fs = shuffle(["いつも", "よく", "あまり", "あまり"]);
+    queueRun("как часто", shuffle(fs.map((f, j) => ({ k: "freq", w: ws[j], f })).concat([0, 1, 2, 3].map((i) => ({ k: "often", i })))));
+  }
+  function ruleSuki() {
+    explain("すき", "ぶんぽう", "にく が すきです",
+      grPattern(grById("suki")),
+      h("p", {}, "Что нравится — с が: にく が すきです. Что не нравится — с は: やさい は すきじゃないです. Спросить: なに が すきですか, а тему — «из еды», «из напитков» — ставят в начало с は: のみもの は なに が すきですか."),
+      h("div", { class: "fd-pair" }, fdPic("にく", "like"), fdPic("やさい", "no")),
+      h("div", { class: "gr-exs" }, ex("にく が すきです。", "Люблю мясо."), ex("やさい は すきじゃないです。", "Овощи не люблю."), ex("たべもの は なに が すきですか。", "Из еды что ты любишь?")),
+      btnNext("К диалогу"));
+  }
+  function table() {
+    sh.stage("кто что любит"); sh.count("");
+    sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, "のみもの"), h("h2", {}, "Кто какие напитки любит"),
+      h("p", { class: "muted" }, "Таблица со стр. 54 — по ответам, которые ты записала на занятии: ♥ — любит, ✗ — не любит."),
+      fdLikesTable(),
+      h("div", { class: "gr-exs" }, ex("シンさん は コーヒー が すきです。", "Син любит кофе."), ex("こうちゃ は すきじゃないです。", "Чёрный чай не любит.")),
+      h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: () =>
+        queueRun("по таблице", shuffle([0, 1, 2, 3, 4]).map((i, j) => ({ k: "like", i, q: ["what", "no", "yes", "what", "no"][j] }))) }, "Ответить на вопросы"))));
+  }
+  function ruleParts() {
+    explain("は, が, も, と", "ぶんぽう", "Какую частицу поставить?",
+      h("div", { class: "fd-parts" },
+        [["は", "тема и «а вот это — нет»", "たべもの は… · にく は すきじゃないです"], ["が", "что нравится", "さかな が すきです"], ["も", "«тоже», вместо が или は", "くだもの も すきです"], ["と", "«и» между словами", "やさい と さかな"]].map(([p, ru, e]) =>
+          h("div", { class: "v-rule" }, h("b", { lang: "ja" }, p), h("div", {}, h("div", {}, ru), h("p", { class: "muted", lang: "ja" }, kanaText(e)))))),
+      h("p", {}, "Тема «из еды…» — с は: たべもの は なに が すきですか. Перечисляешь — と. Добавляешь «и это тоже» — も."),
+      btnNext("К диалогу"));
+  }
+  function kanji() {
+    const L = KANJI.filter((x) => x.lesson === 5);
+    sh.stage("кандзи"); sh.count("");
+    sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, "かんじ"), h("h2", {}, "Первые кандзи"),
+      h("p", {}, "Иероглифы выросли из рисунков. Рыба — 魚, мясо — 肉, яйцо — 卵, вода — 水. Читаются они так же, как слова: さかな, にく, たまご, みず."),
+      h("div", { class: "kj-grid" }, L.map((x) => h("button", { class: "kj-tile", type: "button", onclick: () => say(x.yomi) }, wordIcon("kp:" + x.k, "kj-tile-pic"), h("b", { lang: "ja" }, x.k), h("span", { lang: "ja" }, x.yomi), h("span", { class: "kj-ru" }, x.ru)))),
+      h("p", { class: "muted" }, "Писать кандзи пальцем и разбирать порядок черт — в разделе «Кандзи» на вкладке «Слова»."),
+      h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: () =>
+        queueRun("кандзи", kjItems().concat(shuffle(KANJI_SENT.slice(0, 3)).map((e) => ({ k: "kjs", e }))), false) }, "Потренироваться"))));
+  }
+  function mix() {
+    const ws = shuffle(FOOD_WORDS.slice());
+    const pool = [].concat(ws.slice(0, 3).map((w) => ({ k: "pic", w })), ws.slice(3, 5).map((w) => ({ k: "sort", w })), ws.slice(5, 8).map((w, j) => ({ k: "yn", w, yes: j % 2 === 0 })),
+      [{ k: "build", w: ws[8], yes: true }, { k: "nani", w: ws[9] }, { k: "freq", w: ws[10], f: pick1(["いつも", "よく", "あまり"]) }, { k: "often", i: rndInt(0, 3) }],
+      shuffle(FOOD_DQ.map((_, i) => ({ k: "dq", i }))).slice(0, 2), [{ k: "like", i: rndInt(0, 4), q: pick1(["what", "no", "yes"]) }],
+      shuffle(dlgSteps("noda")).slice(0, 2), kjItems().slice(0, 2));
+    queueRun("вперемешку", shuffle(pool).slice(0, 14), false);
+  }
+  function testEnd() {
+    sh.stage("итог"); sh.count("");
+    const score = stats.ok, tot = stats.tot;
+    if (!F.best || score > F.best.score) F.best = { score, tot, at: Date.now() };
+    save();
+    const great = score >= tot - 1;
+    sh.set(h("div", { class: "summary" },
+      h("div", { class: "say-row" }, mascot(great ? "happy" : "normal", great), bubble(great ? "congrats" : "cheer", great ? "Отлично! を, が и は — на своих местах" : "Загляни в диалоги урока и попробуй ещё")),
+      h("h2", {}, `${score} из ${tot}`),
+      h("div", { class: "row", style: "justify-content:center" },
+        h("button", { class: "btn primary", type: "button", onclick: () => { closeShell(); startFood("review"); } }, "Ещё раз"),
+        h("button", { class: "btn", type: "button", onclick: () => closeShell() }, "Готово"))));
+    if (great) petalBurst(document.querySelector(".summary"));
+  }
+  function finish() {
+    sh.stage("готово"); sh.count("");
+    delete F.res; F.done = true; award(10);
+    save();
+    sh.set(h("div", { class: "summary" },
+      h("div", { class: "say-row" }, mascot("happy", true), bubble("yay", "なにが すきですか？ Урок пройден!")),
+      h("div", { class: "big-stats" }, h("div", {}, h("b", {}, stats.tot ? Math.round((100 * stats.ok) / stats.tot) + "%" : "—"), h("span", {}, "верно с первого раза"))),
+      h("p", { class: "note" }, "А теперь расскажи, что любишь ты: еду, напитки и завтракаешь ли ты."),
+      h("div", { class: "row", style: "justify-content:center" },
+        h("button", { class: "btn primary", type: "button", onclick: () => { closeShell(); startMyFood(); } }, "Что я люблю"),
+        h("button", { class: "btn", type: "button", onclick: () => closeShell() }, "Готово"))));
+    petalBurst(document.querySelector(".summary"));
+  }
+  next();
+}
+
+// «Что я люблю»: отмечаешь еду и напитки (♥ — люблю, ✗ — не люблю) и завтрак — рассказ собирается сам; потом вопросы
+const MY_FOODS = ["ごはん", "パン", "にく", "さかな", "たまご", "やさい", "くだもの", "そば", "てんぷら"];
+const MY_DRINKS = ["みず", "おちゃ", "こうちゃ", "コーヒー", "ぎゅうにゅう", "ジュース", "コーラ", "ワイン", "ビール", "テキーラ", "みそしる"];
+const MY_BREAKFAST = [["いつも", "всегда завтракаю"], ["あまり", "редко"], ["no", "не завтракаю"]];
+function myFoodState() {
+  const F = foodState();
+  // по умолчанию — что ты написала в таблице на стр. 55: ごはん と そば, ビール と テキーラ と コーラ
+  if (!F.me) F.me = { b: "いつも", like: ["ごはん", "そば", "ビール", "テキーラ", "コーラ"], no: [] };
+  return F.me;
+}
+const andJa = (a) => a.join(" と ");
+function foodLines(me) {
+  const L = [];
+  L.push(me.b === "いつも" ? ["わたし は いつも あさごはん を たべます。", "Я всегда завтракаю."] : me.b === "あまり" ? ["あさごはん は あまり たべません。", "Я редко завтракаю."] : ["あさごはん は たべません。", "Я не завтракаю."]);
+  const grp = (list, all) => list.filter((w) => all.includes(w));
+  [[MY_FOODS, "たべもの", "Из еды"], [MY_DRINKS, "のみもの", "Из напитков"]].forEach(([all, topic, ru]) => {
+    const yes = grp(me.like, all), no = grp(me.no, all);
+    if (yes.length) L.push([`${topic} は ${andJa(yes)} が すきです。`, `${ru} люблю: ${yes.map(fRu).join(", ")}.`]);
+    if (no.length) L.push([`${andJa(no)} は すきじゃないです。`, `Не люблю: ${no.map(fRu).join(", ")}.`]);
+  });
+  return L;
+}
+function startMyFood() {
+  const me = myFoodState();
+  const sh = openShell("Что я люблю");
+  sh.stage("мой рассказ"); sh.progress(0);
+  const form = h("div", { class: "in-form" }), out = h("div", { class: "in-out" });
+  const field = (label, body) => h("div", { class: "in-field" }, h("div", { class: "in-label" }, label), body);
+  const markOf = (w) => (me.like.includes(w) ? "like" : me.no.includes(w) ? "no" : "");
+  const cycle = (w) => () => {
+    const m = markOf(w);
+    me.like = me.like.filter((x) => x !== w); me.no = me.no.filter((x) => x !== w);
+    if (m === "") me.like.push(w); else if (m === "like") me.no.push(w);
+    save(); drawForm(); drawOut(); say(w);
+  };
+  const items = (list) => h("div", { class: "fd-picks" }, list.map((w) => {
+    const m = markOf(w);
+    return h("button", { class: "fd-pick" + (m ? " " + m : ""), type: "button", "aria-label": `${fRu(w)}: ${m === "like" ? "люблю" : m === "no" ? "не люблю" : "не отмечено"}`, onclick: cycle(w) },
+      wordIcon(w, "fam-pic"), h("b", { lang: "ja" }, kanaText(w)), h("span", {}, fRu(w)), m ? h("i", { class: "fd-mark" }, m === "like" ? "♥" : "✗") : null);
+  }));
+  function drawForm() {
+    form.replaceChildren(
+      field("Завтракаешь?", h("div", { class: "in-opts" }, MY_BREAKFAST.map(([b, ru]) => h("button", { type: "button", class: "in-opt", "aria-pressed": String(me.b === b), onclick: () => { me.b = b; save(); drawForm(); drawOut(); } },
+        h("b", { lang: "ja" }, b === "no" ? "たべません" : b === "あまり" ? "あまり たべません" : "いつも たべます"), h("span", {}, ru))))),
+      h("p", { class: "muted" }, "Нажми на картинку: один раз — ♥ люблю, второй — ✗ не люблю, третий — снять отметку."),
+      field("Еда", items(MY_FOODS)), field("Напитки", items(MY_DRINKS)));
+  }
+  function drawOut() {
+    const L = foodLines(me);
+    out.replaceChildren(h("h2", { class: "in-out-h" }, "Твой рассказ"), ipListen(L, "Послушать всё"), ipSpeech(L),
+      h("div", { class: "row", style: "justify-content:center" },
+        h("button", { class: "btn primary", type: "button", onclick: practice }, "Потренироваться"),
+        h("button", { class: "btn", type: "button", onclick: () => closeShell() }, "Готово")));
+  }
+  function practice() {
+    const Q = [], likeF = me.like.filter((w) => MY_FOODS.includes(w)), likeD = me.like.filter((w) => MY_DRINKS.includes(w));
+    const bA = me.b === "いつも" ? "はい、いつも たべます。" : me.b === "あまり" ? "いいえ、あまり たべません。" : "いいえ、たべません。";
+    Q.push({ q: "あさごはん を たべますか。", a: bA, w: ["はい、いつも たべます。", "いいえ、あまり たべません。", "いいえ、たべません。", "はい、あまり たべます。"].filter((x) => x !== bA).slice(0, 3), ru: foodLines(me)[0][1] });
+    const ask = (topic, likes, all) => {
+      if (!likes.length) return;
+      const a = `${andJa(likes)} が すきです。`, others = shuffle(all.filter((w) => !likes.includes(w)));
+      Q.push({ q: `${topic} は なに が すきですか。`, a, w: [`${andJa(likes)} は すきじゃないです。`, `${others[0]} が すきです。`, `${andJa(likes)} を すきです。`], ru: `Люблю: ${likes.map(fRu).join(", ")}.` });
+    };
+    ask("たべもの", likeF, MY_FOODS); ask("のみもの", likeD, MY_DRINKS);
+    if (me.no.length) { const w = pick1(me.no); Q.push({ q: `${w} が すきですか。`, a: "いいえ、すきじゃないです。", w: ["はい、すきです。", "いいえ、すきです。", "はい、すきじゃないです。"], ru: `Нет, не люблю: ${fRu(w)}.` }); }
+    if (me.like.length) { const w = pick1(me.like); Q.push({ q: `${w} が すきですか。`, a: "はい、すきです。", w: ["いいえ、すきじゃないです。", "はい、すきじゃないです。", "いいえ、すきです。"], ru: `Да, люблю: ${fRu(w)}.` }); }
+    let i = 0, ok1 = 0;
+    const one = () => {
+      sh.stage("вопросы обо мне"); sh.count(`${i} / ${Q.length}`); sh.progress(i / Q.length);
+      if (i >= Q.length) return end();
+      const x = Q[i];
+      sh.set(fdTask(choiceTask({ label: "Тебя спрашивают. Что ответишь?", card: fdAsk(x.q), kind: "ja", say: x.a, hideSay: true,
+        options: shuffle([x.a].concat(x.w)), answer: x.a, reveal: fdLine(x.a, x.ru), onDone: ({ ok }) => { if (ok) ok1++; i++; one(); } })));
+      say(x.q);
+    };
+    const end = () => {
+      sh.stage("готово"); sh.count(""); sh.progress(1);
+      const L = foodLines(me);
+      sh.set(h("div", { class: "summary" },
+        h("div", { class: "say-row" }, mascot("happy", true), bubble("yay", `${ok1} из ${Q.length} — теперь расскажи вслух!`)),
+        ipListen(L, "Послушать ещё раз"), ipSpeech(L),
+        h("div", { class: "row", style: "justify-content:center" },
+          h("button", { class: "btn primary", type: "button", onclick: () => closeShell() }, "Готово"),
+          h("button", { class: "btn", type: "button", onclick: () => { closeShell(); startMyFood(); } }, "Изменить рассказ"))));
+      if (ok1 === Q.length) petalBurst(document.querySelector(".summary"));
+    };
+    one();
+  }
+  drawForm(); drawOut();
+  sh.set(h("div", { class: "task explain in-me" },
+    h("div", { class: "eyebrow", lang: "ja" }, "わたし の すきな もの"), h("h2", {}, "Что я люблю"),
+    h("p", { class: "muted" }, "Отметь, что любишь и что нет, и завтракаешь ли ты, — рассказ соберётся сам. Послушай его и потренируйся отвечать на вопросы."),
+    form, out));
+}
+// Урок «なにが すきですか»: картинки слов, занятие, тренировка и «Что я люблю»
+function foodPanel() {
+  const F = foodState();
+  const btn = (t, f, primary) => h("button", { class: "btn" + (primary ? " primary" : ""), type: "button", onclick: f }, t);
+  return h("section", { class: "panel gr-panel in-panel" },
+    h("div", { class: "gr-panel-top" },
+      h("div", {}, h("div", { class: "eyebrow", lang: "ja" }, "なにが すきですか"), h("h3", {}, "Еда и что ты любишь")),
+      h("span", { class: "v-cat-n num" }, F.done ? "✓" : "", F.res ? h("i", { class: "v-cat-dot", title: "Начато" }) : null)),
+    h("div", { class: "muted v-line" }, "Что ешь и пьёшь (パン を たべます), чего не ешь (たまご は たべません), как часто (よく, あまり) и что любишь (にく が すきです). Три диалога и первые кандзи." + (F.best ? ` Лучшая тренировка ${F.best.score}/${F.best.tot}.` : "")),
+    h("div", { class: "fd-grid six" }, FOOD_WORDS.map((w) => h("button", { class: "fam-node", type: "button", "aria-label": fRu(w), onclick: () => wordSheet(vByW(w)) }, wordIcon(w, "fam-pic"), h("b", { lang: "ja" }, kanaText(w))))),
+    h("div", { class: "v-actions three" },
+      btn(F.res ? "Продолжить" : "Учить", () => startFood("learn"), !F.done),
+      btn("Тренировка", () => startFood("review"), !!F.done),
+      btn("Что я люблю", () => startMyFood())));
+}
 const levelDots = (w, n = vLevel(w)) => h("span", { class: "v-dots", "aria-label": `уровень ${Math.min(3, n)} из 3` }, [0, 1, 2].map((i) => h("i", { class: i < n ? "on" : "" })));
 function wordsView() {
   const v = vState();
@@ -7101,7 +7900,8 @@ function wordsView() {
   const dict = h("div", { class: "v-dict" }, groups.length ? groups.map(([st, l]) => [h("div", { class: "v-dict-h" }, st.title), l.map(wordRow)])
     : h("p", { class: "muted" }, wordsFilter === "known" ? "Пока пусто: слово попадает сюда после трёх верных ответов подряд." : "Все слова выучены!"));
   return h("div", {}, head, h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Темы"), cats,
-    h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Знакомство и семья"), introPanel(), dyPanel(), famPanel(),
+    h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Уроки учебника"), introPanel(), dyPanel(), famPanel(), foodPanel(),
+    h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Кандзи"), kanjiPanel(),
     h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Фразы"), phrPanel(),
     h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Грамматика"), gramPanel(),
     h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Словарик"), seg, dict);
@@ -7232,6 +8032,7 @@ function wordSheet(x) {
     h("div", { class: "meet v-meet" }, wordIcon(x.w, "v-pic-big"),
       h("div", { class: "v-word" + vWordCls(x.w), lang: "ja" }, kanaText(x.w)),
       h("div", { class: "facts" }, h("span", {}, `${x.cyr} · ${x.lat}`), levelDots(x.w), sayBtn(x.w)),
+      kjOfWord(x.w) ? h("button", { class: "v-kj", type: "button", onclick: () => kanjiSheet(kjOfWord(x.w)) }, h("b", { lang: "ja" }, kjOfWord(x.w).k), h("span", {}, "Кандзи: ", h("b", {}, kjOfWord(x.w).k), " — так это слово пишут иероглифом. Нажми, чтобы посмотреть.")) : null,
       vMnemo(x), vTrapNote(x)),
     h("div", { class: "row", style: "justify-content:center" },
       h("button", { class: "btn primary", type: "button", onclick: () => { closeAllSheets(); setTimeout(() => startVocab("review", [x.w], vCatOf(x.w)), 60); } }, "Потренировать"),

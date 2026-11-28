@@ -691,6 +691,88 @@ const WordIcons = (() => {
         "フィリピン": country("ph"), "ブラジル": country("br"), "ベトナム": country("vn"), "メキシコ": country("mx") });
     }
   }
+  // ---- урок «なにが すきですか»: еда, напитки, как часто, герои; пиктограммы кандзи (ключ "kp:знак") ----
+  {
+    const SK = "#FFE6D4", DSK = "#D9A27A";
+    const steam = (xs, y = 30) => xs.map((x) => `<path d="M${x} ${y} q-5 -6 0 -11 q5 -5 0 -11" fill="none" stroke="#C9B6C0" stroke-width="3.4" stroke-linecap="round"/>`).join("");
+    const portrait = (bg, inner) => `<circle cx="50" cy="50" r="46" fill="${bg}"/>` + inner;
+    const glasses = (cx, cy, r) => { const k = r / 30, y = cy + r * 0.2; return `<circle cx="${cx - 7 * k}" cy="${y}" r="${6 * k}" fill="#fff" fill-opacity=".35" ${st(2.6)}/><circle cx="${cx + 7 * k}" cy="${y}" r="${6 * k}" fill="#fff" fill-opacity=".35" ${st(2.6)}/>` + face(cx, y, k).replace(/<ellipse[^>]*>/g, ""); };
+    // календарик: ✓ в отмеченных днях (сколько раз за неделю)
+    const cal = (on) => `<rect x="12" y="18" width="76" height="70" rx="10" fill="#fff" ${st()}/><path d="M12 30 Q12 18 24 18 H76 Q88 18 88 30 V36 H12 Z" fill="#FF9EC0" ${st(4)}/>` +
+      `<path d="M30 12 V24 M70 12 V24" ${st(5)}/>` + [0, 1, 2, 3, 4, 5, 6].map((i) => { const x = 23 + (i % 4) * 18, y = 50 + Math.floor(i / 4) * 22;
+        return on.includes(i) ? `<circle cx="${x}" cy="${y}" r="7.5" fill="#FFE1EC" ${st(2.6)}/><path d="M${x - 4} ${y} l3 3.4 l5.6 -6.6" fill="none" stroke="#E24A84" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
+          : `<circle cx="${x}" cy="${y}" r="7.5" fill="#F3EEF1" stroke="#D9CCD3" stroke-width="2.4"/>`; }).join("");
+    const glass = (x, y, w, hgt, c, lvl = 0.6) => { const top = y + hgt * (1 - lvl);
+      return `<path d="M${x} ${y} H${x + w} L${x + w - 5} ${y + hgt} H${x + 5} Z" fill="#fff" fill-opacity=".9" ${st()}/><path d="M${x + 1.2 + 5 * (top - y) / hgt} ${top} H${x + w - 1.2 - 5 * (top - y) / hgt} L${x + w - 6.5} ${y + hgt - 2} H${x + 6.5} Z" fill="${c}"/><path d="M${x} ${y} H${x + w} L${x + w - 5} ${y + hgt} H${x + 5} Z" fill="none" ${st()}/>`; };
+    const heartP = (x, y, k, c) => `<path d="M${x} ${y + 26 * k} C${x - 44 * k} ${y - 4 * k} ${x - 28 * k} ${y - 40 * k} ${x} ${y - 18 * k} C${x + 28 * k} ${y - 40 * k} ${x + 44 * k} ${y - 4 * k} ${x} ${y + 26 * k} Z" fill="${c}" ${st()}/>`;
+    const bowl = (c = "#E8634A") => `<path d="M12 50 H88 Q86 82 50 84 Q14 82 12 50 Z" fill="${c}" ${st()}/><rect x="38" y="82" width="24" height="7" rx="3" fill="${c}" ${st(4)}/>`;
+    Object.assign(I, {
+      "ぎゅうにゅう": `<path d="M18 30 L30 14 H58 L70 30 V90 H18 Z" fill="#fff" ${st()}/><path d="M18 30 H70 L58 14 H30 Z" fill="#AED8FF" ${st(4)}/><path d="M44 14 V30" ${st(3)}/>` +
+        `<path d="M24 46 q6 -6 12 0 q-2 8 -10 6 Z M48 66 q8 -4 12 4 q-6 8 -12 2 Z M26 74 q4 -4 8 0 q-2 6 -8 3 Z" fill="${O}" opacity=".85"/>` + face(44, 58, 0.55) +
+        glass(66, 48, 24, 40, "#fff", 0.75) + `<path d="M70 60 H86" stroke="#F3EEF1" stroke-width="3"/>`,
+      "くだもの": `<path d="M24 40 Q50 96 86 52 Q80 48 74 54 Q54 74 34 40 Z" fill="#FFE27A" ${st()}/><path d="M80 48 l6 -8" ${st(4)}/>` +
+        `<circle cx="30" cy="62" r="18" fill="#FFA640" ${st()}/><path d="M30 44 l2 -6" ${st(3)}/>` +
+        `<path d="M62 22 C72 16 88 20 86 40 C85 52 74 60 62 56 C50 60 40 52 40 40 C38 20 52 16 62 22 Z" fill="#FF6B6B" ${st()}/><path d="M62 22 Q62 12 68 8" fill="none" ${st(3.4)}/><path d="M66 14 Q76 6 84 10 Q78 18 66 14 Z" fill="#7CC67E" ${st(3)}/>` + face(62, 38, 0.55),
+      "みそしる": steam([38, 52, 64], 34) + bowl("#C8204A") + `<ellipse cx="50" cy="50" rx="36" ry="7" fill="#D9A26A" ${st(4)}/>` +
+        `<rect x="34" y="46" width="7" height="6" rx="1.5" fill="#fff" ${st(1.8)}/><rect x="56" y="47" width="7" height="6" rx="1.5" fill="#fff" ${st(1.8)}/><circle cx="47" cy="51" r="2" fill="#7CC67E"/><circle cx="68" cy="50" r="2" fill="#7CC67E"/><circle cx="28" cy="51" r="2" fill="#7CC67E"/>` + face(50, 66, 0.7),
+      "こうちゃ": `<path d="M8 40 Q2 30 14 32" fill="none" ${st(4)}/><path d="M12 36 Q14 20 32 20 Q50 20 52 36 Q54 54 32 56 Q10 54 12 36 Z" fill="#fff" ${st()}/><path d="M24 20 Q32 10 40 20" fill="#fff" ${st(4)}/><path d="M50 30 L60 24" ${st(5)}/>` +
+        `<ellipse cx="62" cy="86" rx="30" ry="6" fill="#F3E3EA" ${st(4)}/><path d="M38 58 H86 Q84 82 62 82 Q40 82 38 58 Z" fill="#fff" ${st()}/><ellipse cx="62" cy="60" rx="23" ry="4.5" fill="#B5543A" ${st(3)}/><path d="M86 62 Q96 62 94 70 Q92 76 84 74" fill="none" ${st(4)}/>` + face(62, 70, 0.55) + steam([56, 68], 50),
+      "ワイン": `<path d="M18 30 Q18 22 24 20 V8 H34 V20 Q40 22 40 30 V88 H18 Z" fill="#7E3A5A" ${st()}/><rect x="22" y="44" width="14" height="22" rx="2" fill="#FFF3D6" ${st(3)}/><path d="M26 52 H32 M26 58 H32" stroke="#C8204A" stroke-width="2.4"/>` +
+        `<path d="M54 30 H86 Q88 56 70 60 Q52 56 54 30 Z" fill="#fff" fill-opacity=".9" ${st()}/><path d="M55.5 42 H84.5 Q83 56 70 58 Q57 56 55.5 42 Z" fill="#C8204A"/><path d="M54 30 H86 Q88 56 70 60 Q52 56 54 30 Z" fill="none" ${st()}/><path d="M70 60 V84 M58 88 H82" ${st(5)}/>` + shine(62, 36, -10, 0.7),
+      "ビール": `<path d="M70 40 Q90 40 90 56 Q90 72 70 72" fill="none" ${st(7)}/><path d="M70 40 Q86 41 86 56 Q86 69 70 69" fill="none" stroke="#fff" stroke-width="2"/><rect x="18" y="30" width="54" height="60" rx="8" fill="#FFC54D" ${st()}/>` +
+        `<path d="M14 32 Q14 14 30 18 Q36 8 48 14 Q60 6 68 18 Q80 16 76 32 Q76 40 66 38 Q60 44 50 38 Q40 44 32 38 Q16 42 14 32 Z" fill="#fff" ${st()}/><g fill="#FFF3C4"><circle cx="30" cy="60" r="3"/><circle cx="56" cy="74" r="2.4"/><circle cx="44" cy="52" r="2"/></g>` + face(45, 66, 0.75),
+      "コーラ": `<path d="M36 8 H52 V20 Q66 30 64 46 Q60 58 64 70 Q66 88 52 90 H36 Q22 88 24 70 Q28 58 24 46 Q22 30 36 20 Z" fill="#6B3A2E" ${st()}/><rect x="33" y="5" width="22" height="8" rx="2" fill="#FF5C6C" ${st(3)}/>` +
+        `<path d="M24.6 54 Q44 48 63.4 54 V64 Q44 70 24.6 64 Z" fill="#FF5C6C" ${st(3)}/><path d="M30 60 q7 -6 14 0 t14 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>` + shine(34, 32, -60, 1) +
+        `<g fill="#fff" opacity=".7"><circle cx="48" cy="80" r="2"/><circle cx="40" cy="76" r="1.6"/><circle cx="52" cy="40" r="1.6"/></g>` + spark(80, 22, 6, "#FFB0CD") + spark(82, 80, 5),
+      "テキーラ": `<path d="M16 26 L22 8 H34 L40 26 V88 H16 Z" fill="#FFE8B0" ${st()}/><rect x="20" y="46" width="16" height="24" rx="2" fill="#fff" ${st(3)}/><path d="M28 50 V66 M23 56 Q28 50 33 56 M23 62 Q28 56 33 62" fill="none" stroke="#3FA86B" stroke-width="2.4" stroke-linecap="round"/>` +
+        `<path d="M50 54 H80 L76 90 H54 Z" fill="#fff" fill-opacity=".9" ${st()}/><path d="M51.2 64 H78.8 L76.2 87.6 H53.8 Z" fill="#F6B53A"/><path d="M50 54 H80 L76 90 H54 Z" fill="none" ${st()}/>` +
+        `<path d="M70 52 A16 16 0 0 1 94 40 L70 52 Z" fill="#B9E06A" ${st(3.4)}/><path d="M74 49 L88 42" stroke="#E8F7C8" stroke-width="2.4"/>` + face(65, 76, 0.45) + `<g fill="#fff" ${st(1.6)}><rect x="46" y="40" width="5" height="5" rx="1"/><rect x="54" y="36" width="4" height="4" rx="1"/></g>`,
+      "そば": bar("M60 6 L84 46", "#E8B07A", 3) + bar("M70 4 L88 44", "#E8B07A", 3) + `<path d="M10 50 H90 L84 64 H16 Z" fill="#E8C99A" ${st()}/>` +
+        `<path d="M18 50 Q22 30 34 40 Q40 26 50 38 Q58 24 66 38 Q76 28 82 50 Z" fill="#B49A86" ${st()}/><path d="M26 48 Q32 36 38 46 M42 48 Q48 32 56 46 M60 48 Q66 36 74 46" fill="none" stroke="#8E7562" stroke-width="2.6" stroke-linecap="round"/>` +
+        `<path d="M16 64 L10 84 H90 L84 64" fill="#D2B07E" ${st()}/><path d="M24 70 V80 M38 70 V80 M52 70 V80 M66 70 V80 M78 70 V80" stroke="#B88E5A" stroke-width="2.6"/>` + face(50, 56, 0.55),
+      "あさごはん": `<circle cx="80" cy="18" r="10" fill="#FFD84D" ${st(3.4)}/><path d="M80 2 V0 M94 18 H98 M91 7 l3 -3 M69 7 l-3 -3" ${st(3)}/>` +
+        `<ellipse cx="44" cy="70" rx="38" ry="18" fill="#fff" ${st()}/><path d="M18 62 Q16 48 30 48 H50 Q62 48 60 62 Q58 76 40 76 Q20 76 18 62 Z" fill="#F6C46A" ${st(4)}/><path d="M24 60 Q24 54 32 54 H48 Q54 54 54 60 Q54 70 40 70 Q24 70 24 60 Z" fill="#FFE8B0"/>` +
+        `<ellipse cx="66" cy="66" rx="12" ry="9" fill="#fff" ${st(3.4)}/><circle cx="66" cy="66" r="5" fill="#FFB347" ${st(2.6)}/>` + face(38, 62, 0.45) +
+        `<path d="M80 36 H96 Q95 52 88 52 Q81 52 80 36 Z" fill="#fff" ${st(3.4)}/><ellipse cx="88" cy="37" rx="7" ry="2" fill="#8B5A3C"/>`,
+      "たべもの": `<ellipse cx="50" cy="68" rx="44" ry="22" fill="#fff" ${st()}/><ellipse cx="50" cy="66" rx="34" ry="14" fill="#FFF5E4"/>` +
+        `<path d="M22 66 L32 46 L42 66 Q32 72 22 66 Z" fill="#fff" ${st(3.4)}/><rect x="26" y="60" width="12" height="8" rx="1" fill="#3E5A3E"/>` +
+        `<path d="M46 64 Q54 52 66 58 L76 52 L74 68 L66 64 Q54 72 46 64 Z" fill="#9FD3FF" ${st(3.4)}/><circle cx="52" cy="62" r="1.8" fill="${O}"/>` +
+        `<path d="M74 30 C80 26 90 28 89 40 C88 48 82 52 76 50 C70 52 62 48 62 40 C62 28 70 26 74 30 Z" fill="#FF6B6B" ${st(3.4)}/><path d="M76 30 Q76 22 80 20" fill="none" ${st(3)}/>` + spark(18, 22, 6) + spark(40, 30, 4, "#FFB0CD"),
+      "のみもの": glass(10, 34, 34, 54, "#FFB347", 0.7) + bar("M30 44 L42 6", "#FF7FA8", 3) + `<circle cx="16" cy="40" r="7" fill="#FFE27A" ${st(3)}/>` +
+        `<path d="M76 54 Q92 54 90 66 Q88 76 74 74" fill="none" ${st(6)}/><path d="M50 46 H78 V76 Q78 90 64 90 Q50 90 50 76 Z" fill="#fff" ${st()}/><ellipse cx="64" cy="48" rx="13" ry="3.4" fill="#8BCB78" ${st(2.6)}/>` + face(64, 68, 0.55) + steam([58, 70], 38),
+      "たべます": person(42, 36, 20, { hair: "#5E3B2A", shirt: "#FFB0CD" }).replace(/<path d="M[^"]*q[^"]*" fill="none"[^>]*\/>(?=<ellipse)/, "") + `<ellipse cx="42" cy="47" rx="5" ry="4" fill="${O}"/>` +
+        bowl("#FF9EC0").replace(/M12 50 H88 Q86 82 50 84 Q14 82 12 50 Z/, "M44 70 H92 Q91 90 68 91 Q45 90 44 70 Z").replace(/<rect[^>]*\/>/, "") + `<path d="M46 70 Q50 58 62 62 Q68 54 76 62 Q86 58 90 70 Z" fill="#fff" ${st(3)}/>` +
+        `<path d="M64 26 L46 44 M70 30 L50 46" stroke="#E8B07A" stroke-width="4" stroke-linecap="round"/><path d="M64 26 L46 44 M70 30 L50 46" fill="none" ${st(1.4)}/><ellipse cx="48" cy="44" rx="4" ry="3" fill="#fff" ${st(2)}/>`,
+      "のみます": person(40, 36, 20, { long: true, hair: "#2E2630", shirt: "#AED8FF" }).replace(/<path d="M[^"]*q[^"]*" fill="none"[^>]*\/>(?=<ellipse)/, "") +
+        `<g transform="rotate(-28 64 46)">` + glass(52, 26, 20, 34, "#8FD0FF", 0.55) + `</g><path d="M80 18 q4 6 0 10 M88 26 q4 6 0 10" fill="none" stroke="#8FD0FF" stroke-width="3" stroke-linecap="round"/>`,
+      "すき": heartP(50, 50, 1.05, "#FF7FA8") + face(50, 46, 0.85) + shine(34, 32, -40, 0.9) + spark(14, 16, 6) + spark(88, 18, 5, "#FFB0CD") + spark(86, 84, 4, "#9A7BFF"),
+      "いつも": cal([0, 1, 2, 3, 4, 5, 6]),
+      "よく": cal([0, 2, 3, 5, 6]),
+      "あまり": cal([4]),
+      "なに": `<path d="M50 10 C74 10 90 24 90 44 C90 64 72 76 50 76 C46 76 40 76 36 74 L20 88 L24 70 C14 64 10 54 10 44 C10 24 26 10 50 10 Z" fill="#EDE6FF" ${st()}/>` +
+        `<path d="M40 34 Q40 22 52 22 Q64 22 64 32 Q64 40 54 44 Q50 46 50 52" fill="none" stroke="#9A7BFF" stroke-width="7" stroke-linecap="round"/><circle cx="50" cy="63" r="4.4" fill="#9A7BFF"/>`,
+      // ---- пиктограммы: из каких рисунков выросли кандзи (как a–d на стр. 53) ----
+      "kp:水": `<rect x="8" y="8" width="84" height="84" rx="14" fill="#E8F4FF"/><path d="M50 14 Q40 30 50 46 Q60 62 50 86 M30 22 Q22 36 30 50 Q36 62 28 78 M70 22 Q78 36 70 50 Q64 62 72 78" fill="none" stroke="${O}" stroke-width="6" stroke-linecap="round"/><path d="M50 14 Q40 30 50 46 Q60 62 50 86" fill="none" stroke="#6EB6E8" stroke-width="2" stroke-linecap="round"/>`,
+      "kp:魚": `<rect x="8" y="8" width="84" height="84" rx="14" fill="#E8F4FF"/><path d="M50 12 Q70 30 66 52 Q62 68 50 74 Q38 68 34 52 Q30 30 50 12 Z" fill="none" stroke="${O}" stroke-width="5.4" stroke-linejoin="round"/>` +
+        `<path d="M50 74 L36 90 M50 74 L64 90 M50 74 V90" fill="none" stroke="${O}" stroke-width="5.4" stroke-linecap="round"/><path d="M38 44 L62 58 M62 44 L38 58" stroke="${O}" stroke-width="4.4" stroke-linecap="round"/><circle cx="50" cy="28" r="3.6" fill="${O}"/>`,
+      "kp:卵": `<rect x="8" y="8" width="84" height="84" rx="14" fill="#FFF8EC"/><ellipse cx="50" cy="50" rx="26" ry="36" fill="none" stroke="${O}" stroke-width="5.4"/><ellipse cx="50" cy="50" rx="16" ry="26" fill="none" stroke="${O}" stroke-width="4"/>` +
+        `<path d="M44 36 Q56 42 46 52 Q40 58 54 64" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="42" r="3" fill="${O}"/>`,
+      "kp:肉": `<rect x="8" y="8" width="84" height="84" rx="14" fill="#FFF0F2"/><path d="M50 12 V88" stroke="${O}" stroke-width="5.4" stroke-linecap="round"/><path d="M28 34 Q40 30 50 36 Q60 42 72 34 M28 62 Q40 58 50 64 Q60 70 72 62" fill="none" stroke="${O}" stroke-width="4.4" stroke-linecap="round"/>` +
+        `<path d="M28 34 Q20 48 28 62 M72 34 Q80 48 72 62" fill="none" stroke="${O}" stroke-width="5.4" stroke-linecap="round"/>`
+    });
+    // герои урока 5 (ключ "p:id")
+    const bun = (cx, cy, r, c) => `<circle cx="${cx}" cy="${cy - r * 1.15}" r="${r * 0.42}" fill="${c}" ${st(4)}/>`;
+    const tan = (svg) => svg.replace(/fill="#FFE6D4"/g, `fill="${DSK}"`);
+    const mous = (cx, cy, r) => `<path d="M${cx - r * 0.42} ${cy + r * 0.52} Q${cx} ${cy + r * 0.3} ${cx + r * 0.42} ${cy + r * 0.52} Q${cx} ${cy + r * 0.42} ${cx - r * 0.42} ${cy + r * 0.52} Z" fill="#2E2630" ${st(2.4)}/>`;
+    Object.assign(I, {
+      "p:joi": portrait("#E8F6E2", person(50, 42, 24, { hair: "#2E2630", shirt: "#8FC9A8", collar: "#fff" }) + glasses(50, 42, 24)),
+      "p:shin": portrait("#FFF3D6", tan(person(50, 42, 24, { hair: "#2E2630", shirt: "#FFE27A", collar: "#fff" }))),
+      "p:abe": portrait("#FFE1EC", bun(50, 42, 24, "#2E2630") + person(50, 42, 24, { long: true, hair: "#2E2630", shirt: "#FFB0CD", collar: "#fff" })),
+      "p:yoshida": portrait("#EDE6FF", person(50, 42, 24, { hair: "#5E3B2A", shirt: "#B48ED8", collar: "#fff", tie: "#FFE27A" })),
+      "p:hose": portrait("#FFE8D6", tan(person(50, 42, 24, { hair: "#2E2630", shirt: "#3E4A6E", collar: "#fff" })) + mous(50, 42, 24)),
+      "p:kawai": portrait("#E3F0FF", person(50, 42, 24, { long: true, hair: "#5E3B2A", shirt: "#AED8FF", collar: "#fff" }))
+    });
+  }
   return { get: (w) => I[w], has: (w) => !!I[w], all: () => Object.keys(I) };
 })();
 if (typeof module !== "undefined") module.exports = WordIcons;

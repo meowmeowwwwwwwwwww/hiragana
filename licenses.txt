@@ -1,6 +1,7 @@
 Тетрадь хираганы — лицензии
 
 Рукописные формы знаков и порядок черт: AnimCJK (c) FM-SH, https://github.com/parsimonhi/animCJK, GNU LGPL 3.0 (https://www.gnu.org/licenses/lgpl-3.0.html). Данные о чертах встроены в index.html.
+Кандзи (魚 肉 卵 水): AnimCJK svgsJa (c) FM-SH, на основе MakeMeAHanzi (https://github.com/skishore/makemeahanzi) и шрифтов Arphic PL KaitiM GB / Big5, Arphic Public License (https://ftp.gnu.org/non-gnu/chinese-fonts-truetype/LICENSE).
 
 ===== Klee One =====
 Copyright 2020 The Klee Project Authors (https://github.com/fontworks-fonts/Klee)
