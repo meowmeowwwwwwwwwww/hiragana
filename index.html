@@ -490,7 +490,7 @@ body.in-session .star-toast { bottom: calc(24px + env(safe-area-inset-bottom, 0p
 .pet-strip .dev-meter { background: none; padding: 0; }
 .pet-strip .stars-pill { padding: 3px 10px; font-size: 14px; }
 /* Выбор азбуки на главной */
-.script-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 12px; }
+.script-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; }
 .script-switch button { position: relative; display: grid; justify-items: center; gap: 1px; padding: 9px 6px 8px; border-radius: 22px; border: 3px solid #fff; background: rgb(255 255 255 / .85); box-shadow: 0 3px 0 var(--line); color: var(--ink); min-width: 0; }
 .script-switch button:active { transform: translateY(2px); }
 .script-switch button[aria-pressed="true"] { background: linear-gradient(180deg, var(--primary-2), var(--primary)); color: #fff; box-shadow: 0 3px 0 var(--primary-deep); }
@@ -1192,6 +1192,26 @@ ruby.kj rt { font-family: var(--ui, inherit); font-size: .48em; font-weight: 700
 .fd-pick.no { border-color: #E7C3CC; background: #F7F1F3; }
 .fd-pick .fd-mark { right: 4px; top: 2px; font-size: 18px; }
 .fd-compact .gr-line { font-size: 15px; }
+/* письмо кандзи по одной черте, части знака, таблица кандзи */
+.coach-msg { min-height: 42px; width: 100%; padding: 8px 12px; border-radius: 16px; background: rgb(255 255 255 / .85); font-size: 14px; font-weight: 700; text-align: center; color: var(--ink-soft); }
+.coach-msg.ok { color: var(--ok); }
+.coach-msg.bad { color: var(--berry-deep); background: #FFF0F3; }
+.coach-tools { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; flex-wrap: wrap; }
+.coach-tools .btn { padding: 8px 14px; font-size: 14px; }
+.kj-sub { width: 100%; margin-top: 4px; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--primary-deep); text-align: center; }
+.kj-parts { display: grid; justify-items: center; gap: 8px; }
+.kj-parts-box { width: 150px; height: 150px; padding: 10px; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+.kj-parts-svg { width: 100%; height: 100%; display: block; }
+.kj-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; justify-content: center; font-size: 13px; font-weight: 800; }
+.kj-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.kj-legend i { width: 14px; height: 14px; border-radius: 5px; }
+.kj-intro { display: grid; grid-template-columns: repeat(2, minmax(0, 120px)); gap: 10px; justify-content: center; }
+.kj-intro .kj-tile b { font-size: 46px; }
+.kj-intro .kj-tile-pic { width: 52px; height: 52px; }
+.steps .kj-step-k { font-family: var(--kana); font-weight: 600; font-size: 16px; padding: 1px 10px; background: #fff; color: var(--ink); }
+.kj-practice { width: 100%; }
+.gojuon.cols.kanji { grid-auto-flow: row; grid-template-rows: none; }
+.gojuon.kanji .cell { font-size: 40px; }
 </style>
 
 
@@ -1214,7 +1234,7 @@ ruby.kj rt { font-family: var(--ui, inherit); font-size: .48em; font-weight: 700
       <span id="brand-mascot"></span>
       <div>
         <h1 id="brand-t">Тетрадь хираганы</h1>
-        <p><span id="brand-n">13</span> уроков с <span id="brand-pet">Моней</span> <span class="kao">(&gt;ᴗ&lt;)♡</span></p>
+        <p><span id="brand-n">13 уроков</span> с <span id="brand-pet">Моней</span> <span class="kao">(&gt;ᴗ&lt;)♡</span></p>
       </div>
     </div>
   </header>
@@ -3987,18 +4007,24 @@ const KATA_YOON = YOON.map(toKata);
 // w — слово из VOCAB_WORDS, from — откуда знак, note — на что обратить внимание, lesson — урок учебника. Черты — KANJI_DATA (src/kanji.json),
 // пиктограмма-предок — wordIcon("kp:" + k), картинка-ассоциация — Pics, подсказка — MNEMO. Примеры с кандзи — KANJI_SENT ({魚|さかな} — фуригана)
 const KANJI = [
-  { k: "魚", ru: "рыба", yomi: "さかな", kun: ["さかな", "うお"], on: ["ギョ"], w: "さかな", lesson: 5,
+  { k: "魚", ru: "рыба", yomi: "さかな", kun: ["さかな", "うお"], on: ["ギョ"], w: "さかな", lesson: 5, parts: [["голова", [0, 1]], ["тело в чешуе", [2, 3, 4, 5, 6]], ["хвост и плавники", [7, 8, 9, 10]]],
     from: "Рыба головой вверх: сверху голова, посередине тело в чешуе, внизу хвост и плавники.",
     note: "Китайское чтение — ギョ, коротко, без う: きんぎょ — золотая рыбка. Не ギョウ." },
-  { k: "肉", ru: "мясо", yomi: "にく", kun: [], on: ["ニク"], w: "にく", lesson: 5,
+  { k: "肉", ru: "мясо", yomi: "にく", kun: [], on: ["ニク"], w: "にく", lesson: 5, parts: [["рамка — край куска", [0, 1]], ["волокна — два 人", [2, 3, 4, 5]]],
     from: "Кусок мяса: рамка — край куска, внутри — волокна.",
     note: "にく — на самом деле китайское чтение, но оно давно стало обычным японским словом. Внутри дважды 人 — «волокна»." },
-  { k: "卵", ru: "яйцо", yomi: "たまご", kun: ["たまご"], on: ["ラン"], w: "たまご", lesson: 5,
+  { k: "卵", ru: "яйцо", yomi: "たまご", kun: ["たまご"], on: ["ラン"], w: "たまご", lesson: 5, parts: [["левая половинка", [0, 1, 3]], ["правая половинка", [4, 6]], ["икринки", [2, 5]]],
     from: "Две половинки с икринками внутри — по точке в каждой.",
     note: "В слове たまご — японское чтение. ラン — китайское, в сложных словах." },
-  { k: "水", ru: "вода", yomi: "みず", kun: ["みず"], on: ["スイ"], w: "みず", lesson: 5,
+  { k: "水", ru: "вода", yomi: "みず", kun: ["みず"], on: ["スイ"], w: "みず", lesson: 5, parts: [["струя", [0]], ["брызги", [1, 2, 3]]],
     from: "Посередине — струя, по бокам — брызги: вода течёт.",
     note: "Китайское чтение スイ — например, в すいようび «среда» (день воды)." }
+];
+const KANJI_CHARS = KANJI.map((x) => x.k);
+// Уроки кандзи (главная → «かんじ»): по два знака, от простого к сложному; kana — знаки урока (так их показывает карта уроков)
+const KANJI_LESSONS = [
+  { title: "Вода и мясо", kana: "水肉", tip: "Первые кандзи из урока 5. 水 «вода» — всего 4 черты, 肉 «мясо» — 6." },
+  { title: "Яйцо и рыба", kana: "卵魚", tip: "卵 «яйцо» — две половинки с икринками. 魚 «рыба» — 11 черт, но он собран из трёх простых частей: голова, тело, хвост." }
 ];
 const kjByK = (k) => KANJI.find((x) => x.k === k);
 const kjOfWord = (w) => KANJI.find((x) => x.w === w);
@@ -4011,7 +4037,11 @@ const KANJI_SENT = [
   { s: "{肉|にく} が すきです。{魚|さかな} も すきです。", ru: "Люблю мясо. Рыбу тоже люблю.", k: ["肉", "魚"] },
   { s: "{卵|たまご} は あまり たべません。", ru: "Яйца почти не ем.", k: ["卵"] },
   { s: "わたし は {肉|にく} と やさい が すきです。", ru: "Я люблю мясо и овощи.", k: ["肉"] },
-  { s: "{水|みず} を よく のみます。", ru: "Часто пью воду.", k: ["水"] }
+  { s: "{水|みず} を よく のみます。", ru: "Часто пью воду.", k: ["水"] },
+  { s: "{肉|にく} を たべます。", ru: "Ем мясо.", k: ["肉"] },
+  { s: "{肉|にく} は あまり たべません。", ru: "Мясо почти не ем.", k: ["肉"] },
+  { s: "{魚|さかな} が すきです。", ru: "Люблю рыбу.", k: ["魚"] },
+  { s: "{卵|たまご} を たべますか。", ru: "Ты ешь яйца?", k: ["卵"] }
 ];
 // звуки, которых нет в хирагане: катакана пишет их с маленькими ァィゥェォ
 const KATA_EXT = ["ファ", "フィ", "フェ", "フォ", "ティ", "ディ", "ウィ", "ウェ", "ウォ", "シェ", "ジェ", "チェ"];
@@ -4239,9 +4269,11 @@ function grade(k, sk, ok) {
 }
 const level = (k) => { const c = S.cards[k]; return c ? Math.min(c.w.b || 0, c.r.b || 0) : 0; };
 // Азбука, которую сейчас учим: "hira" или "kata". От неё зависят уроки, повторение и таблица.
-const curScript = () => (S.script === "kata" ? "kata" : "hira");
-const scriptKana = (sc = curScript()) => (sc === "all" ? ALL_KANA.concat(KATA_KANA) : sc === "kata" ? KATA_KANA : ALL_KANA);
-const SCRIPT_NAME = { hira: ["ひらがな", "Хирагана", "хираганы", "хирагане"], kata: ["カタカナ", "Катакана", "катаканы", "катакане"] };
+// "kanji" — третья «азбука»: свои уроки (KANJI_LESSONS, S.jlessons), повторение и таблица; карточки — в общем S.cards
+const curScript = () => (S.script === "kata" ? "kata" : S.script === "kanji" ? "kanji" : "hira");
+const SCRIPTS = ["hira", "kata", "kanji"];
+const scriptKana = (sc = curScript()) => (sc === "all" ? ALL_KANA.concat(KATA_KANA, KANJI_CHARS) : sc === "kata" ? KATA_KANA : sc === "kanji" ? KANJI_CHARS : ALL_KANA);
+const SCRIPT_NAME = { hira: ["ひらがな", "Хирагана", "хираганы", "хирагане"], kata: ["カタカナ", "Катакана", "катаканы", "катакане"], kanji: ["かんじ", "Кандзи", "кандзи", "кандзи"] };
 const learned = (sc) => scriptKana(sc).filter((k) => S.cards[k] && (S.cards[k].w.b || S.cards[k].r.b));
 function dueItems(sc) {
   const now = Date.now(), out = [];
@@ -4264,8 +4296,8 @@ function streak() {
   return n;
 }
 // Уроки хираганы — LESSONS и S.lessons, катаканы — KATA_LESSONS и S.klessons (ключ — номер урока)
-const lessonList = (sc = curScript()) => (sc === "kata" ? KATA_LESSONS : LESSONS);
-const lessonStore = (sc = curScript()) => (sc === "kata" ? S.klessons || (S.klessons = {}) : S.lessons);
+const lessonList = (sc = curScript()) => (sc === "kata" ? KATA_LESSONS : sc === "kanji" ? KANJI_LESSONS : LESSONS);
+const lessonStore = (sc = curScript()) => (sc === "kata" ? S.klessons || (S.klessons = {}) : sc === "kanji" ? S.jlessons || (S.jlessons = {}) : S.lessons);
 const lessonDone = (i, sc) => { const r = lessonStore(sc)[i + 1]; return !!(r && r.done); };
 // Незаконченный урок: где остановилась (хранится в записи урока, поле resume)
 const lessonResume = (i, sc) => { const r = lessonStore(sc)[i + 1]; return (r && r.resume) || null; };
@@ -4455,7 +4487,7 @@ function strokeAnim(k, autoplay = true) {
       ink.append(m);
       return m;
     });
-    const t = sv("text", { x: (st.n[0] * 1024) / 109, y: (st.n[1] * 1024) / 109 }); t.textContent = String(i + 1); nums.append(t);
+    const t = sv("text", { x: Math.min(985, Math.max(40, (st.n[0] * 1024) / 109)), y: Math.min(985, Math.max(60, (st.n[1] * 1024) / 109)) }); t.textContent = String(i + 1); nums.append(t);
     if (autoplay) t.style.opacity = "0";
     return { paths, t };
   });
@@ -4635,13 +4667,19 @@ function makePad(opts = {}) {
       return;
     }
     if (pad.guide) {
-      fillKana(pad.guide, c.guide);
-      const all = KANA[pad.guide], idx = cur ? pad.strokes.length - 1 : pad.strokes.length;
-      if (idx >= 0 && idx < all.length) {
-        // следующая черта ярче, у её начала — точка и стрелка направления
-        ctx.save(); ctx.fillStyle = c.ref; ctx.globalAlpha = 0.42; ctx.scale(109 / 1024, 109 / 1024);
-        for (const p of strokePaths(pad.guide)[idx]) ctx.fill(p);
+      // pad.ghost = false — без серого образца (письмо по чертам с подсказкой), pad.dot = false — без точки начала, pad.flash — подсветить черту с этим номером
+      const ghost = pad.ghost !== false;
+      if (ghost) fillKana(pad.guide, c.guide);
+      const all = KANA[pad.guide], idx = pad.next != null ? pad.next : cur ? pad.strokes.length - 1 : pad.strokes.length;
+      const hi = pad.flash != null ? pad.flash : ghost ? idx : -1;
+      if (hi >= 0 && hi < all.length) {
+        // следующая черта ярче
+        ctx.save(); ctx.fillStyle = c.ref; ctx.globalAlpha = pad.next != null ? 0.7 : ghost ? 0.42 : 0.5; ctx.scale(109 / 1024, 109 / 1024);
+        for (const p of strokePaths(pad.guide)[hi]) ctx.fill(p);
         ctx.restore();
+      }
+      if (idx >= 0 && idx < all.length && pad.dot !== false) {
+        // у начала следующей черты — точка и стрелка направления
         if (!cur) {
           const pts = all[idx].p, p0 = pts[0], p1 = pts[Math.min(pts.length - 1, 6)];
           const dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
@@ -4654,11 +4692,11 @@ function makePad(opts = {}) {
           }
         }
       }
-      all.forEach((st, i) => label(i + 1, st.n[0], st.n[1], c.ref));
+      if (ghost) all.forEach((st, i) => label(i + 1, st.n[0], st.n[1], c.ref));
     }
     pad.strokes.forEach((st) => {
       if (st === cur) { const tail = stab ? stab.peek() : []; const pts = tail.length ? st.concat(tail) : st; brush(pts, brushWidths(pts, 0), c.ink); }
-      else brush(st, st.w || (st.w = brushWidths(st)), c.ink);
+      else brush(st, st.w || (st.w = brushWidths(st)), st.bad ? c.bad : c.ink);
     });
     // сколько черт уже есть: точки в углу
     if (pad.expect > 1 && pad.expect <= 12) {
@@ -4982,6 +5020,7 @@ function closeShell() {
 /* ===================== Урок ===================== */
 function lessonWords(L) { return L.words; }
 function startLesson(li) {
+  if (curScript() === "kanji") return startKanjiLesson(li);
   const sc = curScript(), isK = sc === "kata", LL = lessonList(sc), store = lessonStore(sc);
   const L = LL[li];
   const sh = openShell(isK ? `Катакана ${li + 1}` : `Урок ${li + 1}`);
@@ -5511,7 +5550,9 @@ function startReview(items, graded) {
       else queue.splice(Math.min(queue.length, 3), 0, it);
       serve();
     };
-    if (it.sk === "w") sh.set(writeTask({ reward: true, k: it.k, mode: "memory", onDone: (r) => after(r.firstOk && !r.skipped) }));
+    if (KANJI_DATA[it.k]) sh.set(it.sk === "w" ? strokeCoach({ k: it.k, level: "blank", reward: true, onDone: (r) => after(r.mistakes <= 1 && !r.helped) })
+      : kjTaskOf({ t: pick1(["read", "mean", "pic", "word"]), k: it.k }, after));
+    else if (it.sk === "w") sh.set(writeTask({ reward: true, k: it.k, mode: "memory", onDone: (r) => after(r.firstOk && !r.skipped) }));
     else sh.set(readTask({ reward: true, show: it.k, answers: kanaAnswers(it.k), reveal: readingLine(it.k), mnemoK: it.k, onDone: (r) => after(r.ok) }));
   };
   function finish() {
@@ -5610,6 +5651,7 @@ const sheetHead = (eyebrow, title, close) => h("div", { class: "sheet-head" },
 
 /* ===================== Практика одного знака ===================== */
 function openPractice(k) {
+  if (KANJI_DATA[k]) return kanjiSheet(kjByK(k));
   const lv = level(k);
   let guideOn = false;
   const holder = h("div", {});
@@ -6518,6 +6560,7 @@ function vState() {
   // урок «なにが すきですか»: напитки ушли из «Еды» в свою тему — незаконченное занятие по «Еде» не продолжить
   if (v.cats < 3) { delete v.res.food; v.cats = 3; }
   if (S.kw) delete S.kw; // бывшие игры с листков катаканы
+  if (S.kanji) delete S.kanji; // кандзи переехали на главную: уровни теперь в S.cards, уроки — S.jlessons
   return v;
 }
 const vLevel = (w) => vState().lv[w] || 0;
@@ -8926,75 +8969,147 @@ function updateBadge() {
 }
 /* ===================== Вкладка «Слова» ===================== */
 let wordsFilter = "all";
-/* ===================== Кандзи (вкладка «Слова» → «Кандзи») ===================== */
-// S.kanji: lv — уровень знака 0…5 (3+ — выучен), best — лучшая проверка { score, tot }
-function kjState() {
-  if (!S.kanji) S.kanji = { lv: {} };
-  if (!S.kanji.lv) S.kanji.lv = {};
-  return S.kanji;
-}
-const kjLevel = (k) => kjState().lv[k] || 0;
-function kjGrade(k, ok) { const st = kjState(); st.lv[k] = Math.max(0, Math.min(5, (st.lv[k] || 0) + (ok ? 1 : -1))); }
-const kjKnownN = () => KANJI.filter((x) => kjLevel(x.k) >= 3).length;
+/* ===================== Кандзи (главная → «かんじ») ===================== */
+// Уровни знаков — в общем S.cards (как у каны), уроки — startKanjiLesson, письмо — strokeCoach (по одной черте)
 const kjReads = (x) => [x.kun.length ? "кун: " + x.kun.join(", ") : null, "он: " + x.on.join(", ")].filter(Boolean).join(" · ");
 // пиктограмма → знак
 const kjOrigin = (x, big) => h("div", { class: "kj-origin" + (big ? " big" : "") }, wordIcon("kp:" + x.k, "kj-pic"), h("span", { class: "kj-arrow", "aria-hidden": "true" }, "→"), h("b", { class: "kj-char", lang: "ja" }, x.k));
 const kjSentLine = (e, ruby = true) => h("div", { class: "gr-sent" }, h("div", { class: "gr-line", lang: "ja" }, kanaText(ruby ? e.s : rubyKanji(e.s))), h("div", { class: "gr-ru" }, e.ru));
-function kjCard(x) {
-  const words = KANJI_SENT.filter((e) => e.k.includes(x.k));
+// Из каких частей знак: черты раскрашены по частям, под знаком — подписи
+const KJ_PART_COLORS = ["#FF7FA8", "#4FA3E0", "#F2A93B", "#5DBB6A"];
+function kjPartsView(x) {
+  const partOf = (i) => x.parts.findIndex((p) => p[1].includes(i));
+  const svg = `<svg viewBox="0 0 1024 1024" class="kj-parts-svg" role="img" aria-label="Части знака ${x.k}" xmlns="http://www.w3.org/2000/svg">` +
+    KANA[x.k].map((st, i) => st.parts.map((pt) => `<path d="${pt.o}" fill="${KJ_PART_COLORS[partOf(i)] || "#5A3848"}"/>`).join("")).join("") + "</svg>";
+  return h("div", { class: "kj-parts" }, h("div", { class: "kj-parts-box" }, svgNode(svg)),
+    h("div", { class: "kj-legend" }, x.parts.map(([t], i) => h("span", {}, h("i", { style: `background:${KJ_PART_COLORS[i]}` }), t))));
+}
+// Карточка знака: рисунок → знак, значение, чтение, части, порядок черт, подсказка, примеры
+function kjCard(x, o = {}) {
+  const sents = KANJI_SENT.filter((e) => e.k.includes(x.k) && (!o.lesson || e.k.length === 1)).slice(0, o.lesson ? 1 : 3);
   return h("div", { class: "meet kj-meet" },
     kjOrigin(x, true),
     h("div", { class: "v-meaning" }, x.ru),
-    h("div", { class: "facts" }, h("span", { lang: "ja" }, "читается ", h("b", {}, x.yomi)), h("span", {}, Recog.cherta(KANA[x.k].length)), levelDots(null, kjLevel(x.k)), sayBtn(x.yomi)),
-    h("div", { class: "muted kj-reads", lang: "ja" }, kjReads(x)),
-    h("button", { class: "v-chip kj-word", type: "button", onclick: () => { const v = vByW(x.w); if (v) wordSheet(v); } }, wordIcon(x.w, "v-chip-ico"), h("b", { lang: "ja" }, kanaText(`{${x.k}|${x.yomi}}`)), h("span", {}, vByW(x.w) ? vByW(x.w).ru : x.ru)),
-    animBlock(x.k, true), mnemoNode(x.k),
+    h("div", { class: "facts" }, h("span", { lang: "ja" }, "читается ", h("b", {}, x.yomi)), h("span", {}, Recog.cherta(KANA[x.k].length)), o.lesson ? null : levelDots(null, level(x.k)), sayBtn(x.yomi)),
+    h("p", { class: "note" }, `Кандзи — это знак-смысл: ${x.k} значит «${x.ru}» и читается как слово `, h("b", { lang: "ja" }, x.yomi), "."),
+    h("div", { class: "kj-sub" }, "Из чего состоит"), kjPartsView(x),
+    h("div", { class: "kj-sub" }, "Порядок черт"), animBlock(x.k, true),
+    mnemoNode(x.k),
     h("div", { class: "v-trap" }, h("b", { lang: "ja" }, "ポイント"), " ", x.note),
-    words.length ? h("div", { class: "gr-exs" }, words.map((e) => h("div", { class: "gr-ex" }, kjSentLine(e), sayBtn(e.s)))) : null);
+    o.lesson ? null : h("div", { class: "muted kj-reads", lang: "ja" }, kjReads(x)),
+    sents.length ? h("div", { class: "gr-exs" }, sents.map((e) => h("div", { class: "gr-ex" }, kjSentLine(e), sayBtn(e.s)))) : null);
 }
-function kanjiSheet(x) {
-  openSheet(x.k, (close) => [
-    h("div", { class: "sheet-head" }, h("div", {}, h("div", { class: "eyebrow", lang: "ja" }, "かんじ"), h("h2", {}, h("span", { class: "ja", lang: "ja" }, x.k), "  ", x.ru)), h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))),
-    kjCard(x),
-    h("div", { class: "row", style: "justify-content:center" },
-      h("button", { class: "btn primary", type: "button", onclick: () => { closeAllSheets(); setTimeout(() => startKanji("write", [x.k]), 60); } }, "Написать"),
-      h("button", { class: "btn", type: "button", onclick: () => { closeAllSheets(); setTimeout(() => startKanji("review", [x.k]), 60); } }, "Потренировать"),
-      h("button", { class: "btn", type: "button", onclick: close }, "Закрыть"))]);
+
+/* Письмо по одной черте: каждая черта проверяется сразу. level: "ghost" — серый образец и подсветка следующей черты,
+   "hint" — без образца, только точка начала, "blank" — по памяти (ошибёшься — подсветим правильную черту).
+   onDone({ mistakes, helped }) */
+function strokeCoach(o) {
+  const k = o.k, x = kjByK(k), R = KANA[k], n = R.length, lv = o.level || "ghost";
+  const tol = lv === "ghost" ? 1.2 : lv === "hint" ? 1.4 : 1.6;
+  let accepted = 0, mistakes = 0, fails = 0, helped = false, finished = false, busy = false;
+  const shifts = []; // в «по памяти» знак может стоять чуть в стороне: учитываем средний сдвиг принятых черт
+  const msg = h("div", { class: "coach-msg", "aria-live": "polite" });
+  const bar = h("div", { class: "act-bar" });
+  const pad = makePad({ guide: k, expect: n, onStroke: (m) => onStroke(m) });
+  pad.ghost = lv === "ghost"; pad.dot = lv !== "blank"; pad.next = 0;
+  const say1 = (t, cls = "") => { msg.className = "coach-msg " + cls; msg.textContent = t; };
+  const centroid = (pts) => pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]);
+  const off = () => (shifts.length ? centroid(shifts) : [0, 0]);
+  function judge(u, r) {
+    const d = off(), U = Recog.resample(u.map(([px, py]) => [px - d[0], py - d[1]]));
+    const f = Recog.features(U, r), b = Recog.features(U.slice().reverse(), r), short = Recog.pathLen(r) < 16;
+    const good = (q) => q.d <= 11 * tol && q.m <= 21 * tol;
+    if (good(f) || (short && good(b))) return "ok";
+    if (good(b)) return "rev";
+    return "bad";
+  }
+  function prompt() {
+    if (finished) return;
+    if (lv === "ghost") say1(`Черта ${accepted + 1} из ${n}: веди по розовой подсветке от точки.`);
+    else if (lv === "hint") say1(`Черта ${accepted + 1} из ${n}: начни от розовой точки.`);
+    else say1(`Черта ${accepted + 1} из ${n}.`);
+  }
+  function onStroke(m) {
+    if (finished || busy) return;
+    if (m <= accepted) { accepted = m; pad.next = m; shifts.length = Math.min(shifts.length, m); pad.flash = null; pad.draw(); prompt(); return; } // отменили черту
+    const i = accepted, u = pad.strokes[i];
+    const v = judge(u, R[i].p);
+    if (v === "ok") {
+      const cu = centroid(Recog.resample(u)), cr = centroid(R[i].p);
+      if (lv === "blank") shifts.push([cu[0] - cr[0], cu[1] - cr[1]]);
+      accepted++; pad.next = accepted; fails = 0; pad.flash = null;
+      pad.strokes.length = accepted; pad.draw();
+      if (accepted === n) return done();
+      say1(`Черта ${accepted} — верно! Дальше черта ${accepted + 1} из ${n}.`, "ok");
+      return;
+    }
+    mistakes++; fails++;
+    u.bad = true; busy = true; pad.flash = i; pad.draw();
+    say1(v === "rev" ? `Черта ${i + 1} пишется с другого конца — начни от точки, где у образца цифра ${i + 1}.` : `Черта ${i + 1} другая — посмотри на подсветку и попробуй ещё раз.`, "bad");
+    setTimeout(() => {
+      pad.strokes.length = accepted; busy = false;
+      // в «по памяти» подсветка остаётся только после второй ошибки на той же черте
+      pad.flash = lv === "ghost" || lv === "hint" || fails >= 2 ? i : null;
+      pad.draw();
+    }, 750);
+  }
+  const helpBtn = h("button", { class: "btn", type: "button", onclick: () => { if (finished) return; helped = true; pad.flash = accepted; pad.draw(); say1(`Подсвечена черта ${accepted + 1}.`); } }, "Подскажи черту");
+  const orderBtn = h("button", { class: "btn quiet", type: "button", onclick: () => { helped = true; openSheet(`Порядок черт ${k}`, (close) => [
+    h("div", { class: "sheet-head" }, h("div", {}, h("div", { class: "eyebrow" }, "Подсказка"), h("h2", {}, h("span", { class: "ja", lang: "ja" }, k), "  ", x ? x.ru : "")),
+      h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))),
+    h("div", { class: "meet" }, animBlock(k, true), x ? kjPartsView(x) : null),
+    h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: close }, "Понятно, пишу"))]); } }, "Порядок черт");
+  const undoBtn = h("button", { class: "tool-btn", type: "button", "aria-label": "Отменить черту", title: "Отменить черту", onclick: () => pad.undo() }, icon("undo"));
+  const tools = h("div", { class: "coach-tools" }, undoBtn, lv === "ghost" ? null : helpBtn, orderBtn);
+  function done() {
+    finished = true;
+    pad.flash = null; pad.next = null; pad.guide = null; pad.draw();
+    const clean = mistakes === 0 && !helped;
+    const gain = o.reward && lv !== "ghost" && clean ? (lv === "blank" ? 2 : 1) : 0;
+    if (gain) award(gain);
+    if (clean) petalBurst(pad.el);
+    say1(clean ? "Все черты на месте!" : mistakes ? `Готово! Ошибок по пути: ${mistakes}.` : "Готово!", "ok");
+    const next = h("button", { class: "btn primary", type: "button", onclick: () => o.onDone({ mistakes, helped }) }, o.nextLabel || "Дальше");
+    bar.replaceChildren(h("div", { class: "act-verdict ok" }, clean ? hanamaru() : mascot("happy"),
+      h("div", {}, h("div", { class: "verdict-title" }, jpTitle(clean ? "great" : "good"), clean ? "Отлично!" : "Получилось", gain ? h("span", { class: "gain" }, `+${gain} ★`) : null),
+        h("div", { class: "muted" }, clean ? "Без единой ошибки." : "Исправленные черты не страшны: так и учатся."))), next);
+    tools.hidden = true;
+    requestAnimationFrame(() => next.focus({ preventScroll: true }));
+  }
+  const labels = { ghost: "Обведи по чертам", hint: "Сама, с подсказкой", blank: "По памяти, черта за чертой" };
+  const head = h("div", { class: "task-head" },
+    h("div", { class: "task-label" }, o.label || labels[lv]),
+    lv === "ghost" ? h("div", { class: "task-big ja", lang: "ja" }, k) : h("div", { class: "task-big" }, x ? x.ru : INFO[k][0]),
+    h("div", { class: "task-sub" }, x ? h("span", { lang: "ja" }, x.yomi) : null, sayBtn(x ? x.yomi : k), h("span", { class: "muted" }, "· " + Recog.cherta(n))));
+  prompt();
+  bar.append(tools);
+  return h("div", { class: "task coach" }, head, pad.el, msg, bar);
 }
-function kanjiPanel() {
-  const st = kjState(), n = kjKnownN();
-  const btn = (t, f, primary) => h("button", { class: "btn" + (primary ? " primary" : ""), type: "button", onclick: f }, t);
-  return h("section", { class: "panel gr-panel kj-panel" },
-    h("div", { class: "gr-panel-top" },
-      h("div", {}, h("div", { class: "eyebrow", lang: "ja" }, "かんじ"), h("h3", {}, "Первые иероглифы")),
-      h("span", { class: "v-cat-n num" }, `${n}/${KANJI.length}`)),
-    h("div", { class: "muted v-line" }, "Каждый знак вырос из рисунка. Нажми на знак — увидишь рисунок, чтение, порядок черт и примеры. Писать можно пальцем, как кану." + (st.best ? ` Лучшая проверка ${st.best.score}/${st.best.tot}.` : "")),
-    h("div", { class: "kj-grid" }, KANJI.map((x) => h("button", { class: "kj-tile", type: "button", "aria-label": `${x.k} — ${x.ru}`, onclick: () => kanjiSheet(x) },
-      wordIcon("kp:" + x.k, "kj-tile-pic"), h("b", { lang: "ja" }, x.k), h("span", { lang: "ja" }, x.yomi), h("span", { class: "kj-ru" }, x.ru), levelDots(null, kjLevel(x.k))))),
-    h("div", { class: "v-actions three" },
-      btn("Учить", () => startKanji("learn"), n < KANJI.length),
-      btn("Повторить", () => startKanji("review"), n === KANJI.length),
-      btn("Написать все", () => startKanji("write"))));
-}
-// --- задания: onDone(ok) ---
+
+// --- задания на узнавание: onDone(ok) ---
 const kjTask = (el) => { el.classList.add("gr-task", "kj-task"); return el; };
-const kjOpts = (x, f) => shuffle([x].concat(shuffle(KANJI.filter((y) => y !== x)).slice(0, 3))).map(f);
+// неверные варианты — сначала из уже знакомых знаков
+const kjOpts = (x, f, pool) => {
+  const others = shuffle((pool || KANJI).filter((y) => y !== x));
+  const extra = shuffle(KANJI.filter((y) => y !== x && !others.includes(y)));
+  return shuffle([x].concat(others.concat(extra).slice(0, 3))).map(f);
+};
 const kjBig = (k) => h("div", { class: "choice-card ja kj-big", lang: "ja" }, h("span", {}, k));
-function kjTaskPic(x, onDone) {
+function kjTaskPic(x, onDone, pool) {
   return kjTask(choiceTask({ label: "Из этого рисунка вырос знак. Какой?", card: h("div", { class: "gr-card" }, wordIcon("kp:" + x.k, "v-pic-big"), h("div", { class: "muted" }, x.from)), kind: "ja",
-    options: kjOpts(x, (y) => y.k), answer: x.k, reveal: h("span", {}, h("b", { lang: "ja" }, x.k), ` — ${x.ru}, «${x.yomi}».`), onDone: ({ ok }) => onDone(ok) }));
+    options: kjOpts(x, (y) => y.k, pool), answer: x.k, reveal: h("span", {}, h("b", { lang: "ja" }, x.k), ` — ${x.ru}, «${x.yomi}».`), onDone: ({ ok }) => onDone(ok) }));
 }
-function kjTaskRead(x, onDone) {
+function kjTaskRead(x, onDone, pool) {
   return kjTask(choiceTask({ label: "Как читается этот знак?", card: kjBig(x.k), kind: "ja", say: x.yomi, hideSay: true,
-    options: kjOpts(x, (y) => y.yomi), answer: x.yomi, reveal: h("span", {}, h("b", { lang: "ja" }, kanaText(`{${x.k}|${x.yomi}}`)), ` — ${x.ru}.`), onDone: ({ ok }) => onDone(ok) }));
+    options: kjOpts(x, (y) => y.yomi, pool), answer: x.yomi, reveal: h("span", {}, h("b", { lang: "ja" }, kanaText(`{${x.k}|${x.yomi}}`)), ` — ${x.ru}.`), onDone: ({ ok }) => onDone(ok) }));
 }
-function kjTaskMean(x, onDone) {
+function kjTaskMean(x, onDone, pool) {
   return kjTask(choiceTask({ label: "Что значит этот знак?", card: kjBig(x.k), kind: "txt", say: x.yomi, hideSay: true,
-    options: kjOpts(x, (y) => y.ru), answer: x.ru, reveal: h("span", {}, h("b", { lang: "ja" }, x.k), ` «${x.yomi}» — ${x.ru}.`), onDone: ({ ok }) => onDone(ok) }));
+    options: kjOpts(x, (y) => y.ru, pool), answer: x.ru, reveal: h("span", {}, h("b", { lang: "ja" }, x.k), ` «${x.yomi}» — ${x.ru}.`), onDone: ({ ok }) => onDone(ok) }));
 }
-function kjTaskWord(x, onDone) {
+function kjTaskWord(x, onDone, pool) {
   return kjTask(choiceTask({ label: "Как это пишется иероглифом?", card: h("div", { class: "gr-card" }, wordIcon(x.w, "v-pic-big"), h("div", { class: "gr-line", lang: "ja" }, kanaText(x.yomi)), sayBtn(x.yomi)), kind: "ja",
-    options: kjOpts(x, (y) => y.k), answer: x.k, reveal: h("span", {}, h("b", { lang: "ja" }, kanaText(`{${x.k}|${x.yomi}}`)), ` — ${x.ru}.`), onDone: ({ ok }) => onDone(ok) }));
+    options: kjOpts(x, (y) => y.k, pool), answer: x.k, reveal: h("span", {}, h("b", { lang: "ja" }, kanaText(`{${x.k}|${x.yomi}}`)), ` — ${x.ru}.`), onDone: ({ ok }) => onDone(ok) }));
 }
 // Прочитай предложение без фуриганы и выбери перевод
 function kjTaskSent(e, onDone) {
@@ -9002,72 +9117,151 @@ function kjTaskSent(e, onDone) {
   return kjTask(choiceTask({ label: "Прочитай: что здесь написано?", card: h("div", { class: "gr-card" }, h("div", { class: "gr-line kj-sent", lang: "ja" }, kanaText(rubyKanji(e.s)))), kind: "txt", say: e.s, hideSay: true,
     options: shuffle([e.ru].concat(others)), answer: e.ru, reveal: kjSentLine(e), onDone: ({ ok }) => onDone(ok) }));
 }
-const kjTaskOf = (it, done) => (it.t === "pic" ? kjTaskPic : it.t === "read" ? kjTaskRead : it.t === "mean" ? kjTaskMean : it.t === "word" ? kjTaskWord : null)(kjByK(it.k), done);
+// Вставь кандзи: в предложении пропуск, над ним — чтение
+function kjTaskGap(e, k, onDone, pool) {
+  const x = kjByK(k), parts = e.s.split(new RegExp(`(\\{${k}\\|[^}]+\\})`));
+  const line = h("div", { class: "gr-line kj-sent", lang: "ja" }, parts.filter(Boolean).map((p) => (p.startsWith(`{${k}|`) ? h("ruby", { class: "kj" }, h("span", { class: "gr-gap", "aria-label": "пропуск" }), h("rt", {}, x.yomi)) : kanaText(p))));
+  return kjTask(choiceTask({ label: "Вставь нужный кандзи", card: h("div", { class: "gr-card" }, line, h("div", { class: "gr-ru" }, e.ru)), kind: "ja", say: e.s, hideSay: true,
+    options: kjOpts(x, (y) => y.k, pool), answer: k, reveal: kjSentLine(e), onDone: ({ ok }) => onDone(ok) }));
+}
+const kjTaskOf = (it, done, pool) => (it.t === "pic" ? kjTaskPic : it.t === "read" ? kjTaskRead : it.t === "mean" ? kjTaskMean : kjTaskWord)(kjByK(it.k), done, pool);
 
-function startKanji(mode = "learn", only = null) {
-  const list = (only || KANJI.map((x) => x.k)).map(kjByK);
-  const sh = openShell(mode === "learn" ? "Кандзи" : mode === "write" ? "Кандзи письмом" : "Кандзи: повторение");
-  const stats = { ok: 0, tot: 0 };
-  const steps = [];
-  const quiz = (k) => shuffle(["pic", "read", "mean", "word"]).map((t) => ({ t, k }));
-  const sents = (n) => shuffle(KANJI_SENT.filter((e) => e.k.some((k) => list.some((x) => x.k === k)))).slice(0, n).map((e) => ({ t: "sent", e }));
-  if (mode === "learn") {
-    list.forEach((x) => steps.push({ t: "meet", x }, { t: "trace", x }, { t: "write", x }));
-    steps.push({ t: "queue", stage: "узнаём знаки", items: shuffle(list.flatMap((x) => quiz(x.k))) });
-    steps.push({ t: "queue", stage: "читаем", items: sents(4) });
-    steps.push({ t: "queue", stage: "пишем по памяти", items: shuffle(list.map((x) => ({ t: "write", k: x.k }))), noAgain: true });
-  } else if (mode === "write") {
-    steps.push({ t: "queue", stage: "пишем по памяти", items: shuffle(list.map((x) => ({ t: "write", k: x.k }))), noAgain: true });
-  } else {
-    steps.push({ t: "queue", stage: "повторение", items: shuffle(list.flatMap((x) => shuffle(quiz(x.k)).slice(0, 2)).concat(sents(Math.min(3, list.length + 1)))) });
-    steps.push({ t: "queue", stage: "пишем по памяти", items: shuffle(list.map((x) => ({ t: "write", k: x.k }))), noAgain: true });
+// Шторка знака (таблица, карточка слова): карточка и письмо в трёх режимах
+function kanjiSheet(x) {
+  const holder = h("div", { class: "kj-practice" });
+  const modes = [["ghost", "Обвести"], ["hint", "С подсказкой"], ["blank", "По памяти"]];
+  let cur = level(x.k) >= 2 ? "blank" : "ghost";
+  const seg = h("div", { class: "seg", role: "group", "aria-label": "Режим письма" });
+  function mount() {
+    seg.replaceChildren(...modes.map(([m, t]) => h("button", { type: "button", "aria-pressed": String(m === cur), onclick: () => { cur = m; mount(); } }, t)));
+    holder.replaceChildren(strokeCoach({ k: x.k, level: cur, nextLabel: "Ещё раз", onDone: () => mount() }));
   }
-  let si = -1;
-  const next = () => { si++; sh.progress(si / steps.length); if (si >= steps.length) return finish(); run(steps[si]); };
-  const writeOne = (k, trace, done) => sh.set(writeTask({ k, mode: trace ? "trace" : "write", reward: !trace, label: trace ? `Обведи кандзи ${k} по образцу` : null,
-    onDone: (r) => done(r.firstOk && !r.helped) }));
-  function run(st) {
+  openSheet(x.k, (close) => [
+    h("div", { class: "sheet-head" }, h("div", {}, h("div", { class: "eyebrow" }, level(x.k) ? `Уровень ${level(x.k)} из 5` : "Ещё не пройден"), h("h2", {}, h("span", { class: "ja", lang: "ja" }, x.k), "  ", x.ru)),
+      h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))),
+    kjCard(x),
+    h("div", { class: "kj-sub" }, "Потренируйся писать"), seg, holder]);
+  mount();
+}
+
+// Урок кандзи: для каждого знака — посмотреть (рисунок, части, порядок черт), обвести по чертам, написать с подсказкой;
+// потом узнавание, чтение и вставка в предложения, в конце — по памяти черта за чертой
+function startKanjiLesson(li) {
+  const L = KANJI_LESSONS[li], store = lessonStore("kanji"), list = [...L.kana].map(kjByK);
+  const sh = openShell(`Кандзи ${li + 1}`);
+  const phases = [{ t: "intro" }];
+  list.forEach((x) => phases.push({ t: "look", x }, { t: "ghost", x }, { t: "hint", x }));
+  phases.push({ t: "drill" }, { t: "read" }, { t: "memory" }, { t: "finish" });
+  const stats = { ok: 0, tot: 0 };
+  let pi = -1;
+  const saved = lessonResume(li, "kanji");
+  const keep = () => {
+    if (phases[pi].t === "intro" || phases[pi].t === "finish") return;
+    store[li + 1] = Object.assign(store[li + 1] || {}, { resume: { pi, stats: Object.assign({}, stats), at: Date.now() } });
+    save();
+  };
+  const next = () => { pi++; sh.progress(pi / (phases.length - 1)); keep(); run(phases[pi]); };
+  // знаки, которые уже знакомы: из прошлых уроков и уже пройденные в этом
+  const known = () => KANJI.filter((y) => list.includes(y) || learned("kanji").includes(y.k));
+  const steps = ["Смотри", "Обведи", "Сама"];
+  const stepBar = (i, x) => h("div", { class: "steps" }, h("span", { class: "kj-step-k", lang: "ja" }, x.k), steps.map((t, j) => h("span", { class: j < i ? "done" : j === i ? "on" : "" }, t)));
+  function run(ph) {
     sh.count("");
-    if (st.t === "meet") {
-      sh.stage("знакомство");
-      return sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, "あたらしい かんじ"), h("h2", {}, `${st.x.k} — ${st.x.ru}`), kjCard(st.x),
-        h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: next }, "Обвести по образцу"))));
+    if (ph.t === "intro") return intro();
+    if (ph.t === "look") return look(ph.x);
+    if (ph.t === "ghost" || ph.t === "hint") {
+      const i = list.indexOf(ph.x);
+      sh.stage(`${ph.x.k} · ${ph.t === "ghost" ? "обводим" : "сама"}`);
+      return sh.set(h("div", { class: "task" }, stepBar(ph.t === "ghost" ? 1 : 2, ph.x), strokeCoach({ k: ph.x.k, level: ph.t, reward: true,
+        label: ph.t === "ghost" ? "Обведи по чертам: розовая — следующая черта" : "Теперь без образца: розовая точка — где начать",
+        nextLabel: ph.t === "ghost" ? "Дальше: без образца" : i + 1 < list.length ? `Следующий знак: ${list[i + 1].k}` : "К упражнениям",
+        onDone: (r) => { if (ph.t === "hint") { stats.tot++; if (!r.mistakes && !r.helped) stats.ok++; } next(); } })));
     }
-    if (st.t === "trace") { sh.stage("обводим"); return writeOne(st.x.k, true, () => next()); }
-    if (st.t === "write") { sh.stage("пишем сами"); return writeOne(st.x.k, false, (ok) => { stats.tot++; if (ok) stats.ok++; kjGrade(st.x.k, ok); save(); next(); }); }
-    const queue = st.items.slice(), total = queue.length;
+    if (ph.t === "drill") return drill();
+    if (ph.t === "read") return read();
+    if (ph.t === "memory") return memory();
+    return finish();
+  }
+  function intro() {
+    sh.stage("начало");
+    const parts = [h("div", { class: "eyebrow" }, `Кандзи · урок ${li + 1} из ${KANJI_LESSONS.length}`), h("h2", {}, L.title),
+      h("div", { class: "kj-intro" }, list.map((x) => h("div", { class: "kj-tile" }, wordIcon("kp:" + x.k, "kj-tile-pic"), h("b", { lang: "ja" }, x.k), h("span", { lang: "ja" }, x.yomi), h("span", { class: "kj-ru" }, x.ru)))),
+      h("p", {}, L.tip)];
+    if (li === 0) parts.push(h("p", {}, "Кандзи — знаки-смыслы. Каждый вырос из рисунка: 水 — струя воды с брызгами. Читаются они как слова: 水 — みず."),
+      h("p", {}, "Писать будем по одной черте: приложение подсветит следующую черту и сразу скажет, если черта не та. Сначала обводим, потом пишем сами с точкой-подсказкой, в конце урока — по памяти."));
+    parts.push(h("p", { class: "muted" }, "Можно выйти в любой момент: продолжишь с того же места."));
+    const go = h("button", { class: "btn primary", type: "button", onclick: next }, "Начать");
+    if (saved && saved.pi > 0 && saved.pi < phases.length - 1) {
+      go.textContent = "Начать сначала"; go.className = "btn";
+      const resume = () => { Object.assign(stats, saved.stats || {}); pi = saved.pi - 1; next(); };
+      parts.unshift(h("div", { class: "resume-note" }, "Ты остановилась посреди урока. Продолжим с того же места?"));
+      return sh.set(h("div", { class: "task explain" }, parts, h("div", { class: "row" }, h("button", { class: "btn primary", type: "button", onclick: resume }, "Продолжить"), go)));
+    }
+    sh.set(h("div", { class: "task explain" }, parts, h("div", { class: "row" }, go)));
+  }
+  function look(x) {
+    sh.stage(`${x.k} · смотрим`);
+    sh.set(h("div", { class: "task" }, stepBar(0, x), kjCard(x, { lesson: true }),
+      h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: next }, "Дальше: обвести"))));
+  }
+  function queueRun(stage, queue) {
+    const total = queue.length;
     let doneN = 0;
+    const pool = known();
     const serve = () => {
-      sh.stage(st.stage); sh.count(`${doneN} / ${total}`);
+      sh.stage(stage); sh.count(`${doneN} / ${total}`);
       if (!queue.length) return next();
       const it = queue.shift();
       const after = (ok) => {
-        stats.tot++; if (ok) stats.ok++;
-        if (it.k) kjGrade(it.k, ok);
-        save();
-        if (ok || st.noAgain) doneN++; else queue.splice(Math.min(queue.length, 2), 0, it);
+        if (!it.again) { stats.tot++; if (ok) stats.ok++; save(); }
+        if (ok) doneN++; else { it.again = true; queue.splice(Math.min(queue.length, 2), 0, it); }
         serve();
       };
-      if (it.t === "write") writeOne(it.k, false, after);
-      else if (it.t === "sent") sh.set(kjTaskSent(it.e, after));
-      else sh.set(kjTaskOf(it, after));
+      if (it.t === "sent") sh.set(kjTaskSent(it.e, after));
+      else if (it.t === "gap") sh.set(kjTaskGap(it.e, it.k, after, pool));
+      else sh.set(kjTaskOf(it, after, pool));
     };
     serve();
   }
+  function drill() {
+    const old = known().filter((y) => !list.includes(y));
+    queueRun("узнаём знаки", shuffle(list.flatMap((x) => ["pic", "read", "mean", "word"].map((t) => ({ t, k: x.k }))).concat(old.map((y) => ({ t: pick1(["read", "mean", "word"]), k: y.k })))));
+  }
+  function read() {
+    const ks = known().map((y) => y.k), ok = KANJI_SENT.filter((e) => e.k.every((k) => ks.includes(k)));
+    const mine = ok.filter((e) => e.k.some((k) => list.some((x) => x.k === k)));
+    const sents = shuffle(mine).slice(0, 3).map((e) => ({ t: "sent", e }));
+    const gaps = list.map((x) => { const e = pick1(mine.filter((y) => y.k.includes(x.k))); return e ? { t: "gap", e, k: x.k } : null; }).filter(Boolean);
+    queueRun("читаем предложения", shuffle(sents.concat(gaps)));
+  }
+  function memory() {
+    let j = 0;
+    const one = () => {
+      if (j >= list.length) return next();
+      const x = list[j];
+      sh.stage(`по памяти · ${j + 1} из ${list.length}`); sh.count("");
+      sh.set(strokeCoach({ k: x.k, level: "blank", reward: true, label: "По памяти: черта за чертой. Ошибёшься — подсвечу правильную",
+        nextLabel: j + 1 < list.length ? "Следующий знак" : "Завершить урок",
+        onDone: (r) => { stats.tot++; if (!r.mistakes && !r.helped) stats.ok++; learn(x.k); save(); j++; one(); } }));
+    };
+    one();
+  }
   function finish() {
     sh.stage("готово"); sh.count(""); sh.progress(1);
-    const K = kjState(), great = stats.ok >= stats.tot - 1;
-    if (mode !== "learn" && !only && (!K.best || stats.ok > K.best.score)) K.best = { score: stats.ok, tot: stats.tot, at: Date.now() };
-    if (mode === "learn") award(5);
-    save();
+    const rec = store[li + 1] || (store[li + 1] = {});
+    delete rec.resume; rec.done = true; rec.at = Date.now();
+    list.forEach((x) => learn(x.k));
+    award(10); save();
+    const nextL = li + 1 < KANJI_LESSONS.length ? li + 1 : -1;
     sh.set(h("div", { class: "summary" },
-      h("div", { class: "say-row" }, mascot(great ? "happy" : "normal", great), bubble(great ? "congrats" : "cheer", great ? "すごい！ Иероглифы тебя слушаются" : "Загляни в карточки знаков и попробуй ещё")),
-      h("h2", {}, `${stats.ok} из ${stats.tot}`),
-      h("div", { class: "kj-strip" }, list.map((x) => h("span", { lang: "ja", class: kjLevel(x.k) >= 3 ? "ok" : "" }, x.k))),
+      h("div", { class: "say-row" }, mascot("happy", true), bubble("yay", "すごい！ Новые кандзи выучены")),
+      h("div", { class: "kj-strip" }, list.map((x) => h("span", { lang: "ja", class: "ok" }, x.k))),
+      h("div", { class: "big-stats" }, h("div", {}, h("b", {}, stats.tot ? Math.round((100 * stats.ok) / stats.tot) + "%" : "—"), h("span", {}, "верно с первого раза"))),
+      h("p", { class: "note" }, "Эти знаки придут на повторение завтра: где-то прочитать, где-то написать по памяти."),
       h("div", { class: "row", style: "justify-content:center" },
-        h("button", { class: "btn primary", type: "button", onclick: () => closeShell() }, "Готово"),
-        h("button", { class: "btn", type: "button", onclick: () => { closeShell(); startKanji(mode === "learn" ? "review" : mode, only); } }, mode === "learn" ? "Повторить" : "Ещё раз"))));
-    if (great) petalBurst(document.querySelector(".summary"));
+        nextL >= 0 ? h("button", { class: "btn primary", type: "button", onclick: () => { closeShell(); startKanjiLesson(nextL); } }, `Урок ${nextL + 1}: ${KANJI_LESSONS[nextL].kana.split("").join(" ")}`) : null,
+        h("button", { class: nextL >= 0 ? "btn" : "btn primary", type: "button", onclick: () => closeShell() }, "Готово"))));
+    petalBurst(document.querySelector(".summary"));
   }
   next();
 }
@@ -9264,7 +9458,7 @@ function startFood(mode = "learn") {
     if (it.k === "like") return sh.set(fdTaskLike(it.i, it.q, done));
     if (it.k === "dq") return sh.set(fdTaskDq(it.i, done));
     if (it.k === "dlg") return sh.set(iTaskDlg(it, done));
-    if (it.k === "kj") return sh.set(kjTaskOf({ t: it.t, k: it.kj }, (ok) => { kjGrade(it.kj, ok); done(ok); }));
+    if (it.k === "kj") return sh.set(kjTaskOf({ t: it.t, k: it.kj }, done));
     if (it.k === "kjs") return sh.set(kjTaskSent(it.e, done));
   };
   function queueRun(stage, queue, again = true) {
@@ -9386,7 +9580,7 @@ function startFood(mode = "learn") {
     sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, "かんじ"), h("h2", {}, "Первые кандзи"),
       h("p", {}, "Иероглифы выросли из рисунков. Рыба — 魚, мясо — 肉, яйцо — 卵, вода — 水. Читаются они так же, как слова: さかな, にく, たまご, みず."),
       h("div", { class: "kj-grid" }, L.map((x) => h("button", { class: "kj-tile", type: "button", onclick: () => say(x.yomi) }, wordIcon("kp:" + x.k, "kj-tile-pic"), h("b", { lang: "ja" }, x.k), h("span", { lang: "ja" }, x.yomi), h("span", { class: "kj-ru" }, x.ru)))),
-      h("p", { class: "muted" }, "Писать кандзи пальцем и разбирать порядок черт — в разделе «Кандзи» на вкладке «Слова»."),
+      h("p", { class: "muted" }, "Учить и писать эти кандзи по одной черте — на главной: переключатель «かんじ» рядом с хираганой и катаканой."),
       h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: () =>
         queueRun("кандзи", kjItems().concat(shuffle(KANJI_SENT.slice(0, 3)).map((e) => ({ k: "kjs", e }))), false) }, "Потренироваться"))));
   }
@@ -9568,7 +9762,6 @@ function wordsView() {
     : h("p", { class: "muted" }, wordsFilter === "known" ? "Пока пусто: слово попадает сюда после трёх верных ответов подряд." : "Все слова выучены!"));
   return h("div", {}, head, h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Темы"), cats,
     h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Уроки учебника"), introPanel(), dyPanel(), famPanel(), foodPanel(),
-    h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Кандзи"), kanjiPanel(),
     h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Фразы"), phrPanel(),
     h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Грамматика"), gramPanel(),
     h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Словарик"), seg, dict);
@@ -9711,7 +9904,7 @@ function viewFor(t) { return t === "home" ? homeView() : t === "words" ? wordsVi
 function renderChrome() {
   const pt = document.getElementById("pet-tab"); if (pt) pt.textContent = S.pet.name;
   const bp = document.getElementById("brand-pet"); if (bp) bp.textContent = petCase("ins");
-  const bn = document.getElementById("brand-n"); if (bn) bn.textContent = String(lessonList().length);
+  const bn = document.getElementById("brand-n"); if (bn) { const n = lessonList().length; bn.textContent = `${n} ${plural(n, "урок", "урока", "уроков")}`; }
   const bt = document.getElementById("brand-t"); if (bt) bt.textContent = `Тетрадь ${SCRIPT_NAME[curScript()][2]}`;
   const bm = document.getElementById("brand-mascot"); if (bm) bm.replaceChildren(mascot(petMood()));
   document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
@@ -9763,7 +9956,7 @@ function setScript(sc) {
   render();
 }
 function scriptSwitch() {
-  return h("div", { class: "script-switch", role: "group", "aria-label": "Что учим" }, ["hira", "kata"].map((sc) => {
+  return h("div", { class: "script-switch", role: "group", "aria-label": "Что учим" }, SCRIPTS.map((sc) => {
     const L = lessonList(sc), done = L.filter((_, i) => lessonDone(i, sc)).length, due = dueItems(sc).length, on = curScript() === sc;
     return h("button", { type: "button", "aria-pressed": String(on), onclick: () => setScript(sc) },
       h("span", { class: "ss-jp", lang: "ja" }, SCRIPT_NAME[sc][0]),
@@ -9790,11 +9983,12 @@ function homeView() {
     const L = lessonList()[ni];
     today.append(h("h2", {}, `Урок ${ni + 1}. ${L.title}`),
       h("div", { class: "lesson-kana", lang: "ja" }, L.kind === "ext" ? GAIRAI.map((g) => g.sounds[0]).join(" ") : L.kana || (L.kind === "numbers" ? "いち に さん … まん" : curScript() === "kata" ? "キャ キュ キョ ッ ー" : "きゃ きゅ きょ っ")),
-      h("p", { class: "muted" }, "Около 20 минут."));
+      h("p", { class: "muted" }, curScript() === "kanji" ? "Около 10 минут: два знака, по одной черте." : "Около 20 минут."));
     actions.append(h("button", { class: "btn primary", type: "button", onclick: () => startLesson(ni) }, lessonResume(ni) ? `Продолжить урок ${ni + 1}` : ni === 0 ? "Начать первый урок" : `Начать урок ${ni + 1}`));
   } else {
     const nd = nextDue();
     today.append(h("h2", {}, "Все уроки пройдены"), h("p", { class: "muted" }, isFinite(nd) ? `Следующее повторение — ${whenText(nd)}.` : "Можно тренировать знаки в таблице."));
+    if (curScript() === "kata" && nextLessonIndex("kanji") === 0) actions.append(h("button", { class: "btn primary", type: "button", onclick: () => setScript("kanji") }, "Начать кандзи"));
     if (curScript() === "hira" && nextLessonIndex("kata") === 0) actions.append(h("button", { class: "btn primary", type: "button", onclick: () => setScript("kata") }, "Начать катакану"));
   }
   today.append(actions);
@@ -9816,7 +10010,7 @@ function homeView() {
 }
 function reviewView() {
   const due = dueItems();
-  const sc = curScript(), other = sc === "kata" ? "hira" : "kata", otherDue = dueItems(other).length;
+  const sc = curScript(), other = SCRIPTS.filter((x) => x !== sc).sort((a, b) => dueItems(b).length - dueItems(a).length)[0], otherDue = dueItems(other).length;
   const eyebrow = `По расписанию · ${SCRIPT_NAME[sc][1].toLowerCase()}`;
   const box = h("section", { class: "panel today" });
   if (due.length) {
@@ -9856,7 +10050,8 @@ function weakest(pool, sk) {
 }
 const TABLE_PAGES = {
   hira: [{ name: "あ–な", rows: GOJUON.slice(0, 5) }, { name: "は–ん", rows: GOJUON.slice(5) }, { name: "が–ぽ", rows: DAKUTEN }],
-  kata: [{ name: "ア–ナ", rows: KATA_GOJUON.slice(0, 5) }, { name: "ハ–ン", rows: KATA_GOJUON.slice(5) }, { name: "ガ–ポ", rows: KATA_DAKUTEN }]
+  kata: [{ name: "ア–ナ", rows: KATA_GOJUON.slice(0, 5) }, { name: "ハ–ン", rows: KATA_GOJUON.slice(5) }, { name: "ガ–ポ", rows: KATA_DAKUTEN }],
+  kanji: [{ name: "Урок 5", rows: [KANJI.filter((x) => x.lesson === 5).map((x) => x.k)], cols: 4 }]
 };
 let tablePage = 0;
 function settingsSheet() {
@@ -9904,12 +10099,14 @@ function tableView() {
     h("span", {}, "выучен"));
   const grid = h("div", { class: "gojuon cols" });
   const pages = TABLE_PAGES[curScript()];
+  if (tablePage >= pages.length) tablePage = 0;
   const segBtns = pages.map((pg, i) => h("button", { type: "button", lang: "ja", "aria-pressed": String(i === tablePage), onclick: () => show(i) }, pg.name));
   function show(i) {
     tablePage = i;
     segBtns.forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
     const rows = pages[i].rows;
-    grid.style.gridTemplateColumns = `repeat(${rows.length}, minmax(0, 1fr))`;
+    grid.style.gridTemplateColumns = `repeat(${pages[i].cols || rows.length}, minmax(0, 1fr))`;
+    grid.classList.toggle("kanji", curScript() === "kanji");
     grid.replaceChildren(...rows.flat().map(cellFor));
   }
   show(tablePage);
@@ -9918,7 +10115,7 @@ function tableView() {
       h("h2", { class: "section-title" }, starSticker("#FFE27A"), "Таблица"),
       h("span", { class: "muted num" }, `выучено ${learned().length} из ${scriptKana().length}`)),
     h("div", { class: "table-segs" },
-      h("div", { class: "seg table-seg", role: "group", "aria-label": "Азбука" }, ["hira", "kata"].map((sc) =>
+      h("div", { class: "seg table-seg", role: "group", "aria-label": "Азбука" }, SCRIPTS.map((sc) =>
         h("button", { type: "button", lang: "ja", "aria-pressed": String(curScript() === sc), "aria-label": SCRIPT_NAME[sc][1], onclick: () => setScript(sc) }, SCRIPT_NAME[sc][0]))),
       h("div", { class: "seg table-seg", role: "group", "aria-label": "Страница таблицы" }, segBtns)),
     grid,
