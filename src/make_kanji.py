@@ -3,7 +3,7 @@
 Скачать: https://raw.githubusercontent.com/parsimonhi/animCJK/master/svgsJa/<код>.svg
 Контуры (o) и медианы (m) — как есть, p — медиана первой части черты, 32 точки в поле 109, n — точка в 7.45 до начала черты (место цифры)."""
 import json, math, os, re, sys
-KANJI = "魚肉卵水"
+KANJI = "魚肉卵水一二三四五六七八九十百"
 K = 109 / 1024
 
 def resample(pts, n=32):

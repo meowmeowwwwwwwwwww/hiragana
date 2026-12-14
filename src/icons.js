@@ -760,6 +760,27 @@ const WordIcons = (() => {
       "kp:肉": `<rect x="8" y="8" width="84" height="84" rx="14" fill="#FFF0F2"/><path d="M50 12 V88" stroke="${O}" stroke-width="5.4" stroke-linecap="round"/><path d="M28 34 Q40 30 50 36 Q60 42 72 34 M28 62 Q40 58 50 64 Q60 70 72 62" fill="none" stroke="${O}" stroke-width="4.4" stroke-linecap="round"/>` +
         `<path d="M28 34 Q20 48 28 62 M72 34 Q80 48 72 62" fill="none" stroke="${O}" stroke-width="5.4" stroke-linecap="round"/>`
     });
+    // ---- пиктограммы чисел (Genki «Kanji Look and Learn», урок 1) ----
+    const card = (bg, inner) => `<rect x="8" y="8" width="84" height="84" rx="14" fill="${bg}"/>` + inner;
+    // кулак слева, n пальцев вправо (как черты 一 二 三)
+    const fingers = (n) => { const ys = n === 1 ? [50] : n === 2 ? [40, 60] : [32, 50, 68];
+      return card("#FFF3E8", ys.map((y) => `<rect x="36" y="${y - 6}" width="48" height="12" rx="6" fill="${SK}" ${st(3.4)}/>`).join("") +
+        `<rect x="14" y="${ys[0] - 12}" width="30" height="${ys[ys.length - 1] - ys[0] + 26}" rx="12" fill="${SK}" ${st()}/><path d="M22 ${ys[ys.length - 1] + 6} h14" ${st(2.4)}/>`); };
+    const match = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#E8C99A" stroke-width="6" stroke-linecap="round"/><path d="M${x1} ${y1} L${x2} ${y2}" fill="none" ${st(1.4)}/><circle cx="${x2}" cy="${y2}" r="4.6" fill="#E8454F" ${st(2)}/>`;
+    const T = (x, y, sz, t, c = O) => `<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" fill="${c}">${t}</text>`;
+    Object.assign(I, {
+      "kp:一": fingers(1), "kp:二": fingers(2), "kp:三": fingers(3),
+      "kp:四": card("#EAF4FF", `<rect x="20" y="28" width="60" height="46" rx="3" fill="#fff" ${st()}/>` + [[20, 28], [80, 28], [20, 74], [80, 74]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#FF7FA8" ${st(2.6)}/>`).join("")),
+      "kp:五": card("#FFF8EC", match(24, 26, 72, 24) + match(44, 28, 40, 70) + match(30, 48, 66, 46) + match(66, 48, 62, 72) + match(18, 76, 84, 74)),
+      "kp:六": card("#FFF3E8", `<rect x="32" y="36" width="34" height="32" rx="12" fill="${SK}" ${st()}/><rect x="20" y="20" width="12" height="28" rx="6" fill="${SK}" ${st(3.4)}/>` +
+        `<rect x="60" y="62" width="12" height="24" rx="6" fill="${SK}" ${st(3.4)}/><path d="M40 46 h18 M40 54 h18" ${st(2.4)}/>`),
+      "kp:七": card("#F1ECFF", T(50, 62, 32, "2+5", "#7A5BE0") + `<path d="M24 76 h52" stroke="#B48ED8" stroke-width="4" stroke-linecap="round"/>`),
+      "kp:八": card("#FFF0F5", T(44, 70, 46, "ハ") + T(76, 70, 22, "チ", "#E24A84")),
+      "kp:九": card("#E8F6E2", `<circle cx="22" cy="40" r="8" fill="${SK}" ${st(3.4)}/><path d="M28 46 L70 52 L84 72" fill="none" ${st(6)}/><path d="M34 48 L30 74 M78 64 L76 76" fill="none" ${st(5)}/>` +
+        `<path d="M10 78 H90" stroke="#8FCB78" stroke-width="4" stroke-linecap="round"/><path d="M14 22 q3 -6 0 -10 M22 20 q3 -6 0 -10" fill="none" stroke="#6EB6E8" stroke-width="2.6" stroke-linecap="round"/>`),
+      "kp:十": card("#FFF8EC", [30, 38, 46, 54, 62, 70].map((x) => `<rect x="${x - 3}" y="16" width="6" height="68" rx="3" fill="#E8C99A" ${st(2.2)}/>`).join("") + `<rect x="18" y="44" width="64" height="10" rx="4" fill="#FF7FA8" ${st(3)}/>`),
+      "kp:百": card("#EAF4FF", `<g transform="rotate(90 50 50)">${T(50, 64, 38, "100", "#4A6FC8")}</g>`)
+    });
     // герои урока 5 (ключ "p:id")
     const bun = (cx, cy, r, c) => `<circle cx="${cx}" cy="${cy - r * 1.15}" r="${r * 0.42}" fill="${c}" ${st(4)}/>`;
     const tan = (svg) => svg.replace(/fill="#FFE6D4"/g, `fill="${DSK}"`);
