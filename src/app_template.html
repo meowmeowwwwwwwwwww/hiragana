@@ -72,6 +72,14 @@ body {
   -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
 }
 body.in-session { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+/* В занятии фон без узора: звёздочки и сердечки не просвечивают сквозь текст задания */
+body.in-session {
+  background:
+    radial-gradient(circle at 8% 4%, rgb(255 255 255 / .8) 0, transparent 28%),
+    radial-gradient(circle at 92% 12%, #FFF3D6 0, transparent 30%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 38%, var(--bg-bottom) 100%);
+  background-color: var(--bg-mid);
+}
 input, textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
 /* Полоса под часами и «островком»: фон тетради идёт до самого верха, а белые часы iOS читаются на розовом. */
 body::before {
@@ -269,6 +277,12 @@ body:has(input[type="text"]:focus, textarea:focus) .tabbar { display: none; }
   border: 3px solid #fff; box-shadow: 0 8px 20px rgb(240 180 40 / .35); animation: toast 1.9s ease forwards; max-width: calc(100% - 32px); text-align: center;
 }
 body.in-session .star-toast { bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+.warn-toast { background: linear-gradient(180deg, #FFE3EC, #FFC7D9); color: #7A2245; border-radius: 22px; animation-duration: 6s; font-size: 14px; }
+.btn.small { min-height: 38px; padding: 0 16px; font-size: 14px; }
+.backup-nag { align-items: flex-start; flex-wrap: wrap; margin: 0 0 14px; }
+.backup-nag > span:nth-child(2) { font-weight: 700; line-height: 1.4; }
+.backup-nag .muted { font-weight: 600; }
+.backup-nag-btns { display: flex; align-items: center; gap: 12px; width: 100%; justify-content: flex-end; }
 @keyframes toast { 0% { opacity: 0; transform: translate(-50%, 16px); } 12% { opacity: 1; transform: translate(-50%, 0); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -10px); } }
 .kp-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 14px; border-radius: 999px; background: linear-gradient(180deg, #F6EDFF, #DCC6FF); border: 2px solid #fff; box-shadow: 0 3px 0 #C3A6F2; font-weight: 800; color: #5B3E8A; }
 .kp-ico { flex: none; display: inline-block; vertical-align: -3px; }
@@ -826,7 +840,7 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .v-strip > span.mid { opacity: .8; filter: none; }
 .v-strip > span.ok { opacity: 1; filter: none; box-shadow: 0 0 0 2px var(--ok); }
 .v-strip .word-ico { width: 88%; height: 88%; }
-.v-progress { height: 8px; border-radius: 99px; background: #fff; overflow: hidden; }
+.v-progress { height: 8px; border-radius: 99px; background: #FFE6EF; overflow: hidden; }
 .v-progress span { display: block; height: 100%; background: linear-gradient(90deg, var(--primary-2), var(--primary)); border-radius: 99px; }
 .v-line { font-size: 13px; font-weight: 700; }
 .v-card { display: grid; justify-items: center; gap: 4px; padding: 10px; border-radius: 26px; background: #fff; border: 3px solid #fff; box-shadow: var(--shadow); }
@@ -2879,6 +2893,8 @@ const readingLine = (k) => `${INFO[k][0]} · ${INFO[k][1]}`;
 const LS_KEY = "hiragana-notebook-v1";
 const DAY = 86400000;
 const INTERVALS = [0, 1, 2, 4, 8, 16];
+// После 5-й ступени знак не крутится каждые 16 дней бесконечно: каждый верный ответ отодвигает его дальше (c.x — сколько раз подряд верно на 5-й)
+const LONG_INTERVALS = [16, 30, 60, 120];
 function defPet() { return { name: "Моня", food: 85, joy: 85, last: 0, stars: 0, owned: [], wear: [], game: { day: "", stars: 0 }, pat: 0, kp: 0, gacha: { n: 0, pity: 0 }, kpDay: "", kpStreak: "", room: { owned: [], on: [] } }; }
 function defState() { return { v: 1, updatedAt: 0, lessons: {}, klessons: {}, script: "hira", cards: {}, notes: {}, days: [], lenient: false, pet: defPet() }; }
 function ensurePet() {
@@ -2905,15 +2921,27 @@ function petCase(c) {
   else return n;
   return st + f[c];
 }
-const SMOOTH_NAMES = ["выкл", "слабое", "среднее", "сильное"];
-const smoothLevel = () => 3;
 let S = defState();
 let remoteRef = null, remoteBusy = false, remoteDirty = false, remoteTimer = 0, syncMode = "local";
 let inSession = false;
 function lsLoad() {
   try { const t = localStorage.getItem(LS_KEY); if (t) S = Object.assign(defState(), JSON.parse(t)); } catch (e) {}
 }
-function lsWrite() { try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {} }
+let saveWarned = false;
+function lsWrite() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); return true; }
+  catch (e) {
+    console.warn("Не удалось сохранить прогресс", e);
+    // Предупреждаем один раз за запуск: иначе прогресс молча теряется (нет места, приватный режим)
+    if (!saveWarned && document.body) {
+      saveWarned = true;
+      const t = h("div", { class: "star-toast warn-toast", role: "alert" }, "Не получилось сохранить прогресс на телефоне. Сохрани копию: «Таблица» → «Настройки и перенос прогресса».");
+      document.body.append(t);
+      setTimeout(() => t.remove(), 6000);
+    }
+    return false;
+  }
+}
 function dayKey(t = Date.now()) {
   const d = new Date(t);
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -2980,8 +3008,15 @@ function learn(k) {
 function grade(k, sk, ok) {
   const before = level(k);
   const c = card(k)[sk];
-  c.b = ok ? Math.min(5, (c.b || 0) + 1) : 1;
-  c.due = startOfDay() + INTERVALS[c.b] * DAY;
+  // как у слов: ошибка — на две ступени ниже и завтра, а не с самого начала
+  if (ok) {
+    if ((c.b || 0) >= 5) c.x = Math.min(LONG_INTERVALS.length - 1, (c.x || 0) + 1);
+    else { c.b = (c.b || 0) + 1; c.x = 0; }
+    c.due = startOfDay() + (c.b >= 5 ? LONG_INTERVALS[c.x || 0] : INTERVALS[c.b]) * DAY;
+  } else {
+    c.b = Math.max(1, (c.b || 0) - 2); c.x = 0;
+    c.due = startOfDay() + DAY;
+  }
   if (before < 5 && level(k) === 5) awardKp(1, `${k} выучен на 5-й уровень!`, 1000);
 }
 const level = (k) => { const c = S.cards[k]; return c ? Math.min(c.w.b || 0, c.r.b || 0) : 0; };
@@ -3442,7 +3477,7 @@ function makePad(opts = {}) {
     if (pad.result) { pad.result = null; pad.strokes = []; if (pad.onReset) pad.onReset(); }
     active = e.pointerId;
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
-    stab = Stabilizer.create(smoothLevel());
+    stab = Stabilizer.create(3);
     const p = toUnits(e);
     cur = [stab.start(p)];
     cur.t0 = performance.now(); cur.pr = e.pointerType === "pen" ? [e.pressure] : []; cur.raw = [[e.timeStamp, p[0], p[1]]];
@@ -7577,13 +7612,58 @@ function parseCode(text) {
   const t = String(text || "").replace(/\s+/g, "");
   const i = t.indexOf(CODE_PREFIX);
   if (i < 0) throw new Error("Это не код тетради: он должен начинаться с HIRA1:");
-  const bin = atob(t.slice(i + CODE_PREFIX.length));
-  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-  const data = JSON.parse(new TextDecoder().decode(bytes));
+  let data;
+  try {
+    const bin = atob(t.slice(i + CODE_PREFIX.length));
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    data = JSON.parse(new TextDecoder().decode(bytes));
+  } catch (e) { throw new Error("Код повреждён: похоже, он скопировался не целиком. Скопируй его ещё раз."); }
   if (!data || typeof data !== "object" || !data.cards) throw new Error("Код повреждён: в нём нет прогресса.");
   return data;
 }
+/* Резервная копия: дата последней копии (S.backupAt), напоминание на главной, откат перед заменой прогресса */
+const UNDO_KEY = LS_KEY + "-undo";
+const BACKUP_EVERY = 10 * DAY, BACKUP_SNOOZE = 3 * DAY;
+function markBackup() { S.backupAt = Date.now(); save(); }
+function backupDue() {
+  if (!IS_PWA || S.days.length < 3) return false;
+  const now = Date.now();
+  if (S.backupSnooze && now - S.backupSnooze < BACKUP_SNOOZE) return false;
+  const since = S.backupAt || new Date(S.days[0] + "T00:00:00").getTime() || now;
+  return now - since >= BACKUP_EVERY;
+}
+function backupNag() {
+  if (!backupDue()) return null;
+  const last = S.backupAt ? `Последняя копия — ${dateRu(S.backupAt)}.` : "Копии ещё не было.";
+  return h("section", { class: "other-due backup-nag", role: "note" },
+    h("span", { lang: "ja", "aria-hidden": "true" }, "♡"),
+    h("span", {}, "Сохрани копию прогресса, чтобы он не потерялся вместе с телефоном. ", h("span", { class: "muted" }, last)),
+    h("span", { class: "backup-nag-btns" },
+      h("button", { class: "btn primary small", type: "button", onclick: backupSheet }, "Сохранить"),
+      h("button", { class: "link-btn", type: "button", onclick: () => { S.backupSnooze = Date.now(); save(); render(); } }, "Позже")));
+}
+function backupSheet() {
+  openSheet("Резервная копия", (close) => [sheetHead("バックアップ", "Резервная копия", close),
+    h("section", { class: "settings" }, transferSection(() => { close(); render(); }))]);
+}
+const dateRu = (t) => new Date(t).toLocaleDateString("ru-RU", { day: "numeric", month: "long" });
+// Снимок прогресса перед тем, как его заменить (загрузка кода, сброс): его можно вернуть одной кнопкой
+function snapshotUndo(reason) {
+  try { localStorage.setItem(UNDO_KEY, JSON.stringify({ at: Date.now(), reason, s: S })); return true; } catch (e) { return false; }
+}
+function readUndo() { try { const u = JSON.parse(localStorage.getItem(UNDO_KEY) || "null"); return u && u.s && u.s.cards ? u : null; } catch (e) { return null; } }
+function restoreUndo() {
+  const u = readUndo(); if (!u) return false;
+  S = Object.assign(defState(), u.s);
+  ensurePet();
+  Recog.setLenient(!!S.lenient);
+  save();
+  if (remoteRef) pushRemote();
+  try { localStorage.removeItem(UNDO_KEY); } catch (e) {}
+  return true;
+}
 function applyImported(data) {
+  snapshotUndo("загрузки кода");
   S = Object.assign(defState(), data);
   ensurePet();
   S.updatedAt = Date.now();
@@ -7592,7 +7672,16 @@ function applyImported(data) {
   if (remoteRef) pushRemote();
   updateBadge();
 }
-function transferSection() {
+const backupText = () => S.backupAt ? `Последняя копия — ${dateRu(S.backupAt)}.` : "";
+// Что лежит в коде прогресса: знаки, слова, кандзи (раньше считались только знаки азбуки)
+function codeSummary(d) {
+  const nk = Object.values(d.cards || {}).filter((c) => c && ((c.w && c.w.b) || (c.r && c.r.b))).length;
+  const nw = Object.keys((d.vocab && d.vocab.srs) || {}).length, nj = Object.keys((d.kj && d.kj.srs) || {}).length;
+  const bits = [nZnak(nk), `${nw} ${plural(nw, "слово", "слова", "слов")}`];
+  if (nj) bits.push(`${nj} кандзи`);
+  return bits.join(", ") + `, щенок ${d.pet && d.pet.name ? d.pet.name : "Моня"}`;
+}
+function transferSection(onDone) {
   const out = h("textarea", { id: "export-code", class: "code-box", readonly: true, rows: "3", hidden: true, "aria-label": "Код прогресса" });
   const copyNote = h("p", { class: "muted", "aria-live": "polite" });
   const copyBtn = h("button", { class: "btn primary", type: "button" }, "Скопировать код прогресса");
@@ -7601,8 +7690,10 @@ function transferSection() {
     out.value = code; out.hidden = false;
     const fallback = () => { out.focus(); out.select(); copyNote.textContent = "Код выделен: нажми «Скопировать» в меню и вставь его в другой тетради или в Заметки."; };
     try {
+      markBackup();
       navigator.clipboard.writeText(code).then(() => { copyNote.textContent = "Код скопирован. Вставь его в другой тетради (или сохрани в Заметках как копию)."; }, fallback);
     } catch (e) { fallback(); }
+    lastNote.textContent = backupText();
   });
   const inp = h("textarea", { id: "import-code", class: "code-box", rows: "3", placeholder: "Вставь сюда код, который начинается с HIRA1:", "aria-label": "Вставить код прогресса" });
   const inNote = h("p", { class: "muted", "aria-live": "polite" });
@@ -7611,31 +7702,43 @@ function transferSection() {
   const doImport = (text) => {
     let data;
     try { data = parseCode(text); } catch (e) { inNote.textContent = e.message; return; }
-    const n = Object.keys(data.cards || {}).length;
     if (armed !== text) {
       armed = text;
       loadBtn.textContent = "Нажми ещё раз: текущий прогресс заменится";
-      inNote.textContent = `В коде ${nZnak(n)} и щенок ${data.pet && data.pet.name ? data.pet.name : "Моня"}.`;
+      inNote.textContent = `В коде: ${codeSummary(data)}. Текущий прогресс можно будет вернуть.`;
       setTimeout(() => { armed = null; if (loadBtn.isConnected) loadBtn.textContent = "Загрузить прогресс из кода"; }, 5000);
       return;
     }
     applyImported(data);
     render();
     toastStars(0, "Прогресс загружен ♡");
+    if (onDone) onDone();
   };
+  const lastNote = h("p", { class: "muted" }, backupText());
   loadBtn.addEventListener("click", () => doImport(inp.value));
   const parts = [
     h("h3", {}, "Перенос и резервная копия"),
     h("p", { class: "muted" }, IS_PWA
       ? "Код — это весь твой прогресс одной строкой. Сохрани его в Заметках, и если что-то случится с телефоном, прогресс можно будет вернуть."
       : "Чтобы перенести прогресс в приложение на телефоне, скопируй код здесь и вставь его в приложении, в разделе «Таблица»."),
-    h("div", { class: "row" }, copyBtn), out, copyNote,
+    h("div", { class: "row" }, copyBtn), out, copyNote, lastNote,
     inp, h("div", { class: "row" }, loadBtn), inNote
   ];
+  const undo = readUndo();
+  if (undo) {
+    const undoBtn = h("button", { class: "btn", type: "button" }, `Вернуть прогресс, как был до ${undo.reason || "замены"}`);
+    let armedU = false;
+    undoBtn.addEventListener("click", () => {
+      if (!armedU) { armedU = true; undoBtn.textContent = "Нажми ещё раз: вернуть прежний прогресс"; setTimeout(() => { armedU = false; }, 5000); return; }
+      if (restoreUndo()) { render(); toastStars(0, "Прогресс возвращён ♡"); if (onDone) onDone(); }
+    });
+    parts.push(h("div", { class: "row" }, undoBtn), h("p", { class: "muted" }, `Снимок от ${dateRu(undo.at)}: ${codeSummary(undo.s)}.`));
+  }
   if (IS_PWA) {
     const fileBtn = h("button", { class: "btn", type: "button" }, "Сохранить копию файлом");
     fileBtn.addEventListener("click", () => {
       const blob = new Blob([exportCode()], { type: "text/plain" });
+      markBackup(); lastNote.textContent = backupText();
       const a = h("a", { href: URL.createObjectURL(blob), download: `hiragana-${dayKey()}.txt` });
       document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     });
@@ -8008,7 +8111,7 @@ function kanjiPane() {
     h("div", { class: "eyebrow", lang: "ja" }, "きょう の かんじ"),
     h("h2", {}, due.length ? `${due.length} ${plural(due.length, "знак", "знака", "знаков")} на повторение` : started ? "На сегодня всё повторено" : "Кандзи"),
     h("p", { class: "muted" }, `${total} кандзи · выучено ${known} · учу ${started - known} · новых ${total - started}`),
-    h("div", { class: "v-progress two" }, h("span", { class: "known", style: `width:${(known / total) * 100}%` }), h("span", { class: "learning", style: `width:${((started - known) / total) * 100}%` })),
+    started ? h("div", { class: "v-progress two" }, h("span", { class: "known", style: `width:${(known / total) * 100}%` }), h("span", { class: "learning", style: `width:${((started - known) / total) * 100}%` })) : null,
     due.length ? h("div", { class: "kj-chips" }, due.slice(0, KJ_DAILY).map((k) => h("span", { lang: "ja" }, k)))
       : h("p", { class: "muted" }, started ? (isFinite(nd) ? `Следующее повторение — ${whenText(nd)}.` : "") : "Каждый кандзи учится отдельно, как слово: смотришь, из чего он сложен, обводишь по чертам и пишешь сама. Потом знак сам возвращается на повторение — написать по памяти и прочитать в предложении."),
     due.length ? h("div", { class: "row" }, btn(due.length > KJ_DAILY ? `Повторить ${KJ_DAILY} из ${due.length}` : "Повторить", () => startKanji("due"), true)) : null,
@@ -9505,7 +9608,7 @@ function vTodayCard() {
     h("div", { class: "eyebrow", lang: "ja" }, "きょう の ことば"),
     h("h2", {}, due.length ? `${vCount(due.length)} на повторение` : started ? "На сегодня всё повторено" : "Слова"),
     h("p", { class: "muted" }, `${vCount(total)} · выучено ${known} · учу ${started - known} · новых ${total - started}`),
-    h("div", { class: "v-progress two" }, h("span", { class: "known", style: `width:${(known / total) * 100}%` }), h("span", { class: "learning", style: `width:${((started - known) / total) * 100}%` })),
+    started ? h("div", { class: "v-progress two" }, h("span", { class: "known", style: `width:${(known / total) * 100}%` }), h("span", { class: "learning", style: `width:${((started - known) / total) * 100}%` })) : null,
     due.length ? h("div", { class: "kana-chips v-due-chips" }, due.slice(0, V_DAILY).map((x) => h("span", { lang: "ja" }, kanaText(x.w))))
       : h("p", { class: "muted" }, started ? (isFinite(nd) ? `Следующее повторение — ${whenText(nd)}. А пока можно выучить новые слова.` : "") : "Выбери тему ниже и выучи первые пять слов. Потом они сами будут возвращаться на повторение — ровно тогда, когда начнут забываться."),
     due.length ? h("div", { class: "row" }, btn(due.length > V_DAILY ? `Повторить ${V_DAILY} из ${due.length}` : "Повторить", () => startVocab("due"), true)) : null,
@@ -9544,7 +9647,7 @@ function vSecsView() {
       h("button", { class: "v-sec-head", type: "button", "aria-expanded": String(open), onclick: toggle },
         wordIcon(sec.icon, "v-cat-ico"),
         h("span", { class: "v-cat-main" }, h("b", {}, sec.title),
-          h("span", { class: "muted v-sec-sub" }, sets.map((st) => st.title.replace(/:.*$/, "")).join(" · ")),
+          h("span", { class: "muted v-sec-sub" }, [...new Set(sets.map((st) => st.title.replace(/:.*$/, "")))].join(" · ")),
           h("span", { class: "v-progress thin" }, h("span", { style: `width:${(n / words.length) * 100}%` }))),
         h("span", { class: "v-cat-n num" }, `${n}/${words.length}`, nDue ? h("i", { class: "v-cat-dot", title: "Есть слова на повторение" }) : null),
         h("span", { class: "v-chev", "aria-hidden": "true" })),
@@ -9754,7 +9857,7 @@ function howSheet() {
     h("div", { class: "how-body" },
       h("p", {}, "Каждый знак ты проходишь в три шага: смотришь анимацию порядка черт, обводишь по образцу и пишешь по памяти на чистой клетке. Засчитывается только письмо по памяти."),
       h("p", {}, "Проверка сравнивает твой рисунок с эталоном: число черт, их порядок, направление, форму и место. Если что-то не так, она покажет, какая черта и что с ней, и наложит твой рисунок на образец."),
-      h("p", {}, "Пройденные знаки уходят в повторение. Знак возвращается через 1, 2, 4, 8 и 16 дней: верный ответ отодвигает его дальше, ошибка возвращает на завтра. Письмо и чтение повторяются отдельно."),
+      h("p", {}, "Пройденные знаки уходят в повторение. Знак возвращается через 1, 2, 4, 8 и 16 дней, а хорошо выученный — через месяц, два и четыре: верный ответ отодвигает его дальше, ошибка возвращает на завтра и на две ступени назад. Письмо и чтение повторяются отдельно."),
       h("p", {}, "Чтение можно вводить кириллицей по Поливанову («си», «цу») или латиницей («shi», «tsu»). Привычные варианты вроде «ши» тоже засчитываются."),
       h("p", {}, "Жесты: свайп влево-вправо листает вкладки, тап двумя пальцами по клетке отменяет черту, окошки закрываются смахиванием вниз."))]);
 }
@@ -9824,7 +9927,7 @@ function homeView() {
       h("span", { class: "path-t" }, L.title),
       done ? berrySticker("path-badge") : res ? h("span", { class: "path-badge dot", "aria-hidden": "true" }) : null);
   }));
-  return h("div", {}, scriptSwitch(), petStrip(), today, h("h2", { class: "section-title" }, starSticker("#FFB0CD"), `Уроки ${SCRIPT_NAME[curScript()][2]}`), path,
+  return h("div", {}, scriptSwitch(), petStrip(), backupNag(), today, h("h2", { class: "section-title" }, starSticker("#FFB0CD"), `Уроки ${SCRIPT_NAME[curScript()][2]}`), path,
     kanjiHomeLink());
 }
 function reviewView() {
@@ -9861,7 +9964,7 @@ function reviewView() {
     h("span", {}, `Кандзи: ${kd} ${plural(kd, "знак", "знака", "знаков")} на повторение`),
     h("b", {}, "Повторить")) : null;
   const pool = learned();
-  const extra = h("section", { class: "today" },
+  const extra = h("section", { class: "panel today" },
     h("h2", { class: "section-title" }, "Тренировка вне расписания"),
     h("p", { class: "muted" }, "10 самых слабых знаков. На расписание не влияет."),
     h("div", { class: "row" },
@@ -9898,7 +10001,7 @@ function settingsSheet() {
     const reset = h("button", { class: "btn", type: "button" }, "Сбросить прогресс");
     reset.addEventListener("click", () => {
       if (!armed) { armed = true; reset.textContent = "Нажми ещё раз, чтобы стереть всё"; setTimeout(() => { armed = false; if (reset.isConnected) reset.textContent = "Сбросить прогресс"; }, 4000); return; }
-      const len = S.lenient, ear = S.noListen, sc = S.script; S = defState(); S.lenient = len; S.noListen = ear; S.script = sc; ensurePet(); save(); close(); render();
+      snapshotUndo("сброса"); const len = S.lenient, ear = S.noListen, sc = S.script; S = defState(); S.lenient = len; S.noListen = ear; S.script = sc; ensurePet(); save(); close(); render();
     });
     return [sheetHead("せってい", "Настройки", close),
       h("section", { class: "settings" },
