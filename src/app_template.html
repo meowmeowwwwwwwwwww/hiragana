@@ -13,7 +13,8 @@
   --surface-2: #FFEBF2;
   --ink: #5A2848;
   --ink-soft: #7A3F63;
-  --muted: #A6708F;
+  --muted: #905A7B; /* контраст ≥ 4.5:1 на светло-розовом */
+  --btn-grad: linear-gradient(180deg, #F0558C, #D23572); /* белый текст на кнопках читается: ~4:1 и выше */
   --line: #FFD0E1;
   --grid: #FFA3C4;
   --grid-faint: #FFCFE0;
@@ -110,13 +111,24 @@ p { margin: 0; }
 
 /* Шапка */
 .top { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px 4px; }
-.brand { display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; }
+.brand { display: flex; align-items: center; gap: 10px; position: relative; z-index: 1; min-width: 0; }
 .brand .mascot { width: 50px; height: 50px; flex: none; }
 .brand h1 {
   font-size: 21px; letter-spacing: -0.01em; color: var(--primary);
   text-shadow: 0 2px 0 #fff, 2px 0 0 #fff, -2px 0 0 #fff, 0 -2px 0 #fff, 2px 2px 0 #fff, -2px 2px 0 #fff, 0 6px 14px rgb(255 111 159 / .35);
 }
 .brand p { font-size: 13px; color: var(--ink-soft); font-weight: 700; }
+/* На всех вкладках, кроме «Уроков», шапка компактная: без подписи про уроки */
+.top.compact { padding-block: 4px 2px; }
+.top.compact .brand .mascot { width: 36px; height: 36px; }
+.top.compact .brand h1 { font-size: 18px; }
+.top.compact .brand p { display: none; }
+.top-gear {
+  position: relative; z-index: 1; flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px;
+  border: 2px solid #fff; background: rgb(255 255 255 / .8); box-shadow: 0 3px 0 var(--line); color: var(--ink-soft);
+}
+.top-gear svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.top-gear:active { transform: scale(.92); }
 .top-deco { position: absolute; inset: 0; pointer-events: none; }
 .top-deco .sticker { position: absolute; }
 .top-deco .jp-deco { position: absolute; font-family: var(--kana); font-weight: 600; color: #fff; font-size: 15px; text-shadow: 0 0 6px rgb(255 111 159 / .6); transform: rotate(-8deg); }
@@ -130,7 +142,7 @@ p { margin: 0; }
 }
 .tab {
   flex: 1; min-width: 0; display: grid; justify-items: center; gap: 1px; padding: 6px 2px 5px; border: 0; border-radius: 999px;
-  background: transparent; color: var(--muted); font-size: 11px; font-weight: 800; line-height: 1.2; transition: background .25s ease, color .25s ease;
+  background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; line-height: 1.2; transition: background .25s ease, color .25s ease;
 }
 .tab-ico { position: relative; display: block; width: 26px; height: 26px; transition: transform .15s ease; }
 .tab-ico svg { width: 26px; height: 26px; display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -162,8 +174,8 @@ body:has(input[type="text"]:focus, textarea:focus) .tabbar { display: none; }
 }
 .btn::after { content: ""; position: absolute; left: 14%; right: 14%; top: 3px; height: 38%; border-radius: 999px; background: linear-gradient(rgb(255 255 255 / .75), rgb(255 255 255 / 0)); pointer-events: none; }
 .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
-.btn.primary { background: linear-gradient(180deg, var(--primary-2), var(--primary)); color: #fff; box-shadow: 0 4px 0 var(--primary-deep), 0 8px 18px rgb(255 111 159 / .35); text-shadow: 0 1px 0 rgb(200 40 100 / .35); }
-.btn.primary:active:not(:disabled) { box-shadow: 0 1px 0 var(--primary-deep); transform: translateY(3px); }
+.btn.primary { background: var(--btn-grad); color: #fff; box-shadow: 0 4px 0 #B02560, 0 8px 18px rgb(255 111 159 / .35); text-shadow: 0 1px 0 rgb(200 40 100 / .35); }
+.btn.primary:active:not(:disabled) { box-shadow: 0 1px 0 #B02560; transform: translateY(3px); }
 .btn.quiet { background: transparent; border-color: transparent; box-shadow: none; color: var(--ink-soft); padding: 0 12px; }
 .btn.quiet::after { display: none; }
 .btn.quiet:hover { color: var(--primary); }
@@ -481,7 +493,7 @@ body.in-session .star-toast { bottom: calc(24px + env(safe-area-inset-bottom, 0p
 /* Главная */
 .panel { position: relative; background: rgb(255 255 255 / .92); border: 3px solid #fff; border-radius: 28px; padding: 20px; box-shadow: var(--shadow); }
 .panel.bowed::before { content: ""; position: absolute; top: -18px; right: 22px; width: 58px; height: 36px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 40'%3E%3Cpath fill='%23FF9EC0' stroke='%23fff' stroke-width='3' stroke-linejoin='round' d='M32 20C24 8 8 2 6 12c-2 10 14 14 26 8zM32 20c8-12 24-18 26-8 2 10-14 14-26 8z'/%3E%3Cpath fill='%23FF9EC0' stroke='%23fff' stroke-width='3' stroke-linejoin='round' d='M28 22l-8 16 8-3 4 4 2-16zM36 22l8 16-8-3-4 4-2-16z'/%3E%3Ccircle fill='%23FF7FA8' stroke='%23fff' stroke-width='3' cx='32' cy='20' r='6'/%3E%3Cpath fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' opacity='.7' d='M12 10c3-2 8-1 12 3M52 10c-3-2-8-1-12 3'/%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(8deg); filter: drop-shadow(0 3px 3px rgb(255 111 159 / .3)); }
-.today { display: grid; gap: 14px; margin-bottom: 28px; }
+.today { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-bottom: 28px; }
 .today.compact { gap: 8px; margin-bottom: 14px; padding: 14px 18px; }
 .today.compact h2 { font-size: 20px; }
 .today-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
@@ -496,10 +508,10 @@ body.in-session .star-toast { bottom: calc(24px + env(safe-area-inset-bottom, 0p
 .script-switch { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 0 0 12px; }
 .script-switch button { position: relative; display: grid; justify-items: center; gap: 1px; padding: 9px 6px 8px; border-radius: 22px; border: 3px solid #fff; background: rgb(255 255 255 / .85); box-shadow: 0 3px 0 var(--line); color: var(--ink); min-width: 0; }
 .script-switch button:active { transform: translateY(2px); }
-.script-switch button[aria-pressed="true"] { background: linear-gradient(180deg, var(--primary-2), var(--primary)); color: #fff; box-shadow: 0 3px 0 var(--primary-deep); }
+.script-switch button[aria-pressed="true"] { background: var(--btn-grad); color: #fff; box-shadow: 0 3px 0 var(--primary-deep); }
 .ss-jp { font-family: var(--kana); font-weight: 600; font-size: 22px; line-height: 1.2; }
 .ss-ru { font-size: 13px; font-weight: 800; }
-.ss-n { font-size: 11px; font-weight: 700; color: var(--muted); }
+.ss-n { font-size: 12px; font-weight: 700; color: var(--muted); }
 .script-switch button[aria-pressed="true"] .ss-n { color: rgb(255 255 255 / .9); }
 .ss-due { position: absolute; top: -7px; right: -4px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 800; line-height: 18px; border: 2px solid #fff; }
 .other-due { width: 100%; display: flex; align-items: center; gap: 10px; margin: -14px 0 22px; padding: 10px 14px; border-radius: 20px; border: 3px solid #fff; background: rgb(255 255 255 / .85); box-shadow: 0 3px 0 var(--line); text-align: left; color: var(--ink); font-size: 14px; font-weight: 700; }
@@ -512,8 +524,8 @@ body.in-session .star-toast { bottom: calc(24px + env(safe-area-inset-bottom, 0p
 .path-tile.done { background: linear-gradient(180deg, #FFF7FA, #FFE3EE); }
 .path-tile.next { box-shadow: 0 0 0 3px var(--primary), 0 3px 0 var(--line); }
 .path-no { font-size: 12px; font-weight: 800; color: var(--primary); }
-.path-kana { font-family: var(--kana); font-weight: 600; font-size: 16px; line-height: 1.25; color: var(--ink); white-space: nowrap; }
-.path-t { max-width: 100%; font-size: 10px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.path-kana { font-family: var(--kana); font-weight: 600; font-size: clamp(12px, 4vw, 16px); line-height: 1.25; color: var(--ink); white-space: nowrap; }
+.path-t { max-width: 100%; font-size: 11px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .path-badge { position: absolute; top: -8px; right: -6px; width: 26px; height: 26px; }
 @media (max-height: 900px) { .path-tile { min-height: 62px; padding: 5px 4px; } .path-t { display: none; } .pet-strip-pic .mascot { width: 42px; height: 42px; } }
 .path-badge.dot { top: 6px; right: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 2px #fff; }
@@ -541,7 +553,7 @@ body.in-session .star-toast { bottom: calc(24px + env(safe-area-inset-bottom, 0p
 }
 .lesson-row:active { transform: translateY(2px); }
 .lesson-no { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--surface-2); color: var(--primary); font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; }
-.lesson-row.is-next .lesson-no { background: linear-gradient(180deg, var(--primary-2), var(--primary)); color: #fff; }
+.lesson-row.is-next .lesson-no { background: var(--btn-grad); color: #fff; }
 .lesson-row .lesson-no .sticker { width: 36px; height: 36px; }
 .lesson-main { display: grid; gap: 1px; min-width: 0; }
 .lesson-kana { font-family: var(--kana); font-weight: 600; font-size: 23px; letter-spacing: .06em; line-height: 1.3; overflow-wrap: anywhere; color: var(--ink); }
@@ -660,8 +672,8 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .assoc textarea { width: 100%; min-height: 64px; resize: vertical; padding: 10px 14px; border-radius: 18px; border: 3px solid #fff; background: rgb(255 255 255 / .92); line-height: 1.4; box-shadow: inset 0 0 0 2px var(--line); }
 .assoc textarea:focus { box-shadow: inset 0 0 0 2px var(--primary); outline: none; }
 .steps { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
-.steps span { font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: #fff; color: var(--muted); }
-.steps span.on { background: linear-gradient(180deg, var(--primary-2), var(--primary)); color: #fff; }
+.steps span { font-size: 13px; font-weight: 800; padding: 4px 12px; border-radius: 999px; background: #fff; color: var(--muted); }
+.steps span.on { background: var(--btn-grad); color: #fff; }
 .steps span.done { background: var(--ok-soft); color: var(--ok); }
 .mnemo {
   position: relative; width: 100%; max-width: 46ch; margin: 0 auto; text-align: left; display: grid; gap: 4px;
@@ -715,7 +727,14 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .v-progress.thin { height: 5px; margin-top: 4px; display: block; }
 /* Вкладка «Слова»: подвкладки, «Сегодня», поиск, разделы тем */
 .seg.v-pane-seg { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 0; width: 100%; margin: 0 0 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 6px); z-index: 5; box-shadow: 0 3px 0 var(--line); }
-.seg.v-pane-seg button { padding: 8px 7px; font-size: 13px; white-space: nowrap; }
+.seg.v-pane-seg button { padding: 8px 7px; font-size: 13px; white-space: nowrap; min-width: 0; }
+@media (max-width: 360px) {
+  .seg.v-pane-seg button { padding: 8px 3px; font-size: 12px; }
+  .tab { font-size: 11px; }
+  .brand h1 { font-size: 18px; }
+  .brand .mascot { width: 40px; height: 40px; }
+  .v-actions.lead > .btn:not(:first-child) { font-size: 14px; padding-left: 2px; padding-right: 2px; }
+}
 .kj-home { margin: 14px 0 6px; }
 .kj-cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
 .kj-cell { display: grid; justify-items: center; gap: 2px; min-width: 0; padding: 8px 2px 7px; border-radius: 18px; border: 2px solid #fff; background: rgb(255 255 255 / .9); box-shadow: 0 2px 0 var(--line); color: var(--ink); }
@@ -742,17 +761,17 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .v-cont .muted { font-size: 12px; }
 .v-cont-ico { width: 44px; height: 44px; }
 .v-cont-go { font-weight: 800; color: var(--primary-deep); padding-right: 4px; }
-.v-find { display: grid; gap: 6px; margin: -10px 0 22px; }
+.v-find { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: -10px 0 22px; }
 .v-search-wrap { display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 999px; border: 3px solid #fff; background: rgb(255 255 255 / .9); box-shadow: 0 2px 0 var(--line); }
 .v-search-wrap svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
-.v-search { flex: 1; min-width: 0; border: 0; background: transparent; padding: 11px 0; font: inherit; font-size: 16px; color: var(--ink); outline: none; -webkit-appearance: none; appearance: none; }
+.v-search { flex: 1; min-width: 0; width: 100%; border: 0; background: transparent; padding: 11px 0; font: inherit; font-size: 16px; color: var(--ink); outline: none; -webkit-appearance: none; appearance: none; }
 .v-none { margin: 4px; }
 .v-secs { display: grid; gap: 10px; }
 .v-sec { border-radius: 24px; }
 .v-sec.open { background: rgb(255 255 255 / .45); padding-bottom: 8px; }
 .v-sec-head { display: grid; grid-template-columns: 52px 1fr auto 18px; align-items: center; gap: 12px; width: 100%; padding: 8px 12px 8px 8px; border-radius: 22px; border: 3px solid #fff; background: rgb(255 255 255 / .9); box-shadow: 0 3px 0 var(--line); text-align: left; color: var(--ink); }
 .v-sec-head:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
-.v-sec-sub { font-family: inherit !important; font-size: 12px; line-height: 1.3; }
+.v-sec-sub { font-family: inherit !important; font-size: 13px; line-height: 1.3; }
 .v-chev { width: 10px; height: 10px; border-right: 3px solid var(--primary); border-bottom: 3px solid var(--primary); transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s; justify-self: center; }
 .v-sec.open .v-chev { transform: rotate(-135deg) translate(-2px, -2px); }
 .v-sec-body { display: grid; gap: 6px; padding: 8px 6px 0 14px; }
@@ -768,13 +787,13 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .nd-hint { margin-top: 10px; }
 .nd-hint .btn { display: flex; margin-top: 8px; }
 .num-miss { display: grid; gap: 6px; text-align: left; }
-.v-tag { font-style: normal; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.v-tag { font-style: normal; font-size: 12px; font-weight: 800; padding: 1px 7px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
 .v-tag.new { background: #FFF1C4; color: #A9781A; }
 .v-tag.due { background: #FFD3E2; color: var(--primary-deep); }
 .v-chip.is-new { opacity: .92; }
 .v-sheet-note { font-size: 13px; margin: 10px 2px 0; }
 .v-when { font-size: 14px; margin-top: -4px; }
-.v-ear { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; background: linear-gradient(180deg, var(--primary-2), var(--primary)); color: #fff; display: grid; place-items: center; box-shadow: 0 3px 0 var(--line); flex: none; }
+.v-ear { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; background: var(--btn-grad); color: #fff; display: grid; place-items: center; box-shadow: 0 3px 0 var(--line); flex: none; }
 .v-ear svg { width: 30px; height: 30px; }
 .v-recap .act-verdict { margin-bottom: 6px; }
 .bk-list { display: grid; gap: 10px; }
@@ -790,7 +809,7 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .v-cat-ico { width: 52px; height: 52px; }
 .v-cat-main { display: grid; min-width: 0; }
 .v-cat-main b { font-size: 16px; }
-.v-cat-main .muted { font-size: 12px; font-family: var(--kana); }
+.v-cat-main .muted { font-size: 13px; font-family: var(--kana); }
 .v-cat-n { position: relative; font-size: 16px; font-weight: 800; color: var(--primary); }
 .v-cat-dot { position: absolute; top: -6px; right: -8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .v-dict-h { margin: 8px 4px 0; font-size: 13px; font-weight: 800; letter-spacing: .04em; color: var(--primary); }
@@ -800,12 +819,16 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .v-chip b { font-family: var(--kana); font-weight: 600; font-size: 18px; }
 .v-chip span:not(.v-dots) { font-size: 13px; font-weight: 700; color: var(--ink-soft); }
 .v-head p { margin: 4px 0 8px; }
+.v-stats span { white-space: nowrap; }
 .v-set { display: grid; gap: 8px; margin-top: 12px; }
 .v-set-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .v-set-top h3 { margin: 0; font-size: 18px; }
 .v-count { font-size: 18px; font-weight: 800; color: var(--primary); }
 .v-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .v-actions .btn { width: 100%; }
+.v-actions.lead { display: flex; flex-wrap: wrap; }
+.v-actions.lead > .btn { flex: 1 1 auto; width: auto; min-width: 0; padding-left: 6px; padding-right: 6px; }
+.v-actions.lead > .btn:first-child { flex-basis: 100%; }
 .v-actions.one { grid-template-columns: 1fr; margin-top: 8px; }
 .v-actions .btn.wide { grid-column: 1 / -1; }
 .v-seg { margin: 4px 0 10px; }
@@ -814,7 +837,7 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .v-row-ico { width: 44px; height: 44px; }
 .v-row-main { display: grid; min-width: 0; }
 .v-row-main b { font-family: var(--kana); font-weight: 600; font-size: 20px; line-height: 1.2; }
-.v-row-main .muted { font-size: 12px; }
+.v-row-main .muted { font-size: 13px; }
 .v-row-ru { font-size: 14px; font-weight: 700; text-align: right; max-width: 9.5em; }
 .v-dots { display: inline-flex; gap: 3px; }
 .v-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--line); }
@@ -868,7 +891,7 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .gr-badge { min-width: 44px; padding: 4px 10px; border-radius: 12px; background: var(--surface-2); font-family: var(--kana); font-weight: 600; font-size: 19px; line-height: 1.3; text-align: center; white-space: nowrap; color: var(--primary-deep); }
 .gr-row-main { display: grid; min-width: 0; }
 .gr-row-main b { font-size: 14px; font-weight: 800; line-height: 1.25; }
-.gr-row-main .muted { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 12px; }
+.gr-row-main .muted { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; font-size: 13px; }
 .gr-cyr { white-space: nowrap; }
 .gr-badge.long { font-size: 16px; padding: 4px 8px; }
 .gr-task .choice-btn.ja, .gr-tile, .gr-slot, .gr-badge, .gr-line, .gr-form, .gr-pat b, .choice-card.ja { word-break: keep-all; }
@@ -940,7 +963,7 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .in-opt { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px; border-radius: 999px; border: 2px solid #fff; background: rgb(255 255 255 / .85); box-shadow: 0 2px 0 var(--line); color: var(--ink); }
 .in-opt b { font-family: var(--kana); font-weight: 600; font-size: 17px; }
 .in-opt span { font-size: 12px; font-weight: 700; color: var(--muted); }
-.in-opt[aria-pressed="true"] { background: linear-gradient(180deg, var(--primary-2), var(--primary)); color: #fff; }
+.in-opt[aria-pressed="true"] { background: var(--btn-grad); color: #fff; }
 .in-opt[aria-pressed="true"] span { color: #fff; }
 .in-age { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .in-age > .num { min-width: 2ch; font-size: 28px; font-weight: 800; text-align: center; color: var(--ink); }
@@ -1036,7 +1059,7 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .ph-row .v-row-main { gap: 1px; }
 .ph-row .v-row-main b { font-size: 19px; }
 .ph-row-ru { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; font-size: 14px; font-weight: 800; line-height: 1.25; }
-.ph-row-ru .ph-reg { font-style: normal; font-size: 11px; padding: 0 7px; }
+.ph-row-ru .ph-reg { font-style: normal; font-size: 12px; padding: 0 7px; }
 .ph-form { font-family: var(--kana); font-weight: 600; word-break: keep-all; }
 .ph-opt { opacity: .45; }
 .ph-pre { color: var(--muted); }
@@ -1121,7 +1144,7 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .cell[data-lv="2"] { background: #FFDCE8; }
 .cell[data-lv="3"] { background: #FFC2D7; }
 .cell[data-lv="4"] { background: #FF9EC0; color: #fff; }
-.cell[data-lv="5"] { background: linear-gradient(180deg, var(--primary-2), var(--primary)); color: #fff; box-shadow: 0 3px 0 var(--primary-deep); }
+.cell[data-lv="5"] { background: var(--btn-grad); color: #fff; box-shadow: 0 3px 0 var(--primary-deep); }
 .cell[data-lv="4"] small, .cell[data-lv="5"] small { color: inherit; opacity: .92; }
 .cell .cell-star { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; }
 .scale { display: flex; gap: 4px; align-items: center; font-size: 13px; color: var(--muted); flex-wrap: wrap; margin: 12px 0 6px; font-weight: 700; }
@@ -1131,7 +1154,7 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .setting h3 { font-size: 16px; }
 .seg { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface-2); width: fit-content; border: 2px solid #fff; }
 .seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: 999px; font-size: 14px; font-weight: 800; color: var(--muted); }
-.seg button[aria-pressed="true"] { background: linear-gradient(180deg, var(--primary-2), var(--primary)); color: #fff; }
+.seg button[aria-pressed="true"] { background: var(--btn-grad); color: #fff; }
 .code-box { width: 100%; padding: 10px 14px; border-radius: 16px; border: 3px solid #fff; background: #fff; box-shadow: inset 0 0 0 2px var(--line); font: 16px/1.4 ui-monospace, Menlo, monospace; resize: vertical; word-break: break-all; }
 .code-box:focus { box-shadow: inset 0 0 0 2px var(--primary); outline: none; }
 .credits { font-size: 13px; color: var(--muted); max-width: 62ch; margin-top: 18px; }
@@ -1358,6 +1381,7 @@ ruby.kj rt { font-family: var(--ui, inherit); font-size: .48em; font-weight: 700
         <p><span id="brand-n">12 уроков</span> с <span id="brand-pet">Моней</span> <span class="kao">(&gt;ᴗ&lt;)♡</span></p>
       </div>
     </div>
+    <button class="top-gear" id="top-gear" type="button" aria-label="Настройки и резервная копия"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/><path d="M19.4 13.4a7.6 7.6 0 0 0 0-2.8l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-2.4-1.4L14.2 2.6h-4.4l-.4 2.6A7.4 7.4 0 0 0 7 6.6l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2.8l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 2.4 1.4l.4 2.6h4.4l.4-2.6a7.4 7.4 0 0 0 2.4-1.4l2.4 1 2-3.4z"/></svg></button>
   </header>
   <div id="pager"><main id="main"></main></div>
   <nav class="tabbar" id="tabs" role="tablist" aria-label="Разделы">
@@ -2935,7 +2959,7 @@ function lsWrite() {
     // Предупреждаем один раз за запуск: иначе прогресс молча теряется (нет места, приватный режим)
     if (!saveWarned && document.body) {
       saveWarned = true;
-      const t = h("div", { class: "star-toast warn-toast", role: "alert" }, "Не получилось сохранить прогресс на телефоне. Сохрани копию: «Таблица» → «Настройки и перенос прогресса».");
+      const t = h("div", { class: "star-toast warn-toast", role: "alert" }, "Не получилось сохранить прогресс на телефоне. Сохрани копию: кнопка-шестерёнка вверху → «Перенос и резервная копия».");
       document.body.append(t);
       setTimeout(() => t.remove(), 6000);
     }
@@ -3902,7 +3926,7 @@ function startLesson(li) {
           note ? h("p", { class: "note" }, note) : null,
           light ? null : h("div", { class: "assoc" }, h("label", { for: ta.id }, "Своя ассоциация (по желанию)"), ta,
             h("span", { class: "muted", style: "font-size:13px" }, "Своя картинка запоминается лучше чужой. Если напишешь, она будет появляться рядом с готовой."))),
-        h("div", { class: "row", style: "justify-content:center" }, go)));
+        h("div", { class: "act-bar" }, go)));
     }
     function traceStep() {
       sh.set(h("div", { class: "task" }, stepBar(1), writeTask({ k, mode: "trace", allowForgot: false, nextLabel: "Дальше: по памяти", onDone: () => memory() })));
@@ -7720,7 +7744,7 @@ function transferSection(onDone) {
     h("h3", {}, "Перенос и резервная копия"),
     h("p", { class: "muted" }, IS_PWA
       ? "Код — это весь твой прогресс одной строкой. Сохрани его в Заметках, и если что-то случится с телефоном, прогресс можно будет вернуть."
-      : "Чтобы перенести прогресс в приложение на телефоне, скопируй код здесь и вставь его в приложении, в разделе «Таблица»."),
+      : "Чтобы перенести прогресс в приложение на телефоне, скопируй код здесь и вставь его в приложении, в настройках (шестерёнка вверху)."),
     h("div", { class: "row" }, copyBtn), out, copyNote, lastNote,
     inp, h("div", { class: "row" }, loadBtn), inNote
   ];
@@ -7755,7 +7779,7 @@ let tab = "home";
 function updateBadge() {
   const b = document.getElementById("due-badge");
   if (!b) return;
-  const n = dueItems().length;
+  const n = dueItems("all").length + vDue().length + kjDue().length;
   b.hidden = n === 0; b.textContent = String(n);
 }
 /* ===================== Кандзи (главная → «かんじ») ===================== */
@@ -8024,7 +8048,7 @@ function startKanji(mode, only, groupId) {
   const readItem = (k) => { const e = pick1(kjSentsFor(k, known).filter((y) => !usedSents.has(y))); if (e) usedSents.add(e); return e ? { t: "sent", k, e } : { t: pick1(["read", "mean"]), k }; };
 
   function learn() {
-    const steps = ["Смотри", "Обведи", "Сама"];
+    const steps = ["Смотри", "Обведи", "По памяти"];
     const stepBar = (i, x) => h("div", { class: "steps" }, h("span", { class: "kj-step-k", lang: "ja" }, x.k), steps.map((t, j) => h("span", { class: j < i ? "done" : j === i ? "on" : "" }, t)));
     stepsTotal = list.length * 3;
     let i = 0, st = 0;
@@ -8034,7 +8058,7 @@ function startKanji(mode, only, groupId) {
         sh.stage(`${x.k} · смотрим`); sh.count(`${i + 1} / ${list.length}`);
         say(x.yomi + (x.okuri || ""));
         return sh.set(h("div", { class: "task" }, stepBar(0, x), kjCard(x, { lesson: true }),
-          h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: () => { tick(); st = 1; one(); } }, "Дальше: обвести"))));
+          h("div", { class: "act-bar" }, h("button", { class: "btn primary", type: "button", onclick: () => { tick(); st = 1; one(); } }, "Дальше: обвести"))));
       }
       const lv = st === 1 ? "ghost" : "hint";
       sh.stage(`${x.k} · ${st === 1 ? "обводим" : "сама"}`);
@@ -8109,8 +8133,8 @@ function kanjiPane() {
   const btn = (t, f, primary) => h("button", { class: "btn" + (primary ? " primary" : ""), type: "button", onclick: f }, t);
   const today = h("section", { class: "panel today v-head" + (due.length ? "" : " bowed") },
     h("div", { class: "eyebrow", lang: "ja" }, "きょう の かんじ"),
-    h("h2", {}, due.length ? `${due.length} ${plural(due.length, "знак", "знака", "знаков")} на повторение` : started ? "На сегодня всё повторено" : "Кандзи"),
-    h("p", { class: "muted" }, `${total} кандзи · выучено ${known} · учу ${started - known} · новых ${total - started}`),
+    h("h2", {}, due.length ? `${due.length} ${plural(due.length, "знак", "знака", "знаков")} на повторение` : started ? "На сегодня всё повторено" : "Первые кандзи"),
+    h("p", { class: "muted v-stats" }, [`${total} кандзи`, `выучено ${known}`, `учу ${started - known}`, `новых ${total - started}`].flatMap((t, i) => [i ? " · " : "", h("span", {}, t)])),
     started ? h("div", { class: "v-progress two" }, h("span", { class: "known", style: `width:${(known / total) * 100}%` }), h("span", { class: "learning", style: `width:${((started - known) / total) * 100}%` })) : null,
     due.length ? h("div", { class: "kj-chips" }, due.slice(0, KJ_DAILY).map((k) => h("span", { lang: "ja" }, k)))
       : h("p", { class: "muted" }, started ? (isFinite(nd) ? `Следующее повторение — ${whenText(nd)}.` : "") : "Каждый кандзи учится отдельно, как слово: смотришь, из чего он сложен, обводишь по чертам и пишешь сама. Потом знак сам возвращается на повторение — написать по памяти и прочитать в предложении."),
@@ -9606,8 +9630,8 @@ function vTodayCard() {
   const nd = vNextDue();
   const box = h("section", { class: "panel today v-head" + (due.length ? "" : " bowed") },
     h("div", { class: "eyebrow", lang: "ja" }, "きょう の ことば"),
-    h("h2", {}, due.length ? `${vCount(due.length)} на повторение` : started ? "На сегодня всё повторено" : "Слова"),
-    h("p", { class: "muted" }, `${vCount(total)} · выучено ${known} · учу ${started - known} · новых ${total - started}`),
+    h("h2", {}, due.length ? `${vCount(due.length)} на повторение` : started ? "На сегодня всё повторено" : "Первые слова"),
+    h("p", { class: "muted v-stats" }, [vCount(total), `выучено ${known}`, `учу ${started - known}`, `новых ${total - started}`].flatMap((t, i) => [i ? " · " : "", h("span", {}, t)])),
     started ? h("div", { class: "v-progress two" }, h("span", { class: "known", style: `width:${(known / total) * 100}%` }), h("span", { class: "learning", style: `width:${((started - known) / total) * 100}%` })) : null,
     due.length ? h("div", { class: "kana-chips v-due-chips" }, due.slice(0, V_DAILY).map((x) => h("span", { lang: "ja" }, kanaText(x.w))))
       : h("p", { class: "muted" }, started ? (isFinite(nd) ? `Следующее повторение — ${whenText(nd)}. А пока можно выучить новые слова.` : "") : "Выбери тему ниже и выучи первые пять слов. Потом они сами будут возвращаться на повторение — ровно тогда, когда начнут забываться."),
@@ -9727,6 +9751,13 @@ function famPanel() {
       btn("Тренировка", () => startFam("review"), !!F.done),
       btn("О семье", () => startMyFam())));
 }
+// Кнопки занятий у фраз и грамматики: одна главная по тому, что сейчас важнее, остальные — когда есть что повторять
+function studyActions({ res, n, total, learn, cards, review, test }) {
+  const btn = (t, f, primary) => h("button", { class: "btn" + (primary ? " primary" : ""), type: "button", onclick: f }, t);
+  if (!n && !res) return h("div", { class: "v-actions" }, btn("Учить", learn, true), btn("Карточки", cards));
+  if (n >= total && !res) return h("div", { class: "v-actions lead" }, btn("Повторить", review, true), btn("Тест", test), btn("Карточки", cards));
+  return h("div", { class: "v-actions lead" }, btn(res ? "Продолжить" : "Учить дальше", learn, true), btn("Повторить", review), btn("Тест", test), btn("Карточки", cards));
+}
 // Фразы: разговорник по порциям (строчка открывает фразу с диалогом) и занятия
 function phrPanel() {
   const p = pState(), n = pKnownN(), T = p.test;
@@ -9737,11 +9768,7 @@ function phrPanel() {
       h("span", { class: "v-cat-n num" }, `${n}/${PHRASES.length}`, p.res ? h("i", { class: "v-cat-dot", title: "Начато" }) : null)),
     h("div", { class: "muted v-line" }, "Приветствия, «спасибо», «я дома» и другие. Нажми на фразу — там когда её говорят и что отвечают." + (T && T.best ? ` Лучший тест ${T.best.score}/${T.best.tot}.` : "")),
     h("div", { class: "v-progress" }, h("span", { style: `width:${(n / PHRASES.length) * 100}%` })),
-    h("div", { class: "v-actions" },
-      btn(p.res ? "Продолжить" : "Учить", () => startPhrases("learn"), true),
-      btn("Карточки", () => startPhrCards()),
-      btn("Повторить", () => startPhrases("review")),
-      btn("Тест", () => startPhrases("test"))),
+    studyActions({ res: p.res, n, total: PHRASES.length, learn: () => startPhrases("learn"), cards: () => startPhrCards(), review: () => startPhrases("review"), test: () => startPhrases("test") }),
     PHR_GROUPS.map((gr) => [h("div", { class: "v-dict-h" }, gr.title), h("div", { class: "gr-list" }, gr.ids.map(phById).map((x) =>
       h("button", { class: "v-row ph-row", type: "button", onclick: () => phraseSheet(x) },
         wordIcon(x.jp, "v-row-ico"),
@@ -9768,11 +9795,7 @@ function gramPanel() {
     h("div", { class: "gr-list" }, GRAMMAR.map((x) => h("button", { class: "gr-row", type: "button", onclick: () => gramSheet(x) },
       h("span", { class: "gr-badge" + ([...x.g].length > 4 ? " long" : ""), lang: "ja" }, kanaText(x.g)),
       h("span", { class: "gr-row-main" }, h("b", {}, x.ru), h("span", { class: "muted" }, h("span", { class: "gr-cyr" }, `«${x.cyr}»`), levelDots(null, gLevel(x.id))))))),
-    h("div", { class: "v-actions" },
-      btn(g.res ? "Продолжить" : "Учить", () => startGrammar("learn"), true),
-      btn("Карточки", () => startGramCards()),
-      btn("Повторить", () => startGrammar("review")),
-      btn("Тест", () => startGrammar("test"))));
+    studyActions({ res: g.res, n, total: GRAMMAR.length, learn: () => startGrammar("learn"), cards: () => startGramCards(), review: () => startGrammar("review"), test: () => startGrammar("test") }));
 }
 function gramSheet(x) {
   openSheet(x.g, (close) => [
@@ -9828,6 +9851,7 @@ function renderChrome() {
   const bn = document.getElementById("brand-n"); if (bn) { const n = lessonList().length; bn.textContent = `${n} ${plural(n, "урок", "урока", "уроков")}`; }
   const bt = document.getElementById("brand-t"); if (bt) bt.textContent = `Тетрадь ${SCRIPT_NAME[curScript()][2]}`;
   const bm = document.getElementById("brand-mascot"); if (bm) bm.replaceChildren(mascot(petMood()));
+  const top = document.getElementById("top"); if (top) top.classList.toggle("compact", tab !== "home");
   document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === tab)));
   updateBadge();
   if (typeof swipe !== "undefined") { swipe.pillAt(TAB_ORDER.indexOf(tab)); if (!inSession) swipe.warm(); }
@@ -9923,7 +9947,7 @@ function homeView() {
     const kana = [...(L.tile || L.kana || (curScript() === "kata" ? "キャッ" : "きゃっ"))];
     return h("button", { class: "path-tile" + (done ? " done" : "") + (next ? " next" : ""), type: "button", onclick: () => startLesson(i), "aria-label": `Урок ${i + 1}. ${L.title}${done ? ", пройден" : res ? ", начат" : next ? ", следующий" : ""}` },
       h("span", { class: "path-no" }, String(i + 1)),
-      h("span", { class: "path-kana", lang: "ja" }, kana.slice(0, 3).join("") + (kana.length > 3 ? "…" : "")),
+      h("span", { class: "path-kana", lang: "ja" }, kana.length > 3 ? `${kana[0]}–${kana[kana.length - 1]}` : kana.join("")),
       h("span", { class: "path-t" }, L.title),
       done ? berrySticker("path-badge") : res ? h("span", { class: "path-badge dot", "aria-hidden": "true" }) : null);
   }));
@@ -10202,12 +10226,16 @@ var swipe = (() => {
 })();
 lsLoad();
 ensurePet();
+document.getElementById("top-gear").addEventListener("click", () => settingsSheet());
 Recog.setLenient(!!S.lenient);
 render();
 // Приветственный экран при запуске: Моня выпрыгивает, приветствие по времени суток, затем экран растворяется
 (() => {
   const sp = document.getElementById("splash");
   if (!sp) return;
+  // Заставка — только при первом открытии за день, дальше приложение открывается сразу
+  const SPLASH_KEY = "hiragana-notebook-splash", dayKey = new Date().toDateString();
+  try { if (localStorage.getItem(SPLASH_KEY) === dayKey) { sp.remove(); return; } localStorage.setItem(SPLASH_KEY, dayKey); } catch (e) {}
   const hr = new Date().getHours();
   const [jp, rd, ru] = hr >= 5 && hr < 11 ? ["おはよう！", "охаё:", "доброе утро"] : hr >= 11 && hr < 18 ? ["こんにちは！", "коннитива", "добрый день"] : ["こんばんは！", "комбанва", "добрый вечер"];
   const mood = isNight() ? "sleepy" : "great";
