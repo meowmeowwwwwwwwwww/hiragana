@@ -710,6 +710,56 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .v-actions.three { grid-template-columns: 1fr 1.25fr 1fr; }
 .v-actions.three .btn { padding-left: 6px; padding-right: 6px; }
 .v-progress.thin { height: 5px; margin-top: 4px; display: block; }
+/* Вкладка «Слова»: подвкладки, «Сегодня», поиск, разделы тем */
+.v-pane-seg { display: grid; grid-template-columns: repeat(4, auto); justify-content: stretch; width: 100%; margin: 0 0 16px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 6px); z-index: 5; box-shadow: 0 3px 0 var(--line); }
+.v-pane-seg button { padding: 8px 6px; font-size: 14px; }
+.v-pane-note { margin: -4px 4px 12px; font-size: 13px; }
+.v-head .v-actions .btn { padding-left: 8px; padding-right: 8px; white-space: nowrap; }
+.v-progress.two { display: flex; }
+.v-progress.two span { border-radius: 0; }
+.v-progress.two span.known { border-radius: 99px 0 0 99px; }
+.v-progress.two span.learning { background: #FFD3E2; }
+.kana-chips.v-due-chips span { width: auto; height: auto; font-size: 16px; padding: 3px 10px; border-radius: 14px; border-width: 2px; box-shadow: 0 2px 0 var(--line); }
+.v-cont { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; width: 100%; padding: 6px 10px 6px 6px; border-radius: 20px; border: 2px dashed var(--primary-2); background: rgb(255 255 255 / .7); text-align: left; color: var(--ink); }
+.v-cont > span:nth-child(2) { display: grid; min-width: 0; }
+.v-cont b { font-size: 15px; }
+.v-cont .muted { font-size: 12px; }
+.v-cont-ico { width: 44px; height: 44px; }
+.v-cont-go { font-weight: 800; color: var(--primary-deep); padding-right: 4px; }
+.v-find { display: grid; gap: 6px; margin: -10px 0 22px; }
+.v-search-wrap { display: flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 999px; border: 3px solid #fff; background: rgb(255 255 255 / .9); box-shadow: 0 2px 0 var(--line); }
+.v-search-wrap svg { width: 20px; height: 20px; color: var(--muted); flex: none; }
+.v-search { flex: 1; min-width: 0; border: 0; background: transparent; padding: 11px 0; font: inherit; font-size: 16px; color: var(--ink); outline: none; -webkit-appearance: none; appearance: none; }
+.v-none { margin: 4px; }
+.v-secs { display: grid; gap: 10px; }
+.v-sec { border-radius: 24px; }
+.v-sec.open { background: rgb(255 255 255 / .45); padding-bottom: 8px; }
+.v-sec-head { display: grid; grid-template-columns: 52px 1fr auto 18px; align-items: center; gap: 12px; width: 100%; padding: 8px 12px 8px 8px; border-radius: 22px; border: 3px solid #fff; background: rgb(255 255 255 / .9); box-shadow: 0 3px 0 var(--line); text-align: left; color: var(--ink); }
+.v-sec-head:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.v-sec-sub { font-family: inherit !important; font-size: 12px; line-height: 1.3; }
+.v-chev { width: 10px; height: 10px; border-right: 3px solid var(--primary); border-bottom: 3px solid var(--primary); transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s; justify-self: center; }
+.v-sec.open .v-chev { transform: rotate(-135deg) translate(-2px, -2px); }
+.v-sec-body { display: grid; gap: 6px; padding: 8px 6px 0 14px; }
+.v-theme { grid-template-columns: 40px 1fr auto; padding: 6px 12px 6px 6px; gap: 10px; border-width: 2px; box-shadow: 0 2px 0 var(--line); border-radius: 18px; }
+.v-theme-ico { width: 40px; height: 40px; }
+.v-theme .v-cat-main b { font-size: 15px; }
+.v-theme .v-cat-n { font-size: 14px; }
+.v-theme-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 18px; }
+.v-tag { font-style: normal; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.v-tag.new { background: #FFF1C4; color: #A9781A; }
+.v-tag.due { background: #FFD3E2; color: var(--primary-deep); }
+.v-chip.is-new { opacity: .92; }
+.v-sheet-note { font-size: 13px; margin: 10px 2px 0; }
+.v-when { font-size: 14px; margin-top: -4px; }
+.v-ear { width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; background: linear-gradient(180deg, var(--primary-2), var(--primary)); color: #fff; display: grid; place-items: center; box-shadow: 0 3px 0 var(--line); flex: none; }
+.v-ear svg { width: 30px; height: 30px; }
+.v-recap .act-verdict { margin-bottom: 6px; }
+.bk-list { display: grid; gap: 10px; }
+.bk-row { grid-template-columns: 36px 1fr auto; }
+.bk-n { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-2); color: var(--primary-deep); font-weight: 800; }
+.bk-row .v-cat-main .muted { font-size: 13px; }
+.bk-open { display: grid; gap: 6px; }
+.bk-fold { justify-self: center; border: 0; background: transparent; color: var(--muted); font-weight: 800; font-size: 14px; padding: 4px 12px; }
 .v-cats { display: grid; gap: 8px; }
 .v-cat { display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 12px; width: 100%; padding: 8px 14px 8px 8px; border-radius: 22px; border: 3px solid #fff; background: rgb(255 255 255 / .88); box-shadow: 0 3px 0 var(--line); text-align: left; color: var(--ink); }
 .v-cat:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
@@ -903,6 +953,7 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .mt-btn { display: grid; justify-items: center; gap: 0; min-height: 52px; padding: 6px 4px; border-radius: 18px; border: 2px solid #fff; background: rgb(255 255 255 / .9); box-shadow: 0 2px 0 var(--line); color: var(--ink); }
 .mt-btn b { font-family: var(--kana); font-weight: 600; font-size: 18px; line-height: 1.25; word-break: break-all; color: var(--ink); }
 .mt-btn small { font-size: 11px; font-weight: 800; color: var(--ok); }
+.mt-btn.ru b { font-family: inherit; font-weight: 800; font-size: 15px; word-break: normal; }
 .mt-btn.sel { box-shadow: 0 0 0 3px var(--primary); background: #FFF0F5; }
 .mt-btn.ok { background: var(--ok-soft); border-color: var(--ok-soft); box-shadow: none; }
 .mt-btn.bad { background: var(--accent-soft); animation: g-jiggle .35s; }
@@ -3893,34 +3944,50 @@ const VOCAB_WORDS = [
   { w: "ちかく", cyr: "тикаку", lat: "chikaku", ru: "рядом, поблизости", mn: "*Чик* — и *каку*ю минуту уже рядом: «*тикаку*». ちかく に こうえん が あります." },
   { w: "やすみ", cyr: "ясуми", lat: "yasumi", ru: "выходной, каникулы, отдых", mn: "*Я*-*сум*ку бросила — выходной! «*ясуми*». やすみ に あそびに きて ください." }
 ];
-// Темы (раздел «Слова»): каждое слово — ровно в одной теме; новые слова добавляются в VOCAB_WORDS и сюда
+// Разделы и темы (вкладка «Слова»). Темы — только по смыслу (лексические поля), не по листку или азбуке. Каждое слово — ровно в одной теме;
+// новое слово добавляется в VOCAB_WORDS и в подходящую тему. sec — раздел из VOCAB_SECS. Прогресс слов не зависит от тем: тему можно менять свободно.
+const VOCAB_SECS = [
+  { id: "people", title: "Я и люди", jp: "ひと", icon: "かのじょ" },
+  { id: "world", title: "Страны и языки", jp: "せかい", icon: "にほん" },
+  { id: "food", title: "Еда и напитки", jp: "たべもの", icon: "ごはん" },
+  { id: "home", title: "Дом и вещи", jp: "いえ と もの", icon: "まど" },
+  { id: "life", title: "Мир вокруг", jp: "まち・しぜん・じかん", icon: "やま" },
+  { id: "nums", title: "Счёт", jp: "かず", icon: "みっつ" },
+  { id: "desc", title: "Действия, признаки, вопросы", jp: "どうし・けいようし", icon: "おいしい" }
+];
 const VOCAB_CATS = [
-  { id: "time", title: "Время", jp: "じかん", icon: "あさ", words: ["あさ", "ひる", "よる", "あき", "きょう", "じかん", "やすみ"] },
-  { id: "nature", title: "Природа и животные", jp: "しぜん と どうぶつ", icon: "やま", words: ["そら", "うみ", "やま", "いぬ", "ねこ", "ペット", "パンダ", "ゴリラ", "ハイビスカス", "エンゼルフィッシュ", "ジェット"] },
-  { id: "food", title: "Еда", jp: "たべもの", icon: "ごはん", words: ["たべもの", "ごはん", "あさごはん", "パン", "にく", "さかな", "たまご", "やさい", "くだもの", "そば", "てんぷら", "アスパラガス", "パイナップル", "ホットドッグ", "メニュー", "バナナ", "すし", "うどん", "ラーメン", "カレー", "ピザ", "ハンバーガー", "サンドイッチ", "りょうり", "にほんりょうり", "ひるごはん"] },
-  { id: "drinks", title: "Напитки", jp: "のみもの", icon: "おちゃ", words: ["のみもの", "みず", "おちゃ", "こうちゃ", "コーヒー", "ぎゅうにゅう", "ジュース", "コーラ", "みそしる", "ワイン", "ビール", "テキーラ"] },
-  { id: "eat", title: "Едим, пьём, любим", jp: "たべます・のみます", icon: "たべます", words: ["たべます", "のみます", "すき", "きらい", "いつも", "よく", "あまり"] },
-  { id: "eatout", title: "Где поесть", jp: "みせ", icon: "ラーメンや", words: ["みせ", "ラーメンや", "すしや", "うどんや", "そばや", "ピザや", "カレーや", "コーヒーショップ"] },
-  { id: "adj", title: "Какой? Вкусный, большой…", jp: "どんな", icon: "おいしい", words: ["おいしい", "まずい", "たかい", "やすい", "はやい", "おそい", "おおきい", "ちいさい", "あたらしい", "ふるい", "あかるい", "くらい", "ひろい", "せまい"] },
-  { id: "verbs", title: "Есть, быть, идти", jp: "あります・います", icon: "あります", words: ["あります", "います", "いきます"] },
-  { id: "things10", title: "Считаем вещи", jp: "ひとつ・ふたつ", icon: "みっつ", words: ["ひとつ", "ふたつ", "みっつ", "よっつ", "いつつ", "むっつ", "ななつ", "やっつ", "ここのつ", "とお"] },
-  { id: "home", title: "Дом", jp: "いえ", icon: "まど", words: ["いえ", "へや", "いっこだて", "アパート", "マンション", "まど", "いす", "つくえ", "とけい", "ベッド", "キッチン", "ラジオ", "テレビ", "ソファ", "テーブル", "エアコン", "シャワー", "トイレ"] },
-  { id: "things", title: "Вещи", jp: "もの", icon: "ノート", words: ["ペン", "ノート", "ほん", "おかね", "ざっし", "しゃしん", "マッチ", "ロボット", "クレジット", "プラスチック", "カメラ", "チェーン", "フロッピーディスク", "クオリティー"] },
-  { id: "clothes", title: "Одежда и мода", jp: "ふく", icon: "ジーンズ", words: ["ズボン", "ブラウス", "ジーンズ", "ネックレス", "シャツ", "ユニフォーム", "ファッション"] },
-  { id: "hobby", title: "Хобби, музыка и спорт", jp: "しゅみ", icon: "ピアノ", words: ["ピアノ", "ボクシング", "ヨット", "マンガ", "カラオケ", "パーティー", "デュエット", "モーツァルト"] },
-  { id: "town", title: "В городе", jp: "まち の なか", icon: "タクシー", words: ["ホテル", "タクシー", "レストラン", "デパート", "こうえん", "ちかく"] },
-  { id: "people", title: "Люди", jp: "ひと", icon: "かのじょ", words: ["わたし", "わたくし", "わたしたち", "あなた", "かれ", "かのじょ", "あのひと", "あのかた", "おとこのひと", "おんなのひと", "おとこのこ", "おんなのこ", "ともだち", "なまえ", "さん"] },
-  { id: "family", title: "Моя семья", jp: "わたし の かぞく", icon: "かぞく", words: ["かぞく", "ちち", "はは", "あに", "あね", "おとうと", "いもうと", "おっと", "つま", "こども"] },
-  { id: "family2", title: "Чужая семья (вежливо)", jp: "ほか の ひと の かぞく", icon: "おかあさん", words: ["おとうさん", "おかあさん", "おにいさん", "おねえさん", "おとうとさん", "いもうとさん", "ごしゅじん", "おくさん", "おこさん"] },
-  { id: "count", title: "Сколько людей и лет", jp: "にんずう と とし", icon: "さんにん", words: ["ひとり", "ふたり", "さんにん", "よにん", "ごにん", "ろくにん", "はたち"] },
-  { id: "questions", title: "Вопросительные слова", jp: "しつもん の ことば", icon: "だれ", words: ["だれ", "なに", "どこ", "いくつ", "なにご", "なんさい", "なんねんせい", "なんにん"] },
-  { id: "jobs", title: "Профессии", jp: "しごと", icon: "いしゃ", words: ["いしゃ", "きょうし", "しゅふ", "べんごし", "ぎんこういん", "かいしゃいん", "エンジニア", "こうむいん", "しごと"] },
-  { id: "uni", title: "Учёба", jp: "がっこう", icon: "りゅうがくせい", words: ["だいがく", "こうこう", "がくせい", "だいがくせい", "だいがくいんせい", "こうこうせい", "りゅうがくせい", "せんせい", "せんぱい", "こうはい", "せんこう", "れきし", "けいざい"] },
-  { id: "countries", title: "Страны", jp: "くに", icon: "にほん", words: ["くに", "にほん", "かんこく", "ちゅうごく", "アメリカ", "イギリス", "ロシア", "フランス", "ドイツ", "マレーシア", "オランダ", "エジプト", "オーストラリア", "スウェーデン", "インド", "アルゼンチン", "カナダ", "イタリア", "インドネシア", "スペイン", "タイ", "ハンガリー", "フィリピン", "ブラジル", "ベトナム", "メキシコ"] },
-  { id: "nations", title: "Национальности", jp: "〜じん", icon: "ロシアじん", words: ["にほんじん", "かんこくじん", "ちゅうごくじん", "アメリカじん", "イギリスじん", "ロシアじん", "マレーシアじん"] },
-  { id: "langs", title: "Языки", jp: "ことば", icon: "えいご", words: ["にほんご", "えいご", "ちゅうごくご", "かんこくご", "フランスご", "ドイツご", "スペインご", "アラビアご", "ロシアご"] },
-  { id: "japan", title: "Япония: города и места", jp: "にほん の まち", icon: "ふじさん", words: ["とうきょう", "おおさか", "ほっかいどう", "ひろしま", "おきなわ", "ふじさん"] },
-  { id: "talk", title: "В разговоре", jp: "かいわ の ことば", icon: "ええ", words: ["ええ", "そう", "すこし", "かわいい", "すごい"] }
+  { id: "pron", sec: "people", title: "Я, ты, он", jp: "わたし・あなた", icon: "わたし", words: ["わたし", "わたくし", "わたしたち", "あなた", "かれ", "かのじょ", "あのひと", "あのかた", "さん"] },
+  { id: "people", sec: "people", title: "Люди вокруг", jp: "ひと", icon: "ともだち", words: ["おとこのひと", "おんなのひと", "おとこのこ", "おんなのこ", "ともだち", "なまえ"] },
+  { id: "family", sec: "people", title: "Семья: о своей", jp: "わたし の かぞく", icon: "かぞく", words: ["かぞく", "ちち", "はは", "あに", "あね", "おとうと", "いもうと", "おっと", "つま", "こども"] },
+  { id: "family2", sec: "people", title: "Семья: о чужой (вежливо)", jp: "ほか の ひと の かぞく", icon: "おかあさん", words: ["おとうさん", "おかあさん", "おにいさん", "おねえさん", "おとうとさん", "いもうとさん", "ごしゅじん", "おくさん", "おこさん"] },
+  { id: "jobs", sec: "people", title: "Профессии", jp: "しごと", icon: "いしゃ", words: ["しごと", "いしゃ", "きょうし", "しゅふ", "べんごし", "ぎんこういん", "かいしゃいん", "エンジニア", "こうむいん"] },
+  { id: "uni", sec: "people", title: "Учёба", jp: "がっこう", icon: "りゅうがくせい", words: ["だいがく", "こうこう", "がくせい", "だいがくせい", "だいがくいんせい", "こうこうせい", "りゅうがくせい", "せんせい", "せんぱい", "こうはい", "せんこう", "れきし", "けいざい"] },
+  { id: "asia", sec: "world", title: "Страны Азии", jp: "アジア の くに", icon: "にほん", words: ["くに", "にほん", "かんこく", "ちゅうごく", "インド", "インドネシア", "マレーシア", "タイ", "フィリピン", "ベトナム"] },
+  { id: "europe", sec: "world", title: "Страны Европы", jp: "ヨーロッパ の くに", icon: "フランス", words: ["イギリス", "フランス", "ドイツ", "イタリア", "スペイン", "オランダ", "スウェーデン", "ハンガリー", "ロシア"] },
+  { id: "america", sec: "world", title: "Америка, Африка, Австралия", jp: "アメリカ など", icon: "アメリカ", words: ["アメリカ", "カナダ", "メキシコ", "ブラジル", "アルゼンチン", "エジプト", "オーストラリア"] },
+  { id: "nations", sec: "world", title: "Национальности", jp: "〜じん", icon: "ロシアじん", words: ["にほんじん", "かんこくじん", "ちゅうごくじん", "アメリカじん", "イギリスじん", "ロシアじん", "マレーシアじん"] },
+  { id: "langs", sec: "world", title: "Языки", jp: "〜ご", icon: "えいご", words: ["にほんご", "えいご", "ちゅうごくご", "かんこくご", "フランスご", "ドイツご", "スペインご", "アラビアご", "ロシアご"] },
+  { id: "japan", sec: "world", title: "Япония: города и места", jp: "にほん の まち", icon: "ふじさん", words: ["とうきょう", "おおさか", "ほっかいどう", "ひろしま", "おきなわ", "ふじさん"] },
+  { id: "food", sec: "food", title: "Продукты", jp: "たべもの", icon: "たまご", words: ["たべもの", "ごはん", "パン", "にく", "さかな", "たまご", "やさい", "くだもの", "バナナ", "パイナップル", "アスパラガス"] },
+  { id: "dishes", sec: "food", title: "Блюда, завтрак и обед", jp: "りょうり", icon: "すし", words: ["りょうり", "にほんりょうり", "あさごはん", "ひるごはん", "すし", "そば", "うどん", "ラーメン", "てんぷら", "カレー", "ピザ", "ハンバーガー", "サンドイッチ", "ホットドッグ"] },
+  { id: "drinks", sec: "food", title: "Напитки", jp: "のみもの", icon: "おちゃ", words: ["のみもの", "みず", "おちゃ", "こうちゃ", "コーヒー", "ぎゅうにゅう", "ジュース", "コーラ", "みそしる", "ワイン", "ビール", "テキーラ"] },
+  { id: "eatout", sec: "food", title: "Где поесть", jp: "みせ", icon: "ラーメンや", words: ["みせ", "レストラン", "メニュー", "ラーメンや", "すしや", "うどんや", "そばや", "ピザや", "カレーや", "コーヒーショップ"] },
+  { id: "home", sec: "home", title: "Дом и комнаты", jp: "いえ", icon: "いえ", words: ["いえ", "へや", "いっこだて", "アパート", "マンション", "まど", "キッチン", "シャワー", "トイレ"] },
+  { id: "furniture", sec: "home", title: "Мебель", jp: "かぐ", icon: "ソファ", words: ["いす", "つくえ", "テーブル", "ベッド", "ソファ", "とけい"] },
+  { id: "tech", sec: "home", title: "Техника", jp: "きかい", icon: "テレビ", words: ["テレビ", "ラジオ", "エアコン", "カメラ", "ロボット", "フロッピーディスク", "ジェット"] },
+  { id: "things", sec: "home", title: "Вещи", jp: "もの", icon: "ノート", words: ["ペン", "ノート", "ほん", "ざっし", "しゃしん", "おかね", "クレジット", "マッチ", "チェーン", "プラスチック", "クオリティー"] },
+  { id: "clothes", sec: "home", title: "Одежда и мода", jp: "ふく", icon: "ジーンズ", words: ["ズボン", "ブラウス", "ジーンズ", "シャツ", "ネックレス", "ユニフォーム", "ファッション"] },
+  { id: "town", sec: "life", title: "В городе", jp: "まち", icon: "タクシー", words: ["ホテル", "デパート", "こうえん", "タクシー", "ちかく"] },
+  { id: "hobby", sec: "life", title: "Хобби, музыка и спорт", jp: "しゅみ", icon: "ピアノ", words: ["マンガ", "カラオケ", "パーティー", "ピアノ", "デュエット", "モーツァルト", "ボクシング", "ヨット"] },
+  { id: "nature", sec: "life", title: "Природа и животные", jp: "しぜん と どうぶつ", icon: "やま", words: ["そら", "うみ", "やま", "ハイビスカス", "いぬ", "ねこ", "ペット", "パンダ", "ゴリラ", "エンゼルフィッシュ"] },
+  { id: "time", sec: "life", title: "Время", jp: "じかん", icon: "あさ", words: ["じかん", "あさ", "ひる", "よる", "きょう", "あき", "やすみ"] },
+  { id: "things10", sec: "nums", title: "Счёт вещей: ひとつ…とお", jp: "ひとつ・ふたつ", icon: "みっつ", words: ["ひとつ", "ふたつ", "みっつ", "よっつ", "いつつ", "むっつ", "ななつ", "やっつ", "ここのつ", "とお"] },
+  { id: "count", sec: "nums", title: "Счёт людей и возраст", jp: "にんずう と とし", icon: "さんにん", words: ["ひとり", "ふたり", "さんにん", "よにん", "ごにん", "ろくにん", "はたち"] },
+  { id: "verbs", sec: "desc", title: "Глаголы: ем, пью, есть, иду", jp: "どうし", icon: "たべます", words: ["たべます", "のみます", "あります", "います", "いきます"] },
+  { id: "adj", sec: "desc", title: "Какой? Пары прилагательных", jp: "どんな", icon: "おいしい", words: ["おいしい", "まずい", "たかい", "やすい", "はやい", "おそい", "おおきい", "ちいさい", "あたらしい", "ふるい", "あかるい", "くらい", "ひろい", "せまい"] },
+  { id: "feel", sec: "desc", title: "Нравится, мило, круто", jp: "きもち", icon: "すき", words: ["すき", "きらい", "かわいい", "すごい"] },
+  { id: "adv", sec: "desc", title: "Как часто и сколько", jp: "いつも・よく", icon: "いつも", words: ["いつも", "よく", "あまり", "すこし"] },
+  { id: "questions", sec: "desc", title: "Вопросы и ответы", jp: "しつもん と こたえ", icon: "だれ", words: ["だれ", "なに", "どこ", "いくつ", "なにご", "なんさい", "なんねんせい", "なんにん", "ええ", "そう"] }
 ];
 const VOCAB_SETS = VOCAB_CATS.map((c) => Object.assign({}, c, { words: c.words.map((w) => VOCAB_WORDS.find((x) => x.w === w)) }));
 const VOCAB_ALL = VOCAB_SETS.flatMap((x) => x.words);
@@ -4863,6 +4930,7 @@ function icon(name) {
     replay: "M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z",
     undo: "M12.5 8c-2.65 0-5.05 1-6.9 2.6L2 7v9h9l-3.62-3.62A7.95 7.95 0 0 1 12.5 10.5c3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z",
     erase: "M16.24 3.56l4.95 4.94c.78.79.78 2.05 0 2.84L12 20.53a4.01 4.01 0 0 1-5.66 0L2.81 17c-.78-.79-.78-2.05 0-2.84l10.6-10.6c.79-.78 2.05-.78 2.83 0M4.22 15.58l3.54 3.53c.78.79 2.04.79 2.83 0l3.53-3.53-4.95-4.95-4.95 4.95z",
+    search: "M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
     hint: "M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"
   };
   const s = sv("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
@@ -7071,31 +7139,58 @@ function startCrossword(fresh) {
   draw();
 }
 
-/* ===================== Слова к тесту (учебник) ===================== */
-// S.vocab: lv — уровень слова 0…5 (3 и выше — выучено), resume — место в «Учить», best/last — пробный тест
+/* ===================== Слова: своё расписание у каждого слова ===================== */
+// S.vocab.srs[w] = { b, due, n }: b — ступень 1…7, due — когда повторить, n — сколько раз ошибалась. Нет записи — слово новое.
+// Прогресс хранится по словам, а не по темам: новое слово в теме не заставляет проходить тему заново.
+// Выученным считается слово со ступени 3 (следующее повторение через неделю и дальше). tests[setId] — { best, last } теста темы.
+const V_INT = [0, 1, 3, 7, 14, 30, 60, 120]; // через сколько дней повторить слово на ступени b
+const V_PORTION = 5; // новых слов за одно занятие
+const V_DAILY = 20; // повторений за один заход
 function vState() {
-  if (!S.vocab) S.vocab = { lv: {} };
+  if (!S.vocab) S.vocab = {};
   const v = S.vocab;
-  if (!v.res) v.res = {};
   if (!v.tests) v.tests = {};
-  // перенос из первой версии: одно место и один тест — это набор стр. 24
-  if (v.resume !== undefined) { if (v.resume) v.res.p24 = v.resume; delete v.resume; }
-  if (v.best !== undefined || v.last !== undefined) { v.tests.p24 = { best: v.best || null, last: v.last || null }; delete v.best; delete v.last; }
-  // набор «стр. 24» разложен по темам: его незаконченное занятие уже не продолжить
-  if (v.res.p24) delete v.res.p24;
-  // темы разложены по смыслу заново: незаконченные занятия по старым темам не продолжить, тесты бывших тем катаканы не нужны
-  if ((v.cats || 0) < 2) { v.res = {}; ["kdaku", "ktsu", "short"].forEach((id) => delete v.tests[id]); v.cats = 2; }
-  // урок «なにが すきですか»: напитки ушли из «Еды» в свою тему — незаконченное занятие по «Еде» не продолжить
-  if (v.cats < 3) { delete v.res.food; v.cats = 3; }
-  // уроки 6–7: в «Еду», «Дом», «Время» и другие темы добавились слова — незаконченные занятия по ним не продолжить
-  if (v.cats < 4) { ["time", "nature", "food", "eat", "home", "things", "town", "people", "questions"].forEach((id) => delete v.res[id]); v.cats = 4; }
+  const migrate = !v.srs;
+  if (migrate) {
+    // перенос со старых уровней 0…5: выученное заново не учится, а его повторения разнесены по ближайшим дням,
+    // чтобы не навалились в один день. Слово, которое только встретилось (уровень 0), учится как новое. lv остаётся как копия.
+    v.srs = {};
+    const today = startOfDay();
+    for (const [w, lv] of Object.entries(v.lv || {})) {
+      if (!lv) continue;
+      const b = lv >= 5 ? 4 : lv >= 3 ? 3 : lv >= 2 ? 2 : 1;
+      v.srs[w] = { b, due: today + rndInt(b >= 3 ? 1 : 0, V_INT[b]) * DAY, n: 0 };
+    }
+  }
+  // места в занятиях по темам больше не нужны (новые слова учатся порциями), тесты бывших тем — тоже
+  ["res", "resume", "best", "last", "cats"].forEach((k) => delete v[k]);
+  for (const id of Object.keys(v.tests)) if (!VOCAB_SETS.some((st) => st.id === id)) delete v.tests[id];
   if (S.kw) delete S.kw; // бывшие игры с листков катаканы
   if (S.kanji) delete S.kanji; // кандзи переехали на главную: уровни теперь в S.cards, уроки — S.jlessons
+  if (migrate) lsWrite(); // перенос сразу сохраняем, чтобы даты повторений не менялись при каждом запуске
   return v;
 }
-const vLevel = (w) => vState().lv[w] || 0;
-function vGrade(w, ok) { const v = vState(); v.lv[w] = Math.max(0, Math.min(5, (v.lv[w] || 0) + (ok ? 1 : -1))); }
+const vCard = (w) => vState().srs[w] || null;
+const vIsNew = (w) => !vCard(w);
+const vLevel = (w) => (vCard(w) ? vCard(w).b : 0);
 const vKnownN = (words = VOCAB_ALL) => words.filter((x) => vLevel(x.w) >= 3).length;
+const vStartedN = (words = VOCAB_ALL) => words.filter((x) => vCard(x.w)).length;
+const vNewOf = (words = VOCAB_ALL) => words.filter((x) => vIsNew(x.w));
+const vDue = (words = VOCAB_ALL) => { const now = Date.now(); return words.filter((x) => { const c = vCard(x.w); return c && c.due <= now; }).sort((a, b) => vCard(a.w).due - vCard(b.w).due); };
+const vNextDue = (words = VOCAB_ALL) => words.reduce((m, x) => { const c = vCard(x.w); return c && c.due > Date.now() ? Math.min(m, c.due) : m; }, Infinity);
+// самые слабые из начатых: ниже ступень, больше ошибок
+const vWeakest = (words, n) => shuffle(words.filter((x) => vCard(x.w))).sort((a, b) => vLevel(a.w) - vLevel(b.w) || (vCard(b.w).n || 0) - (vCard(a.w).n || 0)).slice(0, n);
+// слово выучено на занятии «Новые слова» — первое повторение завтра
+function vStart(w, ok) { const v = vState(); if (!v.srs[w]) v.srs[w] = { b: 1, due: startOfDay() + DAY, n: ok ? 0 : 1 }; }
+// повторение по расписанию: верно — ступенью выше; с подсказкой — ступень та же; ошибка — на две ступени ниже и завтра
+function vSchedule(w, res) {
+  const c = vCard(w); if (!c) return;
+  if (res === "ok") c.b = Math.min(V_INT.length - 1, c.b + 1);
+  else if (res === "fail") { c.b = Math.max(1, c.b - 2); c.n = (c.n || 0) + 1; }
+  c.due = startOfDay() + (res === "fail" ? 1 : V_INT[c.b]) * DAY;
+}
+// вне расписания (тренировка, тест, карточки): ошибка возвращает слово пораньше, верный ответ расписание не двигает
+function vLapse(w) { const c = vCard(w); if (!c) return; c.b = Math.max(1, c.b - 1); c.due = Math.min(c.due, startOfDay() + DAY); c.n = (c.n || 0) + 1; }
 const vByW = (w) => VOCAB_ALL.find((x) => x.w === w);
 const vReveal = (x) => h("span", {}, h("b", { lang: "ja" }, kanaText(x.w)), ` «${x.cyr}» — ${x.ru}`);
 const vPicCard = (x, withRu = true) => h("div", { class: "v-card" }, wordIcon(x.w, "v-pic"), withRu ? h("div", { class: "v-ru" }, x.ru) : null);
@@ -7106,15 +7201,22 @@ function vMnemo(x) {
 }
 const vWordCls = (w) => ([...w].length > 6 ? " long xlong" : [...w].length > 4 ? " long" : "");
 const vTrapNote = (x) => x.trap ? h("div", { class: "v-trap" }, h("b", { lang: "ja" }, "きを つけて！"), " ", x.trap) : null;
-// --- задания: каждое получает слово и onDone(ok) ---
-function vTaskPicToKana(x, onDone, pool = VOCAB_ALL) {
-  const others = shuffle(pool.filter((y) => y.w !== x.w)).slice(0, 1).map((y) => y.w);
-  const wrong = vSpellings(x.w, 3 - others.length).concat(others).slice(0, 3);
-  return choiceTask({ label: "Как это по-японски?", card: vPicCard(x), kind: "ja", say: x.w, hideSay: true,
-    options: shuffle([x.w].concat(wrong)), answer: x.w, reveal: vReveal(x), onDone: ({ ok }) => onDone(ok) });
+// Карточка слова после письма: при ошибке — как пишется и ловушка
+function vRecap(x, ok, next) {
+  const btn = h("button", { class: "btn primary", type: "button", onclick: next }, "Дальше");
+  requestAnimationFrame(() => btn.focus({ preventScroll: true }));
+  return h("div", { class: "task v-recap" + (ok ? " ok" : "") },
+    h("div", { class: "act-verdict " + (ok ? "ok" : "bad") }, mascot(ok ? "happy" : "sad"),
+      h("div", {}, h("div", { class: "verdict-title" }, jpTitle(ok ? "good" : "oops"), ok ? "Верно" : "Запомни, как пишется"))),
+    h("div", { class: "meet v-meet" }, wordIcon(x.w, "v-pic-mid"),
+      h("div", { class: "v-word" + vWordCls(x.w), lang: "ja" }, kanaText(x.w)),
+      h("div", { class: "facts" }, h("span", {}, `${x.cyr} · ${x.lat}`), sayBtn(x.w)),
+      h("div", { class: "v-meaning" }, x.ru), ok ? null : vTrapNote(x)),
+    h("div", { class: "row", style: "justify-content:center" }, btn));
 }
+// --- задания: каждое получает слово и onDone(ok) ---
 function vTaskKanaToRu(x, onDone, pool = VOCAB_ALL) {
-  const others = shuffle(pool.filter((y) => y.w !== x.w).concat(shuffle(VOCAB_ALL.filter((y) => y.w !== x.w && !pool.includes(y))))).slice(0, 3).map((y) => y.ru);
+  const others = shuffle(pool.filter((y) => y.w !== x.w).concat(shuffle(VOCAB_ALL.filter((y) => y.w !== x.w && !pool.includes(y))))).filter((y) => y.ru !== x.ru).slice(0, 3).map((y) => y.ru);
   return choiceTask({ label: "Что это значит?", show: x.w, showJa: true, kind: "txt", say: x.w,
     options: shuffle([x.ru].concat(others)), answer: x.ru, reveal: vReveal(x), onDone: ({ ok }) => onDone(ok) });
 }
@@ -7125,17 +7227,13 @@ function vTaskListen(x, onDone, pool = VOCAB_ALL) {
   const mute = h("button", { class: "btn quiet v-mute", type: "button", onclick: () => {
     S.quietUntil = Date.now() + 60 * 60 * 1000; save();
     try { speechSynthesis.cancel(); } catch (e) {}
-    task.replaceWith(vTaskPicToKana(x, onDone, pool));
+    task.replaceWith(vTaskKanaToRu(x, onDone, pool));
   } }, "Не могу слушать");
   setTimeout(() => { if (task.isConnected) say(x.w); }, 300);
   const task = choiceTask({ label: "Послушай и выбери слово", card: h("div", { class: "choice-card v-listen-card" }, play, mute), kind: "ja", say: x.w, hideSay: true,
     options: shuffle([x.w].concat(others)), answer: x.w, reveal: vReveal(x), onDone: ({ ok }) => onDone(ok) });
   task.querySelectorAll(".choice-btn").forEach((b) => b.addEventListener("click", () => { mute.hidden = true; }));
   return task;
-}
-function vTaskSpell(x, onDone) {
-  return choiceTask({ label: "Как пишется правильно?", card: vPicCard(x), kind: "ja", say: x.w, hideSay: true,
-    options: shuffle([x.w].concat(vSpellings(x.w, 3))), answer: x.w, reveal: h("span", {}, vReveal(x), x.trap ? h("div", { class: "muted" }, x.trap) : null), onDone: ({ ok }) => onDone(ok) });
 }
 // Собрать слово из слогов, как во втором упражнении учебника
 function vTaskBuild(x, onDone) {
@@ -7166,194 +7264,174 @@ function vTaskBuild(x, onDone) {
   draw();
   return h("div", { class: "task" }, h("div", { class: "task-head" }, h("div", { class: "task-label" }, "Собери слово из слогов")), vPicCard(x), slots, pool, fb);
 }
-// Написать слово рукой по знаку
-function vTaskWrite(x, sh, onDone) {
-  const chars = [...x.w];
-  let ci = 0, allOk = true;
+// Написать слово рукой, знак за знаком. o.listen — диктант: слово звучит, значение спрятано.
+// onDone(ok, { hinted }): ok — все знаки с первой попытки; hinted — подсматривала звучание или значение.
+// После слова — карточка с ответом: всегда при ошибке и в диктанте, иначе — если o.recap.
+function vTaskWrite(x, sh, onDone, o = {}) {
+  const chars = [...x.w], listen = !!o.listen && canListen();
+  let ci = 0, allOk = true, hinted = false;
+  if (listen) setTimeout(() => say(x.w), 250);
   function one() {
     const c = chars[ci], small = isSmall(c);
     const slots = h("div", { class: "slots", "aria-label": "Слово" }, chars.map((y, j) => h("span", { class: "slot" + (j < ci ? "" : " empty") + (j === ci ? " cur" : "") + (isSmall(y) ? " small" : ""), lang: "ja" }, y)));
-    const tip = h("button", { class: "hint-chip as-btn", type: "button", onclick: () => { tip.textContent = `«${x.cyr}»`; tip.disabled = true; } }, "как звучит?");
-    const head = h("div", { class: "v-write-head" }, wordIcon(x.w, "v-pic-s"), h("div", {}, h("div", { class: "task-label" }, isKata(x.w) ? (/[\u3041-\u3096]/.test(x.w) ? "Напиши слово катаканой и хираганой" : "Напиши слово катаканой") : "Напиши слово хираганой"), h("div", { class: "v-ru" }, x.ru), h("div", { class: "task-sub" }, tip, sayBtn(x.w))));
+    const tip = listen
+      ? h("button", { class: "hint-chip as-btn", type: "button", onclick: () => { hinted = true; tip.textContent = x.ru; tip.disabled = true; } }, "что это значит?")
+      : h("button", { class: "hint-chip as-btn", type: "button", onclick: () => { hinted = true; tip.textContent = `«${x.cyr}»`; tip.disabled = true; } }, "как звучит?");
+    const script = isKata(x.w) ? (/[\u3041-\u3096]/.test(x.w) ? "катаканой и хираганой" : "катаканой") : "хираганой";
+    const head = listen
+      ? h("div", { class: "v-write-head" }, h("button", { class: "v-ear", type: "button", "aria-label": "Послушать ещё", onclick: () => say(x.w) }, icon("speaker")),
+        h("div", {}, h("div", { class: "task-label" }, "Диктант: послушай и напиши " + script), h("div", { class: "task-sub" }, tip)))
+      : h("div", { class: "v-write-head" }, wordIcon(x.w, "v-pic-s"), h("div", {}, h("div", { class: "task-label" }, "Напиши слово " + script), h("div", { class: "v-ru" }, x.ru), h("div", { class: "task-sub" }, tip, sayBtn(x.w))));
     const task = writeTask({ reward: true, k: c, mode: "memory", allowForgot: true, compact: true,
       label: small ? `Знак ${ci + 1} из ${chars.length} — маленький, внизу клетки` : `Знак ${ci + 1} из ${chars.length}`,
       nextLabel: ci + 1 < chars.length ? "Следующий знак" : "Готово",
-      onDone: (r) => { if (!r.firstOk) allOk = false; ci++; if (ci < chars.length) one(); else onDone(allOk); } });
+      onDone: (r) => { if (!r.firstOk) allOk = false; ci++; if (ci < chars.length) one(); else end(); } });
     sh.set(h("div", { class: "task word-task" }, head, slots, task));
+  }
+  function end() {
+    if (allOk && !listen && !o.recap) return onDone(true, { hinted });
+    say(x.w);
+    sh.set(vRecap(x, allOk, () => onDone(allOk, { hinted })));
   }
   one();
 }
 
+// Занятия со словами:
+//   learn — новые слова порцией до 5 (only — свои слова): знакомство, пары «слово — значение», письмо; слово уходит в повторение
+//   due — повторение по расписанию: письмо по значению или диктант; ошибка — слово вернётся в конце занятия и завтра
+//   practice — тренировка письмом вне расписания: only или самые слабые слова темы
+//   test — тест темы: каждое слово по разу
 function startVocab(mode, only, setId = "all") {
-  const SET = vSet(setId), WORDS = SET.words;
-  const GROUPS = []; for (let g = 0; g < WORDS.length; g += 5) GROUPS.push(WORDS.slice(g, g + 5));
-  const v = vState();
-  const titles = { learn: SET.title, review: "Повторение", write: "Письмо", test: "Тест" };
+  const SET = vSet(setId), v = vState();
+  const words = only && only.length ? only.map(vByW).filter(Boolean)
+    : mode === "learn" ? vNewOf(SET.words).slice(0, V_PORTION)
+    : mode === "due" ? vDue(SET.words).slice(0, V_DAILY)
+    : mode === "practice" ? vWeakest(SET.words, 10)
+    : shuffle(SET.words.slice());
+  if (!words.length) return;
+  const titles = { learn: "Новые слова", due: "Повторение", practice: "Тренировка письмом", test: "Тест" };
   const sh = openShell(titles[mode]);
-  const phases = [];
-  if (mode === "learn") {
-    phases.push({ t: "intro" });
-    GROUPS.forEach((_, g) => phases.push({ t: "meet", g }, { t: "quiz", g }, { t: "build", g }, { t: "write", g }));
-    if (WORDS.some((x) => x.trap)) phases.push({ t: "traps" });
-    if (GROUPS.length > 1) phases.push({ t: "mix" });
-    phases.push({ t: "finish" });
-  } else if (mode === "review") phases.push({ t: "review" }, { t: "finish" });
-  else if (mode === "write") phases.push({ t: "writeAll" }, { t: "finish" });
-  else phases.push({ t: "test" }, { t: "testEnd" });
-  const stats = { ok: 0, tot: 0 };
-  let pi = -1, sub = null;
-  const saved = mode === "learn" ? v.res[SET.id] : null;
-  const keep = (state) => { if (mode !== "learn" || phases[pi].t === "intro" || phases[pi].t === "finish") return; v.res[SET.id] = { pi, sub: state || null, stats: Object.assign({}, stats), at: Date.now() }; save(); };
-  const next = () => { pi++; sh.progress(pi / (phases.length - 1)); keep(); run(phases[pi]); };
-  const takeSub = () => { const x = sub; sub = null; return x; };
-  const count = (ok, w) => { stats.tot++; if (ok) stats.ok++; if (w) vGrade(w, ok); save(); };
-  const gname = (g) => (GROUPS.length > 1 ? `${g * 5 + 1}–${g * 5 + GROUPS[g].length}` : SET.title.toLowerCase());
-  function run(ph) {
-    sh.count("");
-    ({ intro, meet, quiz, build, write, traps, mix, review, writeAll, test, finish, testEnd })[ph.t](ph.g);
-  }
-  // очередь заданий: ошибка — задание вернётся через пару шагов
-  function queueRun(stage, st, makeQueue, serveOne, again = true) {
-    let queue, total, doneN;
-    if (st && st.queue) ({ queue, total, doneN } = st); else { queue = makeQueue(); total = queue.length; doneN = 0; }
-    const serve = () => {
-      sh.stage(stage); sh.count(`${doneN} / ${total}`);
-      if (!queue.length) return next();
-      keep({ queue, total, doneN });
-      const it = queue.shift();
-      serveOne(it, (ok) => {
-        count(ok, it.w);
-        if (ok || !again) doneN++; else queue.splice(Math.min(queue.length, 2 + Math.floor(Math.random() * 2)), 0, it);
-        serve();
+  const stats = { ok: 0, tot: 0 }, misses = [];
+  const setName = SET.id === "all" ? "" : `«${SET.title}»`;
+  // шаги занятия: progress — доля пройденного
+  let stepsDone = 0, stepsTotal = 1;
+  const tick = () => { stepsDone++; sh.progress(Math.min(1, stepsDone / stepsTotal)); };
+  // очередь заданий; ошибка — слово вернётся в конце (один раз, уже без оценки)
+  function queue(stage, items, serve, after, retry = true) {
+    const q = items.slice(), again = new Set();
+    stepsTotal += q.length;
+    const go = () => {
+      sh.stage(stage); sh.count(`${Math.max(0, items.length - q.filter((it) => !it.re).length)} / ${items.length}`);
+      if (!q.length) return after();
+      const it = q.shift();
+      serve(it, (ok, info = {}) => {
+        if (!it.re) { tick(); stats.tot++; if (ok) stats.ok++; else misses.push(it.w); if (it.grade) it.grade(ok, info); save(); }
+        if (!ok && retry && !it.re && !again.has(it.w)) { again.add(it.w); q.push(Object.assign({}, it, { re: true, k: "wr" })); }
+        go();
       });
     };
-    serve();
+    go();
   }
   const taskOf = (it, done, pool) => {
     const x = vByW(it.w);
-    if (it.k === "pk") return sh.set(vTaskPicToKana(x, done, pool));
     if (it.k === "kr") return sh.set(vTaskKanaToRu(x, done, pool));
-    if (it.k === "ls") return canListen() ? sh.set(vTaskListen(x, done, pool)) : sh.set(vTaskPicToKana(x, done, pool));
-    if (it.k === "sp") return sh.set(vTaskSpell(x, done));
+    if (it.k === "ls") return canListen() ? sh.set(vTaskListen(x, done, pool)) : sh.set(vTaskKanaToRu(x, done, pool));
     if (it.k === "bd") return sh.set(vTaskBuild(x, done));
-    if (it.k === "wr") return vTaskWrite(x, sh, done);
+    if (it.k === "dc") return vTaskWrite(x, sh, done, { listen: true });
+    return vTaskWrite(x, sh, done, { recap: it.re });
   };
-  function intro() {
-    sh.stage("начало");
-    const parts = [h("div", { class: "eyebrow", lang: "ja" }, SET.jp), h("h2", {}, `${SET.title}: ${WORDS.length} ${plural(WORDS.length, "слово", "слова", "слов")}`),
-      h("div", { class: "v-strip" }, WORDS.map((x) => h("span", { class: vLevel(x.w) >= 3 ? "ok" : "" }, wordIcon(x.w)))),
-      h("p", {}, (GROUPS.length > 1 ? "Учим по пять слов. " : "") + "С каждым словом: картинка, звук и подсказка, как запомнить. Потом узнаёшь его среди других, собираешь из слогов, как во втором упражнении учебника, и пишешь рукой."),
-      WORDS.some((x) => x.trap) ? h("p", {}, `Потом — ловушки «きを つけましょう!»: ${WORDS.filter((x) => x.trap).map((x) => x.w).join(", ")}.`) : null,
-      GROUPS.length > 1 ? h("p", {}, "В конце — все слова темы вперемешку.") : null,
-      h("p", { class: "muted" }, "Можно выйти в любой момент: продолжишь с того же места.")];
-    const go = h("button", { class: "btn primary", type: "button", onclick: next }, "Начать");
-    if (saved && saved.pi > 0 && saved.pi < phases.length - 1) {
-      go.textContent = "Начать сначала"; go.className = "btn";
-      const resume = () => { Object.assign(stats, saved.stats || {}); pi = Math.min(saved.pi, phases.length - 2); sub = saved.sub; sh.progress(pi / (phases.length - 1)); run(phases[pi]); };
-      parts.unshift(h("div", { class: "resume-note" }, "Ты остановилась посреди занятия. Продолжим с того же места?"));
-      return sh.set(h("div", { class: "task explain" }, parts, h("div", { class: "row" }, h("button", { class: "btn primary", type: "button", onclick: resume }, "Продолжить"), go)));
-    }
-    sh.set(h("div", { class: "task explain" }, parts, h("div", { class: "row" }, go)));
-  }
-  function meet(g) {
-    const st = takeSub(), list = GROUPS[g];
-    let i = st ? st.i || 0 : 0;
-    function show() {
-      sh.stage(`знакомство · ${gname(g)}`); sh.count(`${i} / ${list.length}`);
-      if (i >= list.length) return next();
-      keep({ i });
-      const x = list[i];
-      say(x.w); vState().lv[x.w] = vState().lv[x.w] || 0; save();
+
+  // --- новые слова ---
+  function learn() {
+    stepsTotal = words.length + (words.length > 1 ? 1 : 0);
+    let i = 0;
+    const meet = () => {
+      sh.stage("знакомство"); sh.count(`${i + 1} / ${words.length}`);
+      const x = words[i];
+      say(x.w);
       sh.set(h("div", { class: "task" },
-        h("div", { class: "v-known" }, list.map((y, j) => h("span", { class: j < i ? "seen" : j === i ? "cur" : "" }, wordIcon(y.w), j < i ? h("span", { lang: "ja" }, y.w) : null))),
+        h("div", { class: "v-known" }, words.map((y, j) => h("span", { class: j < i ? "seen" : j === i ? "cur" : "" }, wordIcon(y.w), j < i ? h("span", { lang: "ja" }, y.w) : null))),
         h("div", { class: "meet v-meet" },
           wordIcon(x.w, "v-pic-big"),
           h("div", { class: "v-word" + vWordCls(x.w), lang: "ja" }, kanaText(x.w)),
           h("div", { class: "facts" }, h("span", {}, `${x.cyr} · ${x.lat}`), sayBtn(x.w)),
           h("div", { class: "v-meaning" }, x.ru),
           vMnemo(x), vTrapNote(x)),
-        h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: () => { i++; show(); } }, i + 1 < list.length ? "Следующее слово" : "Проверим себя"))));
-    }
-    show();
+        h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: () => { tick(); i++; i < words.length ? meet() : pairs(); } }, i + 1 < words.length ? "Следующее слово" : "Проверим себя"))));
+    };
+    // пары «слово — значение»: один экран на всю порцию, чтобы связать форму и смысл перед письмом
+    const pairs = () => {
+      if (words.length < 2) return write();
+      sh.stage("пары"); sh.count("");
+      const t = matchTask(shuffle(words).map((x) => [x.w, x.cyr, x.ru, ""]), () => { tick(); write(); }, "Соедини слово и значение: нажми слово слева, потом его перевод справа");
+      t.querySelectorAll(".mt-col")[1].querySelectorAll(".mt-btn").forEach((b) => { b.removeAttribute("lang"); b.classList.add("ru"); });
+      sh.set(t);
+    };
+    // письмо по значению, вперемешку; слово уходит в повторение (первое — завтра)
+    const write = () => queue("пишем", shuffle(words.map((x) => ({ w: x.w, k: "wr", grade: (ok) => vStart(x.w, ok) }))), (it, done) => taskOf(it, done), finish);
+    meet();
   }
-  function quiz(g) {
-    const list = GROUPS[g];
-    queueRun(`узнаём ${gname(g)}`, takeSub(), () => {
-      const q = shuffle(list.flatMap((x) => [{ w: x.w, k: "pk" }, { w: x.w, k: "kr" }]));
-      for (let j = 1; j < q.length; j++) if (q[j].w === q[j - 1].w) { const z = (j + 2) % q.length; [q[j], q[z]] = [q[z], q[j]]; }
-      return q;
-    }, (it, done) => taskOf(it, done, list));
+  // --- повторение по расписанию ---
+  function due() {
+    const items = words.map((x) => ({ w: x.w, k: canListen() && vLevel(x.w) >= 2 && Math.random() < 0.3 ? "dc" : "wr",
+      grade: (ok, info) => vSchedule(x.w, ok ? (info.hinted ? "hard" : "ok") : "fail") }));
+    queue(setName ? `по расписанию · ${setName}` : "по расписанию", shuffle(items), (it, done) => taskOf(it, done), finish);
   }
-  function build(g) { queueRun(`собираем ${gname(g)}`, takeSub(), () => shuffle(GROUPS[g].map((x) => ({ w: x.w, k: "bd" }))), (it, done) => taskOf(it, done), false); }
-  function write(g) { queueRun(`пишем ${gname(g)}`, takeSub(), () => shuffle(GROUPS[g].map((x) => ({ w: x.w, k: "wr" }))), (it, done) => taskOf(it, done), false); }
-  function traps() {
-    const st = takeSub();
-    const go = () => queueRun("ловушки", { queue: null }, () => shuffle(WORDS.filter((x) => x.trap).map((x) => x.w).concat(shuffle(WORDS.filter((x) => !x.trap)).slice(0, 2).map((x) => x.w)).map((w) => ({ w, k: "sp" }))), (it, done) => taskOf(it, done));
-    if (st && st.queue) return queueRun("ловушки", st, null, (it, done) => taskOf(it, done));
-    sh.stage("ловушки"); sh.count("");
-    const row = (w, text) => h("div", { class: "v-rule" }, wordIcon(w, "v-pic-s"), h("div", {}, h("b", { lang: "ja" }, kanaText(w)), h("p", {}, text)));
-    sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow", lang: "ja" }, "きを つけましょう！"), h("h2", {}, "Ловушки"),
-      WORDS.filter((x) => x.trap).map((x) => row(x.w, x.trap)),
-      h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: go }, "Проверить себя"))));
+  // --- тренировка письмом вне расписания ---
+  function practice() {
+    queue("тренировка", words.map((x) => ({ w: x.w, k: "wr", grade: (ok) => { if (!ok) vLapse(x.w); } })), (it, done) => taskOf(it, done), finish);
   }
-  function mix() {
-    queueRun(`все ${WORDS.length} слов`, takeSub(), () => shuffle(WORDS.map((x) => ({ w: x.w, k: pick1(canListen() ? ["pk", "kr", "bd", "ls"] : ["pk", "kr", "bd"]) }))), (it, done) => taskOf(it, done));
-  }
-  function review() {
-    // все слова темы; письмо — у самых слабых (примерно каждое пятое слово)
-    const words = only && only.length ? only.map(vByW) : shuffle(WORDS.slice()).sort((a, b) => vLevel(a.w) - vLevel(b.w));
-    const nWrite = Math.max(1, Math.round(words.length / 5));
-    const kinds = canListen() ? ["pk", "kr", "bd", "ls"] : ["pk", "kr", "bd"];
-    queueRun(only && only.length ? "повторение" : `${SET.title.toLowerCase()} · все слова`, null, () => shuffle(words.map((x, j) => ({ w: x.w, k: j < nWrite ? "wr" : x.trap && Math.random() < 0.5 ? "sp" : pick1(kinds) }))), (it, done) => taskOf(it, done));
-  }
-  function writeAll() {
-    // все слова темы только письмом, сначала самые слабые
-    const words = only && only.length ? only.map(vByW) : shuffle(WORDS.slice()).sort((a, b) => vLevel(a.w) - vLevel(b.w));
-    queueRun(only && only.length ? "повторение" : SET.title.toLowerCase(), null, () => words.map((x) => ({ w: x.w, k: "wr" })), (it, done) => taskOf(it, done), false);
-  }
-  const misses = [];
+  // --- тест темы: каждое слово по разу; ошибка в начатом слове возвращает его пораньше ---
   function test() {
-    // как на тесте: каждое слово по одному разу, без повторов
-    const order = shuffle(WORDS.slice());
-    const pattern = shuffle(["kr", "kr", "pk", "pk", "bd", "wr"].concat(canListen() ? ["ls"] : []));
-    const tr = order.filter((x) => x.trap), rest = order.filter((x) => !x.trap), q = [];
-    // ловушки — всегда на правописание или сборку
-    tr.forEach((x, j) => q.push({ w: x.w, k: j % 2 ? "bd" : "sp" }));
-    rest.forEach((x, j) => q.push({ w: x.w, k: pattern[j % pattern.length] }));
-    queueRun(`${WORDS.length} вопросов`, null, () => shuffle(q), (it, done) => taskOf(it, (ok) => { if (!ok) misses.push(it.w); done(ok); }), false);
+    const pattern = shuffle(["wr", "wr", "wr", "kr", "bd"].concat(canListen() ? ["ls", "dc"] : ["kr"]));
+    const items = words.map((x, j) => ({ w: x.w, k: x.trap ? pick1(["wr", "bd"]) : pattern[j % pattern.length], grade: (ok) => { if (!ok) vLapse(x.w); } }));
+    queue(`${words.length} вопросов`, items, (it, done) => taskOf(it, done, SET.words), testEnd, false);
   }
+  const missList = () => h("div", { class: "cw-words" }, [...new Set(misses)].map((w) => { const x = vByW(w); return h("span", {}, wordIcon(w, "cw-chip-ico"), " ", h("b", { lang: "ja" }, kanaText(w)), " ", x.ru); }));
   function testEnd() {
-    sh.stage("итог"); sh.count("");
+    sh.stage("итог"); sh.count(""); sh.progress(1);
     const score = stats.ok, tot = stats.tot;
     const T = v.tests[SET.id] || (v.tests[SET.id] = { best: null, last: null });
     T.last = { score, tot, at: Date.now() };
     if (!T.best || score > T.best.score) T.best = { score, tot, at: Date.now() };
     save();
-    const great = score >= tot - 2;
+    const great = score >= tot - 1;
     sh.set(h("div", { class: "summary" },
       h("div", { class: "say-row" }, mascot(great ? "happy" : "normal", great), bubble(great ? "congrats" : "cheer", great ? "Ты готова к тесту!" : "Ещё немного — и всё получится")),
       h("h2", {}, `${score} из ${tot}`),
-      misses.length ? h("div", {}, h("p", { class: "muted" }, "Ошибки — их стоит повторить:"),
-        h("div", { class: "cw-words" }, misses.map((w) => { const x = vByW(w); return h("span", {}, wordIcon(w, "cw-chip-ico"), " ", h("b", { lang: "ja" }, kanaText(w)), " ", x.ru); }))) : h("p", {}, "Без единой ошибки!"),
+      misses.length ? h("div", {}, h("p", { class: "muted" }, "Ошибки — они вернутся на повторение пораньше:"), missList()) : h("p", {}, "Без единой ошибки!"),
       h("div", { class: "row", style: "justify-content:center" },
-        misses.length ? h("button", { class: "btn primary", type: "button", onclick: () => { closeShell(); startVocab("review", misses.slice(), SET.id); } }, "Повторить ошибки") : null,
+        misses.length ? h("button", { class: "btn primary", type: "button", onclick: () => { const m = [...new Set(misses)]; closeShell(); startVocab("practice", m, SET.id); } }, "Написать ошибки") : null,
         h("button", { class: misses.length ? "btn" : "btn primary", type: "button", onclick: () => closeShell() }, "Готово"))));
     if (great) petalBurst(document.querySelector(".summary"));
   }
   function finish() {
-    sh.stage("готово"); sh.count("");
-    if (mode === "learn") { delete v.res[SET.id]; award(10); }
+    sh.stage("готово"); sh.count(""); sh.progress(1);
+    if (mode === "learn") award(3);
+    if (mode === "due") { award(Math.min(5, 1 + Math.floor(stats.tot / 5))); if (S.pet.kpDay !== dayKey()) { S.pet.kpDay = dayKey(); awardKp(1, "за повторение слов", 1100); } }
     save();
-    const n = vKnownN(WORDS);
+    const restNew = vNewOf(SET.words).length, restDue = vDue(SET.words).length, nd = vNextDue(SET.words);
+    const pct = stats.tot ? Math.round((100 * stats.ok) / stats.tot) : 0;
+    const msg = mode === "learn" ? `${words.length} ${plural(words.length, "новое слово", "новых слова", "новых слов")} — в повторении!` : mode === "due" ? "Повторение готово" : "Тренировка готова";
+    const note = mode === "learn" ? "Первое повторение — завтра, потом через 3 дня, неделю, две, месяц. Верный ответ отодвигает слово дальше, ошибка возвращает поближе."
+      : mode === "due" ? (misses.length ? "Слова с ошибками вернутся завтра, остальные — позже, и каждый раз интервал растёт." : "Все слова отодвинулись дальше: следующий раз они встретятся позже.")
+      : "Тренировка не сдвигает расписание вперёд, но слова с ошибками вернутся на повторение пораньше.";
+    const btn = (t, f, primary) => h("button", { class: "btn" + (primary ? " primary" : ""), type: "button", onclick: f }, t);
+    const again = () => { closeShell(); setTimeout(() => startVocab(mode, null, SET.id), 60); };
     sh.set(h("div", { class: "summary" },
-      h("div", { class: "say-row" }, mascot("happy", true), bubble("yay", mode === "learn" ? `Тема «${SET.title}» пройдена!` : mode === "write" ? "Все слова написаны!" : "Повторение готово")),
-      h("div", { class: "big-stats" }, h("div", {}, h("b", {}, stats.tot ? Math.round((100 * stats.ok) / stats.tot) + "%" : "—"), h("span", {}, "верно с первого раза")), h("div", {}, h("b", {}, `${n}/${WORDS.length}`), h("span", {}, "слов выучено"))),
-      h("p", { class: "note" }, "Слово считается выученным после трёх верных ответов подряд. Повторяй понемногу каждый день, а накануне теста пройди пробный тест."),
+      h("div", { class: "say-row" }, mascot("happy", true), bubble("yay", msg)),
+      h("div", { class: "big-stats" }, h("div", {}, h("b", {}, stats.tot ? pct + "%" : "—"), h("span", {}, "написано верно с первого раза")),
+        mode === "learn" ? h("div", {}, h("b", {}, `${vStartedN(SET.words)}/${SET.words.length}`), h("span", {}, SET.id === "all" ? "слов в повторении" : "слов темы в повторении"))
+          : h("div", {}, h("b", {}, `${vKnownN(SET.words)}/${SET.words.length}`), h("span", {}, SET.id === "all" ? "слов выучено" : "слов темы выучено"))),
+      misses.length && mode !== "learn" ? h("div", {}, h("p", { class: "muted" }, "Были ошибки:"), missList()) : null,
+      h("p", { class: "note" }, note),
+      mode === "due" && !restDue && isFinite(nd) ? h("p", { class: "muted" }, "Следующее повторение — " + whenText(nd) + ".") : null,
       h("div", { class: "row", style: "justify-content:center" },
-        h("button", { class: "btn primary", type: "button", onclick: () => { closeShell(); startVocab("test", null, SET.id); } }, "Пробный тест"),
-        h("button", { class: "btn", type: "button", onclick: () => closeShell() }, "Готово"))));
+        mode === "learn" && restNew && !only ? btn(`Ещё ${Math.min(V_PORTION, restNew)} ${plural(Math.min(V_PORTION, restNew), "новое", "новых", "новых")}`, again, true) : null,
+        mode === "due" && restDue ? btn(`Ещё ${Math.min(V_DAILY, restDue)}`, again, true) : null,
+        btn("Готово", () => closeShell(), !((mode === "learn" && restNew && !only) || (mode === "due" && restDue))))));
   }
-  next();
+  ({ learn, due, practice, test })[mode]();
 }
 
 // Карточки: вспомнить слово по картинке (или значение по слову), перевернуть, отметить «помню / не помню»
@@ -7365,12 +7443,13 @@ function startCards(setId = "all") {
     const opt = (d, title, text) => h("button", { class: "panel v-mode", type: "button", onclick: () => { dir = d; start(); } }, h("b", {}, title), h("span", { class: "muted" }, text));
     sh.set(h("div", { class: "task explain" }, h("div", { class: "eyebrow" }, SET.title), h("h2", {}, "Карточки"),
       h("p", {}, "Посмотри на карточку и вспомни ответ, потом переверни её и честно отметь, вспомнила или нет. Что не вспомнилось — вернётся в конце."),
+      h("p", { class: "muted" }, "Карточки — для быстрой проверки: «Не помню» вернёт слово на повторение пораньше, а «Помню» расписание не двигает — его двигает только письмо."),
       opt("pic", "Картинка → слово", "Видишь картинку и значение, вспоминаешь японское слово."),
       opt("kana", "Слово → значение", "Видишь хирагану, вспоминаешь, что она значит.")));
   }
   function start() {
-    // сначала слабые слова
-    const queue = shuffle(SET.words.slice()).sort((a, b) => vLevel(a.w) - vLevel(b.w));
+    // сначала слабые слова; по всем словам — 20 самых слабых из начатых
+    const queue = SET.id === "all" ? vWeakest(SET.words, 20) : shuffle(SET.words.slice()).sort((a, b) => vLevel(a.w) - vLevel(b.w));
     const total = queue.length; let known = 0, firstOk = 0; const tried = new Set();
     function show() {
       sh.stage(dir === "pic" ? "картинка → слово" : "слово → значение"); sh.count(`${known} / ${total}`); sh.progress(known / total);
@@ -7382,7 +7461,7 @@ function startCards(setId = "all") {
       const cardEl = h("button", { class: "v-flash", type: "button", "aria-label": "Перевернуть карточку" }, h("div", { class: "v-face" }, front, h("span", { class: "muted v-tap" }, "нажми, чтобы перевернуть")));
       const bar = h("div", { class: "row v-flash-bar" });
       const mark = (ok) => {
-        if (!tried.has(x.w)) { tried.add(x.w); vGrade(x.w, ok); if (ok) firstOk++; save(); }
+        if (!tried.has(x.w)) { tried.add(x.w); if (!ok) vLapse(x.w); if (ok) firstOk++; save(); }
         queue.shift();
         if (ok) known++; else queue.push(x);
         show();
@@ -9497,8 +9576,6 @@ function updateBadge() {
   const n = dueItems().length;
   b.hidden = n === 0; b.textContent = String(n);
 }
-/* ===================== Вкладка «Слова» ===================== */
-let wordsFilter = "all";
 /* ===================== Кандзи (главная → «かんじ») ===================== */
 // Уровни знаков — в общем S.cards (как у каны), уроки — startKanjiLesson, письмо — strokeCoach (по одной черте)
 const kjReads = (x) => [x.kun.length ? "кун: " + x.kun.join(", ") : null, "он: " + x.on.join(", ")].filter(Boolean).join(" · ");
@@ -11282,39 +11359,121 @@ function housePanel() {
       btn("Мой дом", () => startMyHome())));
 }
 const levelDots = (w, n = vLevel(w)) => h("span", { class: "v-dots", "aria-label": `уровень ${Math.min(3, n)} из 3` }, [0, 1, 2].map((i) => h("i", { class: i < n ? "on" : "" })));
+// Что открыто на вкладке «Слова»: подвкладка, раскрытые разделы тем и урок. Хранится отдельно от прогресса, на этом устройстве.
+const UI_KEY = "hiragana-notebook-ui";
+const wordsUi = (() => { try { return Object.assign({ pane: "words", secs: [], lesson: null }, JSON.parse(localStorage.getItem(UI_KEY) || "{}")); } catch (e) { return { pane: "words", secs: [], lesson: null }; } })();
+const wordsUiSave = () => { try { localStorage.setItem(UI_KEY, JSON.stringify(wordsUi)); } catch (e) {} };
+let wordsQuery = "";
+const WORDS_PANES = [["words", "Слова"], ["lessons", "Уроки"], ["phr", "Фразы"], ["gram", "Грамматика"]];
+// Уроки учебника: строчка раскрывается в полный урок
+const BOOK_LESSONS = [
+  { id: "intro", jp: "あたらしい ともだち", title: "Новые друзья", st: () => iState(), panel: () => introPanel() },
+  { id: "dy", jp: "どうぞ よろしく", title: "Работа и языки", st: () => dyState(), panel: () => dyPanel() },
+  { id: "fam", jp: "かぞくは 3にんです", title: "Семья", st: () => famState(), panel: () => famPanel() },
+  { id: "food", jp: "なにが すきですか", title: "Еда и что ты любишь", st: () => foodState(), panel: () => foodPanel() },
+  { id: "eo", jp: "どこで たべますか", title: "Где поесть? Блюда и кафе", st: () => eoState(), panel: () => eoPanel() },
+  { id: "house", jp: "へやが 3つ あります", title: "Мой дом: что есть и какой", st: () => hoState(), panel: () => housePanel() }
+];
+const vCount = (n, one = "слово", few = "слова", many = "слов") => `${n} ${plural(n, one, few, many)}`;
+// Тема, которую уже начала, но в ней остались новые слова
+const vContinueSet = () => VOCAB_SETS.find((st) => vNewOf(st.words).length && vStartedN(st.words));
 function wordsView() {
-  const v = vState();
-  const total = VOCAB_ALL.length, known = vKnownN(), Ta = v.tests.all;
-  const btn = (t, f, primary) => h("button", { class: "btn" + (primary ? " primary" : ""), type: "button", onclick: f }, t);
-  const head = h("section", { class: "panel today bowed v-head" },
-    h("div", { class: "eyebrow", lang: "ja" }, "ことば"),
-    h("h2", {}, "Слова"),
-    h("p", { class: "muted" }, `${total} ${plural(total, "слово", "слова", "слов")} · выучено ${known}` + (Ta && Ta.best ? ` · лучший тест ${Ta.best.score}/${Ta.best.tot}` : "")),
-    h("div", { class: "v-progress" }, h("span", { style: `width:${(known / total) * 100}%` })),
-    h("div", { class: "v-actions three" },
-      btn("Карточки", () => startCards("all")),
-      btn("Повторить всё", () => startVocab("review", null, "all"), true),
-      btn("Тест", () => startVocab("test", null, "all"))),
-    h("div", { class: "v-actions one" }, btn("Повторить всё письмом", () => startVocab("write", null, "all"))));
-  const cats = h("div", { class: "v-cats" }, VOCAB_SETS.map((st) => {
-    const n = vKnownN(st.words), res = v.res[st.id];
-    return h("button", { class: "v-cat" + (n === st.words.length ? " done" : ""), type: "button", onclick: () => catSheet(st) },
-      wordIcon(st.icon, "v-cat-ico"),
-      h("span", { class: "v-cat-main" }, h("b", {}, st.title), h("span", { class: "muted", lang: "ja" }, st.jp),
-        h("span", { class: "v-progress thin" }, h("span", { style: `width:${(n / st.words.length) * 100}%` }))),
-      h("span", { class: "v-cat-n num" }, `${n}/${st.words.length}`, res ? h("i", { class: "v-cat-dot", title: "Начато" }) : null));
+  const pane = WORDS_PANES.some(([k]) => k === wordsUi.pane) ? wordsUi.pane : "words";
+  const seg = h("div", { class: "seg v-pane-seg", role: "group", "aria-label": "Раздел" }, WORDS_PANES.map(([k, t]) => h("button", { type: "button", "aria-pressed": String(pane === k), onclick: () => {
+    if (pane === k) return;
+    wordsUi.pane = k; wordsUiSave();
+    const main = document.getElementById("main"), top = main.getBoundingClientRect().top + window.scrollY - 10;
+    render();
+    if (window.scrollY > top) window.scrollTo(0, Math.max(0, top));
+  } }, t)));
+  let body;
+  if (pane === "lessons") body = lessonsPane();
+  else if (pane === "phr") body = [phrPanel()];
+  else if (pane === "gram") body = [gramPanel()];
+  else body = [vTodayCard(), vFind(), h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Темы"), vSecsView()];
+  return h("div", { class: "words-view" }, seg, body);
+}
+// «Сегодня»: повторение по расписанию, новые слова, быстрые тренировки
+function vTodayCard() {
+  const total = VOCAB_ALL.length, known = vKnownN(), started = vStartedN(), due = vDue(), cont = vContinueSet();
+  const btn = (t, f, primary, dis) => h("button", { class: "btn" + (primary ? " primary" : ""), type: "button", disabled: !!dis, onclick: f }, t);
+  const nd = vNextDue();
+  const box = h("section", { class: "panel today v-head" + (due.length ? "" : " bowed") },
+    h("div", { class: "eyebrow", lang: "ja" }, "きょう の ことば"),
+    h("h2", {}, due.length ? `${vCount(due.length)} на повторение` : started ? "На сегодня всё повторено" : "Слова"),
+    h("p", { class: "muted" }, `${vCount(total)} · выучено ${known} · учу ${started - known} · новых ${total - started}`),
+    h("div", { class: "v-progress two" }, h("span", { class: "known", style: `width:${(known / total) * 100}%` }), h("span", { class: "learning", style: `width:${((started - known) / total) * 100}%` })),
+    due.length ? h("div", { class: "kana-chips v-due-chips" }, due.slice(0, V_DAILY).map((x) => h("span", { lang: "ja" }, kanaText(x.w))))
+      : h("p", { class: "muted" }, started ? (isFinite(nd) ? `Следующее повторение — ${whenText(nd)}. А пока можно выучить новые слова.` : "") : "Выбери тему ниже и выучи первые пять слов. Потом они сами будут возвращаться на повторение — ровно тогда, когда начнут забываться."),
+    due.length ? h("div", { class: "row" }, btn(due.length > V_DAILY ? `Повторить ${V_DAILY} из ${due.length}` : "Повторить", () => startVocab("due"), true)) : null,
+    cont ? h("button", { class: "v-cont", type: "button", onclick: () => startVocab("learn", null, cont.id) },
+      wordIcon(cont.icon, "v-cont-ico"),
+      h("span", {}, h("b", {}, `Новые слова: ${cont.title}`), h("span", { class: "muted" }, `осталось ${vCount(vNewOf(cont.words).length, "новое", "новых", "новых")} · учим по ${V_PORTION}`)),
+      h("span", { class: "v-cont-go" }, "Учить")) : null,
+    started ? h("div", { class: "v-actions" },
+      btn("Писать слабые", () => startVocab("practice", null, "all")),
+      btn("Карточки", () => startCards("all"))) : null);
+  return box;
+}
+// Поиск по всем словам: хирагана/катакана, чтение кириллицей или латиницей, перевод
+function vFind() {
+  const res = h("div", { class: "v-dict" });
+  const norm1 = (s) => String(s).toLowerCase().replace(/ё/g, "е").replace(/:/g, "");
+  const draw = () => {
+    const q = norm1(wordsQuery.trim());
+    if (!q) return res.replaceChildren();
+    const hits = VOCAB_ALL.filter((x) => [x.w, x.cyr, x.lat, x.ru].some((s) => norm1(s).includes(q)));
+    res.replaceChildren(...(hits.length ? hits.slice(0, 40).map(wordRow) : [h("p", { class: "muted v-none" }, "Такого слова пока нет")]));
+  };
+  const input = h("input", { type: "search", class: "v-search", placeholder: "Найти слово: ねこ, нэко или кошка", "aria-label": "Найти слово", autocomplete: "off", spellcheck: "false", enterkeyhint: "search" });
+  input.value = wordsQuery;
+  input.addEventListener("input", () => { wordsQuery = input.value; draw(); });
+  draw();
+  return h("div", { class: "v-find" }, h("label", { class: "v-search-wrap" }, icon("search"), input), res);
+}
+// Разделы тем: строчка раскрывается в список тем
+function vSecsView() {
+  return h("div", { class: "v-secs" }, VOCAB_SECS.map((sec) => {
+    const sets = VOCAB_SETS.filter((st) => st.sec === sec.id), words = sets.flatMap((st) => st.words);
+    const n = vKnownN(words), nDue = vDue(words).length, open = wordsUi.secs.includes(sec.id);
+    const toggle = () => { wordsUi.secs = open ? wordsUi.secs.filter((x) => x !== sec.id) : wordsUi.secs.concat(sec.id); wordsUiSave(); render(); };
+    return h("section", { class: "v-sec" + (open ? " open" : "") },
+      h("button", { class: "v-sec-head", type: "button", "aria-expanded": String(open), onclick: toggle },
+        wordIcon(sec.icon, "v-cat-ico"),
+        h("span", { class: "v-cat-main" }, h("b", {}, sec.title),
+          h("span", { class: "muted v-sec-sub" }, sets.map((st) => st.title.replace(/:.*$/, "")).join(" · ")),
+          h("span", { class: "v-progress thin" }, h("span", { style: `width:${(n / words.length) * 100}%` }))),
+        h("span", { class: "v-cat-n num" }, `${n}/${words.length}`, nDue ? h("i", { class: "v-cat-dot", title: "Есть слова на повторение" }) : null),
+        h("span", { class: "v-chev", "aria-hidden": "true" })),
+      open ? h("div", { class: "v-sec-body" }, sets.map(vThemeRow)) : null);
   }));
-  const seg = h("div", { class: "seg v-seg", role: "group", "aria-label": "Какие слова показать" },
-    [["all", "Все"], ["learn", "Учу"], ["known", "Выучено"]].map(([k, t]) => h("button", { type: "button", "aria-pressed": String(wordsFilter === k), onclick: () => { wordsFilter = k; render(); } }, t)));
-  const pass = (x) => wordsFilter === "all" || (wordsFilter === "known") === (vLevel(x.w) >= 3);
-  const groups = VOCAB_SETS.map((st) => [st, st.words.filter(pass)]).filter(([, l]) => l.length);
-  const dict = h("div", { class: "v-dict" }, groups.length ? groups.map(([st, l]) => [h("div", { class: "v-dict-h" }, st.title), l.map(wordRow)])
-    : h("p", { class: "muted" }, wordsFilter === "known" ? "Пока пусто: слово попадает сюда после трёх верных ответов подряд." : "Все слова выучены!"));
-  return h("div", {}, head, h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Темы"), cats,
-    h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Уроки учебника"), introPanel(), dyPanel(), famPanel(), foodPanel(), eoPanel(), housePanel(),
-    h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Фразы"), phrPanel(),
-    h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Грамматика"), gramPanel(),
-    h("h2", { class: "section-title" }, starSticker("#FFB0CD"), "Словарик"), seg, dict);
+}
+function vThemeRow(st) {
+  const n = vKnownN(st.words), nNew = vNewOf(st.words).length, nDue = vDue(st.words).length;
+  return h("button", { class: "v-cat v-theme" + (n === st.words.length ? " done" : ""), type: "button", onclick: () => catSheet(st) },
+    wordIcon(st.icon, "v-theme-ico"),
+    h("span", { class: "v-cat-main" }, h("b", {}, st.title),
+      h("span", { class: "v-theme-tags" },
+        nDue ? h("i", { class: "v-tag due" }, `повторить ${nDue}`) : null,
+        nNew && nNew < st.words.length ? h("i", { class: "v-tag new" }, `+${nNew} ${plural(nNew, "новое", "новых", "новых")}`) : null,
+        !nNew && !nDue ? h("i", { class: "v-tag" }, "все слова в повторении") : null,
+        nNew === st.words.length ? h("span", { class: "muted", lang: "ja" }, st.jp) : null),
+      h("span", { class: "v-progress thin" }, h("span", { style: `width:${(n / st.words.length) * 100}%` }))),
+    h("span", { class: "v-cat-n num" }, `${n}/${st.words.length}`));
+}
+// Уроки учебника: открыт один урок, остальные — строчкой
+function lessonsPane() {
+  const firstOpen = (BOOK_LESSONS.find((L) => !L.st().done) || BOOK_LESSONS[BOOK_LESSONS.length - 1]).id;
+  const openId = wordsUi.lesson === undefined || wordsUi.lesson === null ? firstOpen : wordsUi.lesson;
+  return [h("p", { class: "muted v-pane-note" }, "Уроки учебника по порядку. Нажми на урок, чтобы открыть его."),
+    h("div", { class: "bk-list" }, BOOK_LESSONS.map((L, i) => {
+      const st = L.st(), open = openId === L.id;
+      if (open) return h("div", { class: "bk-open" }, L.panel(), h("button", { class: "bk-fold", type: "button", onclick: () => { wordsUi.lesson = ""; wordsUiSave(); render(); } }, "Свернуть"));
+      return h("button", { class: "v-cat bk-row" + (st.done ? " done" : ""), type: "button", onclick: () => { wordsUi.lesson = L.id; wordsUiSave(); render(); } },
+        h("span", { class: "bk-n num" }, String(i + 1)),
+        h("span", { class: "v-cat-main" }, h("b", {}, L.title), h("span", { class: "muted", lang: "ja" }, L.jp)),
+        h("span", { class: "v-cat-n num" }, st.done ? "✓" : "", st.res ? h("i", { class: "v-cat-dot", title: "Начато" }) : null));
+    }))];
 }
 // Знакомство: таблица героев учебника (герой открывает свой рассказ), занятие, тренировка и рассказ о себе
 function introPanel() {
@@ -11422,30 +11581,35 @@ const wordRow = (x) => h("button", { class: "v-row", type: "button", onclick: ()
 // Тема: слова и занятия по ней
 function catSheet(st) {
   openSheet(st.title, (close) => {
-    const v = vState(), T = v.tests[st.id], res = v.res[st.id], n = vKnownN(st.words);
+    const v = vState(), T = v.tests[st.id], n = vKnownN(st.words), nNew = vNewOf(st.words).length, nDue = vDue(st.words).length, learning = vStartedN(st.words) - n;
     const go = (f) => () => { close(); setTimeout(f, 60); };
+    const btn = (t, f, primary, cls = "") => h("button", { class: "btn" + (primary ? " primary" : "") + cls, type: "button", onclick: go(f) }, t);
+    const portion = Math.min(V_PORTION, nNew);
     return [
       h("div", { class: "sheet-head" }, h("div", {}, h("div", { class: "eyebrow", lang: "ja" }, st.jp), h("h2", {}, st.title)), h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))),
-      h("div", { class: "muted v-line" }, `${st.words.length} ${plural(st.words.length, "слово", "слова", "слов")} · выучено ${n}` + (T && T.best ? ` · лучший тест ${T.best.score}/${T.best.tot}` : "")),
-      h("div", { class: "v-chips" }, st.words.map((x) => h("button", { class: "v-chip", type: "button", onclick: () => wordSheet(x) }, wordIcon(x.w, "v-chip-ico"), h("b", { lang: "ja" }, kanaText(x.w)), h("span", {}, x.ru), levelDots(x.w)))),
+      h("div", { class: "muted v-line" }, `${vCount(st.words.length)} · выучено ${n} · учу ${learning} · новых ${nNew}` + (T && T.best ? ` · лучший тест ${T.best.score}/${T.best.tot}` : "")),
+      h("div", { class: "v-chips" }, st.words.map((x) => h("button", { class: "v-chip" + (vIsNew(x.w) ? " is-new" : ""), type: "button", onclick: () => wordSheet(x) }, wordIcon(x.w, "v-chip-ico"), h("b", { lang: "ja" }, kanaText(x.w)), h("span", {}, x.ru), vIsNew(x.w) ? h("i", { class: "v-tag new" }, "новое") : levelDots(x.w)))),
       h("div", { class: "v-actions" },
-        h("button", { class: "btn primary", type: "button", onclick: go(() => startVocab("learn", null, st.id)) }, res ? "Продолжить" : "Учить"),
-        h("button", { class: "btn", type: "button", onclick: go(() => startCards(st.id)) }, "Карточки"),
-        h("button", { class: "btn", type: "button", onclick: go(() => startVocab("review", null, st.id)) }, `Повторить все ${st.words.length}`),
-        h("button", { class: "btn", type: "button", onclick: go(() => startVocab("test", null, st.id)) }, "Тест"),
-        h("button", { class: "btn wide", type: "button", onclick: go(() => startVocab("write", null, st.id)) }, "Повторить все письмом"))];
+        nNew ? btn(`Учить ${portion} ${plural(portion, "новое", "новых", "новых")}` + (nNew > portion ? ` из ${nNew}` : ""), () => startVocab("learn", null, st.id), true, " wide") : null,
+        nDue ? btn(`Повторить ${nDue} по расписанию`, () => startVocab("due", null, st.id), !nNew, " wide") : null,
+        btn("Писать слабые", () => startVocab("practice", null, st.id), false),
+        btn("Карточки", () => startCards(st.id)),
+        btn("Тест по теме", () => startVocab("test", null, st.id), false, " wide")),
+      h("p", { class: "muted v-sheet-note" }, nNew && nNew < st.words.length ? "Выученные слова учить заново не нужно: занятие возьмёт только новые." : "Новые слова учатся по пять. Потом каждое слово само возвращается на повторение — через день, 3 дня, неделю, две, месяц.")];
   });
 }
 function wordSheet(x) {
+  const c = vCard(x.w), cat = vSet(vCatOf(x.w));
   openSheet(x.w, (close) => [
-    h("div", { class: "sheet-head" }, h("div", {}, h("div", { class: "eyebrow" }, "Слово"), h("h2", {}, x.ru)), h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))),
+    h("div", { class: "sheet-head" }, h("div", {}, h("div", { class: "eyebrow" }, "Слово · " + cat.title), h("h2", {}, x.ru)), h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))),
     h("div", { class: "meet v-meet" }, wordIcon(x.w, "v-pic-big"),
       h("div", { class: "v-word" + vWordCls(x.w), lang: "ja" }, kanaText(x.w)),
-      h("div", { class: "facts" }, h("span", {}, `${x.cyr} · ${x.lat}`), levelDots(x.w), sayBtn(x.w)),
+      h("div", { class: "facts" }, h("span", {}, `${x.cyr} · ${x.lat}`), c ? levelDots(x.w) : null, sayBtn(x.w)),
+      h("div", { class: "muted v-when" }, !c ? "Новое слово: его ещё не учила." : c.due <= Date.now() ? "Пора повторить." : `Следующее повторение — ${whenText(c.due)}.`),
       kjOfWord(x.w) ? h("button", { class: "v-kj", type: "button", onclick: () => kanjiSheet(kjOfWord(x.w)) }, h("b", { lang: "ja" }, kjOfWord(x.w).k), h("span", {}, "Кандзи: ", h("b", {}, kjOfWord(x.w).k), " — так это слово пишут иероглифом. Нажми, чтобы посмотреть.")) : null,
       vMnemo(x), vTrapNote(x)),
     h("div", { class: "row", style: "justify-content:center" },
-      h("button", { class: "btn primary", type: "button", onclick: () => { closeAllSheets(); setTimeout(() => startVocab("review", [x.w], vCatOf(x.w)), 60); } }, "Потренировать"),
+      h("button", { class: "btn primary", type: "button", onclick: () => { closeAllSheets(); setTimeout(() => startVocab(c ? "practice" : "learn", [x.w], cat.id), 60); } }, c ? "Написать" : "Выучить"),
       h("button", { class: "btn", type: "button", onclick: close }, "Закрыть"))]);
 }
 const TAB_ORDER = ["home", "words", "review", "pet", "table"];
@@ -11582,6 +11746,11 @@ function reviewView() {
     h("span", { lang: "ja" }, SCRIPT_NAME[other][0]),
     h("span", {}, `По ${SCRIPT_NAME[other][3]} тоже ждут ${otherDue} ${plural(otherDue, "задание", "задания", "заданий")}`),
     h("b", {}, "Перейти")) : null;
+  const vd = vDue().length;
+  const wordsBox = vd ? h("button", { class: "other-due", type: "button", onclick: () => startVocab("due") },
+    h("span", { lang: "ja" }, "ことば"),
+    h("span", {}, `Слова: ${vCount(vd)} на повторение`),
+    h("b", {}, "Повторить")) : null;
   const pool = learned();
   const extra = h("section", { class: "today" },
     h("h2", { class: "section-title" }, "Тренировка вне расписания"),
@@ -11594,7 +11763,7 @@ function reviewView() {
     h("div", { class: "row" },
       h("button", { class: "btn primary", type: "button", disabled: pool.length === 0, onclick: () => startReview(shuffle(pool.map((k) => ({ k, sk: Math.random() < 0.5 ? "w" : "r" }))), false) }, "Повторить всё"),
       h("button", { class: "btn", type: "button", disabled: pool.length === 0, onclick: () => startReview(shuffle(pool.map((k) => ({ k, sk: "w" }))), false) }, "Только письмо")));
-  return h("div", {}, box, otherBox, extra);
+  return h("div", {}, box, otherBox, wordsBox, extra);
 }
 function weakest(pool, sk) {
   return shuffle(pool.slice()).sort((a, b) => (S.cards[a][sk].b || 0) - (S.cards[b][sk].b || 0)).slice(0, 10).map((k) => ({ k, sk }));
