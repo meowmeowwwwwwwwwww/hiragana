@@ -5,7 +5,8 @@
 - `app_template.html` — разметка, стили и логика приложения.
 - `recognizer.js` — проверка рисунка, `stabilizer.js` — сглаживание линии (StreamLine),
   `puppy.js` — щенок, `room.js` — комната щенка, `icons.js` — картинки к словам игр, `pics.js` — картинки-ассоциации, `kana2.json` — эталоны черт хираганы, `kata.json` — катаканы и черты ー (AnimCJK, тот же формат), `kanji.json` — кандзи (AnimCJK svgsJa, тот же формат; собирает `make_kanji.py`).
-- `fonts/` — урезанные шрифты Klee One и M PLUS Rounded 1c (OFL).
+- `fonts/` — урезанные шрифты Klee One, M PLUS Rounded 1c и Dela Gothic One (заголовки; латиница, кириллица, кана), все OFL.
+- Стиль «Пурикура» (чернильный контур, сдвинутые тени, клетка наверху) — последний блок в `<style>` шаблона, он переопределяет старые стили. Название приложения — «Котомо · ことも».
 - `icons/` — иконки приложения, `licenses.txt` — лицензии (копируются в корень при сборке).
 - `sw_template.js` — service worker (работа без сети), `build.py` — сборка.
 - `make_icons.js` — рисует иконки из `puppy.js` в `icons/` (`node src/make_icons.js`, нужен playwright;
