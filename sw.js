@@ -1,5 +1,5 @@
 /* Котомо (бывшая «Тетрадь хираганы»): работа без интернета. Версия меняется при каждой сборке — так телефон узнаёт об обновлении. */
-const VERSION = "hira-20261219-193525";
+const VERSION = "hira-20261219-195814";
 const ASSETS = ["./", "./index.html", "./manifest.webmanifest", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./fonts/klee-600.woff2", "./fonts/dela-400.woff2", "./fonts/mplus-400.woff2", "./fonts/mplus-700.woff2", "./fonts/mplus-800.woff2"];
 
 self.addEventListener("install", (e) => {

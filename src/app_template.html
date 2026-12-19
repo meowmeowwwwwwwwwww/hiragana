@@ -1517,6 +1517,14 @@ h1, h2, .section-title { font-family: var(--display); font-weight: 400; letter-s
 .read-card { border: 2.5px solid var(--ink); border-radius: 26px; box-shadow: 5px 5px 0 var(--ink); }
 .anim { filter: drop-shadow(5px 5px 0 var(--ink)); }
 .anim .grid rect { stroke: var(--ink); stroke-width: 9; }
+
+/* Иллюстрации в стиле Котомо: у Мони своя жёсткая тень внутри SVG (pupSh), у картинок — слой .ink-sh (inkShadow) */
+.mascot { filter: none; }
+.word-ico, .item-ico, .pic { overflow: visible; }
+.panel.today.compact > .today-peek { position: absolute; right: 0; bottom: -20px; width: 94px; z-index: 0; pointer-events: none; transform: rotate(-6deg); transform-origin: 50% 100%; }
+.today-peek .mascot { width: 100%; height: auto; }
+.panel.today.compact .stats { padding-right: 72px; }
+@media (max-width: 359px) { .panel.today.compact > .today-peek { width: 78px; bottom: -17px; } .panel.today.compact .stats { padding-right: 60px; } }
 </style>
 
 <div class="wrap" id="app">
@@ -1700,7 +1708,7 @@ function picFor(k) {
   const base = k.normalize("NFD")[0];
   const key = Pics.has(k) ? k : Pics.has(base) ? base : null;
   if (!key) return null;
-  return svgNode(Pics.svg(key, KANA[key].flatMap((st) => st.parts.map((p) => p.o))));
+  return inkShadow(svgNode(Pics.svg(key, KANA[key].flatMap((st) => st.parts.map((p) => p.o)))), 26);
 }
 function mnemoNode(k, title) {
   const t = mnemoText(k);
@@ -1936,7 +1944,7 @@ const pick1 = (a) => a[Math.floor(Math.random() * a.length)];
 // Картинка числа: цифры на «тетрадном» квадрате
 function numBadge(d, cls = "") {
   const t = fmtNum(d), fs = t.length > 4 ? 26 : t.length > 3 ? 32 : t.length > 2 ? 40 : 52;
-  return svgNode(`<svg viewBox="0 0 100 100" class="word-ico num-badge ${cls}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="12" width="84" height="76" rx="20" fill="#FFF0F5" stroke="#FFD0E1" stroke-width="4"/><text x="50" y="${52 + fs * 0.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#FF6F9F" font-family="Nunito, system-ui, sans-serif">${t}</text></svg>`);
+  return inkShadow(svgNode(`<svg viewBox="0 0 100 100" class="word-ico num-badge ${cls}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="14" width="84" height="72" rx="20" fill="#FFE45C" stroke="${INK}" stroke-width="5"/><text x="50" y="${50 + fs * 0.36}" text-anchor="middle" font-size="${fs * 0.92}" fill="${INK}" font-family="Dela Gothic One, system-ui, sans-serif">${t}</text></svg>`), 3.5);
 }
 const fmtNum = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 // Похожие числа для выбора ответа: переставленные цифры, ±10, другая цифра в одном разряде
@@ -3296,6 +3304,32 @@ function hanamaru() {
   return s;
 }
 function svgNode(markup) { const t = document.createElement("template"); t.innerHTML = markup.trim(); return t.content.firstElementChild; }
+// Стиль Котомо: жёсткая чернильная тень со сдвигом d под залитыми формами картинки, как у карточек и кнопок.
+// Штрихи без заливки, текст и полупрозрачные детали тени не дают — так пар, искры и блики остаются чистыми.
+const INK = "#2A1630";
+function inkShadow(svg, d) {
+  if (!svg || svg.querySelector(":scope > .ink-sh")) return svg;
+  const SH = "path,circle,ellipse,rect,polygon,polyline,line";
+  const shapes = (root) => [...root.querySelectorAll(SH)].filter((n) => !n.closest("defs,clipPath,mask,pattern,symbol"));
+  const attr = (n, a) => { for (let x = n; x && x.nodeType === 1; x = x.parentNode) { const v = x.getAttribute(a); if (v != null) return v; if (x === svg) break; } return null; };
+  const faint = (n) => { for (let x = n; x && x.nodeType === 1 && x !== svg; x = x.parentNode) if (+(x.getAttribute("opacity") || 1) < 0.95 || +(x.getAttribute("fill-opacity") || 1) < 0.95) return true; return false; };
+  const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  g.setAttribute("class", "ink-sh"); g.setAttribute("transform", `translate(${d} ${d})`); g.setAttribute("aria-hidden", "true");
+  for (const c of svg.children) if (!/^(defs|title|style|filter)$/i.test(c.tagName)) g.appendChild(c.cloneNode(true));
+  const orig = shapes(svg), copy = shapes(g);
+  copy.forEach((n, i) => {
+    const o = orig[i], fill = (attr(o, "fill") || "black").replace(/\s/g, "");
+    const alpha = /rgba\([^)]*,(0?\.\d+|0)\)/.test(fill);
+    if (fill === "none" || fill === "transparent" || alpha || faint(o)) { n.remove(); return; }
+    const st = attr(o, "stroke");
+    n.setAttribute("fill", INK); n.setAttribute("stroke", st && st !== "none" ? INK : "none");
+    n.removeAttribute("opacity"); n.removeAttribute("fill-opacity"); n.removeAttribute("filter");
+  });
+  g.querySelectorAll("text").forEach((t) => t.remove());
+  const first = [...svg.children].find((c) => !/^(defs|title|style)$/i.test(c.tagName));
+  svg.insertBefore(g, first || null);
+  return svg;
+}
 function fillEl(el, ...kids) { el.replaceChildren(...kids.flat(Infinity).filter((c) => c != null && c !== false)); }
 function sparkle(cls) {
   const s = sv("svg", { viewBox: "0 0 24 24", class: "spark" + (cls ? " " + cls : ""), "aria-hidden": "true" });
@@ -4559,7 +4593,7 @@ function toastStars(n, text) {
 function kpIcon(size = 18) {
   let d = "";
   for (let i = 0; i < 24; i++) { const a = (i * Math.PI) / 12, r = i % 2 ? 8.2 : 10.4; d += (i ? "L" : "M") + (12 + r * Math.cos(a)).toFixed(2) + " " + (12 + r * Math.sin(a)).toFixed(2); }
-  return svgNode(`<svg viewBox="0 0 24 24" width="${size}" height="${size}" class="kp-ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="${d}Z" fill="#FFC4DD" stroke="#5A3848" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="9" cy="8.6" rx="2.6" ry="1.6" fill="#fff" opacity=".85" transform="rotate(-30 9 8.6)"/></svg>`);
+  return svgNode(`<svg viewBox="0 0 24 24" width="${size}" height="${size}" class="kp-ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="${d}Z" fill="#FFC4DD" stroke="#2A1630" stroke-width="1.8" stroke-linejoin="round"/><ellipse cx="9" cy="8.6" rx="2.6" ry="1.6" fill="#fff" opacity=".85" transform="rotate(-30 9 8.6)"/></svg>`);
 }
 function toastKp(n, why, delay = 0) {
   setTimeout(() => {
@@ -4720,20 +4754,20 @@ function rollGacha() {
 }
 const known = (c) => !!(S.cards[c] && (S.cards[c].w.b || S.cards[c].r.b));
 const missingKana = (w) => [...w].filter((c) => !known(c));
-const FO = "#5A3848";
+const FO = "#2A1630";
 const FOOD_ICONS = {
-  kaki: `<circle cx="50" cy="58" r="32" fill="#FFA25C" stroke="${FO}" stroke-width="5"/><path d="M34 28 L50 36 L66 28 L60 42 L40 42 Z" fill="#7CC67E" stroke="${FO}" stroke-width="4" stroke-linejoin="round"/><ellipse cx="38" cy="50" rx="6" ry="4" fill="#fff" opacity=".7"/>`,
-  esa: `<circle cx="36" cy="46" r="9" fill="#C98E5A" stroke="${FO}" stroke-width="4"/><circle cx="54" cy="40" r="9" fill="#C98E5A" stroke="${FO}" stroke-width="4"/><circle cx="66" cy="50" r="9" fill="#C98E5A" stroke="${FO}" stroke-width="4"/><path d="M12 54 L88 54 Q84 88 50 88 Q16 88 12 54 Z" fill="#FFB0CD" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/><path d="M40 70 q10 8 20 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+  kaki: `<circle cx="50" cy="58" r="32" fill="#FFA25C" stroke="${FO}" stroke-width="5"/><path d="M34 28 L50 36 L66 28 L60 42 L40 42 Z" fill="#3FBF7A" stroke="${FO}" stroke-width="4" stroke-linejoin="round"/><ellipse cx="38" cy="50" rx="6" ry="4" fill="#fff" opacity=".7"/>`,
+  esa: `<circle cx="36" cy="46" r="9" fill="#DD8D46" stroke="${FO}" stroke-width="4"/><circle cx="54" cy="40" r="9" fill="#DD8D46" stroke="${FO}" stroke-width="4"/><circle cx="66" cy="50" r="9" fill="#DD8D46" stroke="${FO}" stroke-width="4"/><path d="M12 54 L88 54 Q84 88 50 88 Q16 88 12 54 Z" fill="#FFB8DA" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/><path d="M40 70 q10 8 20 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
   hone: `<path d="M26 38 a10 10 0 1 1 12 -10 L62 52 a10 10 0 1 1 10 12 a10 10 0 1 1 -12 10 L38 50 a10 10 0 1 1 -12 -12 Z" fill="#FFF6E6" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/>`,
-  ichigo: `<path d="M50 30 C82 28 84 58 50 90 C16 58 18 28 50 30 Z" fill="#FF7FA3" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/><path d="M34 26 L50 34 L66 26 L58 18 L50 24 L42 18 Z" fill="#7CC67E" stroke="${FO}" stroke-width="4" stroke-linejoin="round"/><circle cx="42" cy="50" r="2.6" fill="#FFF3C4"/><circle cx="58" cy="50" r="2.6" fill="#FFF3C4"/><circle cx="50" cy="64" r="2.6" fill="#FFF3C4"/>`,
+  ichigo: `<path d="M50 30 C82 28 84 58 50 90 C16 58 18 28 50 30 Z" fill="#FF7FA3" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/><path d="M34 26 L50 34 L66 26 L58 18 L50 24 L42 18 Z" fill="#3FBF7A" stroke="${FO}" stroke-width="4" stroke-linejoin="round"/><circle cx="42" cy="50" r="2.6" fill="#FFF1B8"/><circle cx="58" cy="50" r="2.6" fill="#FFF1B8"/><circle cx="50" cy="64" r="2.6" fill="#FFF1B8"/>`,
   sushi: `<ellipse cx="50" cy="64" rx="34" ry="18" fill="#fff" stroke="${FO}" stroke-width="5"/><path d="M16 56 Q50 30 84 56 Q50 48 16 56 Z" fill="#FF9E80" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/><path d="M28 50 l6 6 M44 44 l6 7 M60 44 l6 7" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
-  mochi: `<ellipse cx="50" cy="62" rx="34" ry="24" fill="#FFFDF8" stroke="${FO}" stroke-width="5"/><circle cx="40" cy="60" r="3.5" fill="${FO}"/><circle cx="60" cy="60" r="3.5" fill="${FO}"/><ellipse cx="34" cy="68" rx="5" ry="3" fill="#FFA3BA"/><ellipse cx="66" cy="68" rx="5" ry="3" fill="#FFA3BA"/><path d="M46 66 q4 4 8 0" fill="none" stroke="${FO}" stroke-width="3" stroke-linecap="round"/>`,
-  niku: `<path d="M22 60 C18 36 44 22 64 30 C84 38 82 64 66 74 C52 82 28 82 22 60 Z" fill="#E8837A" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/><path d="M62 72 L80 88" stroke="#FFF6E6" stroke-width="10" stroke-linecap="round"/><path d="M62 72 L80 88" stroke="${FO}" stroke-width="3" stroke-linecap="round" opacity=".0"/><circle cx="84" cy="88" r="7" fill="#FFF6E6" stroke="${FO}" stroke-width="4"/><path d="M36 48 q8 -8 18 -4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
-  taiyaki: `<path d="M16 56 C24 34 58 30 74 48 L90 36 L88 70 L74 62 C58 80 24 78 16 56 Z" fill="#E0A060" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/><circle cx="30" cy="52" r="3.5" fill="${FO}"/><path d="M44 48 q6 6 0 12 M56 46 q6 7 0 14" fill="none" stroke="${FO}" stroke-width="3" stroke-linecap="round"/>`,
-  dango: `<path d="M20 86 L80 16" stroke="#D9A877" stroke-width="7" stroke-linecap="round"/><circle cx="36" cy="66" r="13" fill="#9FD49A" stroke="${FO}" stroke-width="5"/><circle cx="50" cy="50" r="13" fill="#FFFDF8" stroke="${FO}" stroke-width="5"/><circle cx="64" cy="34" r="13" fill="#FFB0CD" stroke="${FO}" stroke-width="5"/>`,
-  onigiri: `<path d="M50 18 C60 18 88 64 84 76 C80 88 20 88 16 76 C12 64 40 18 50 18 Z" fill="#fff" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/><path d="M34 62 L66 62 L68 86 L32 86 Z" fill="#3F4A45"/><circle cx="42" cy="48" r="3.4" fill="${FO}"/><circle cx="58" cy="48" r="3.4" fill="${FO}"/><path d="M47 54 q3 3 6 0" fill="none" stroke="${FO}" stroke-width="3" stroke-linecap="round"/>`
+  mochi: `<ellipse cx="50" cy="62" rx="34" ry="24" fill="#FFFDF8" stroke="${FO}" stroke-width="5"/><circle cx="40" cy="60" r="3.5" fill="${FO}"/><circle cx="60" cy="60" r="3.5" fill="${FO}"/><ellipse cx="34" cy="68" rx="5" ry="3" fill="#FF86BC"/><ellipse cx="66" cy="68" rx="5" ry="3" fill="#FF86BC"/><path d="M46 66 q4 4 8 0" fill="none" stroke="${FO}" stroke-width="3" stroke-linecap="round"/>`,
+  niku: `<path d="M22 60 C18 36 44 22 64 30 C84 38 82 64 66 74 C52 82 28 82 22 60 Z" fill="#FA7468" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/><path d="M62 72 L80 88" stroke="#FFF6E6" stroke-width="10" stroke-linecap="round"/><path d="M62 72 L80 88" stroke="${FO}" stroke-width="3" stroke-linecap="round" opacity=".0"/><circle cx="84" cy="88" r="7" fill="#FFF6E6" stroke="${FO}" stroke-width="4"/><path d="M36 48 q8 -8 18 -4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`,
+  taiyaki: `<path d="M16 56 C24 34 58 30 74 48 L90 36 L88 70 L74 62 C58 80 24 78 16 56 Z" fill="#F6A04A" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/><circle cx="30" cy="52" r="3.5" fill="${FO}"/><path d="M44 48 q6 6 0 12 M56 46 q6 7 0 14" fill="none" stroke="${FO}" stroke-width="3" stroke-linecap="round"/>`,
+  dango: `<path d="M20 86 L80 16" stroke="#EAA866" stroke-width="7" stroke-linecap="round"/><circle cx="36" cy="66" r="13" fill="#95E08E" stroke="${FO}" stroke-width="5"/><circle cx="50" cy="50" r="13" fill="#FFFDF8" stroke="${FO}" stroke-width="5"/><circle cx="64" cy="34" r="13" fill="#FFB8DA" stroke="${FO}" stroke-width="5"/>`,
+  onigiri: `<path d="M50 18 C60 18 88 64 84 76 C80 88 20 88 16 76 C12 64 40 18 50 18 Z" fill="#fff" stroke="${FO}" stroke-width="5" stroke-linejoin="round"/><path d="M34 62 L66 62 L68 86 L32 86 Z" fill="#3A4F45"/><circle cx="42" cy="48" r="3.4" fill="${FO}"/><circle cx="58" cy="48" r="3.4" fill="${FO}"/><path d="M47 54 q3 3 6 0" fill="none" stroke="${FO}" stroke-width="3" stroke-linecap="round"/>`
 };
-const foodIcon = (id) => svgNode(`<svg viewBox="0 0 100 100" class="item-ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${FOOD_ICONS[id]}</svg>`);
+const foodIcon = (id) => inkShadow(svgNode(`<svg viewBox="0 0 100 100" class="item-ico" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${FOOD_ICONS[id]}</svg>`), 3.5);
 function bar(label, value, cls) {
   const v = Math.round(value);
   return h("div", { class: "pbar " + cls }, h("span", { class: "pbar-l" }, label), h("span", { class: "pbar-t" }, h("i", { style: `width:${v}%` })), h("span", { class: "pbar-n num" }, v + "%"));
@@ -4850,14 +4884,14 @@ function itemCard(item, kind) {
 // Вкладка «Моня» в виде тамагочи-приставки: экран-комната, шкалы и кнопки, каждая открывает свою шторку
 const DEV_ICONS = {
   food: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${FOOD_ICONS.onigiri}</svg>`,
-  games: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="52" r="36" fill="#FFE27A" stroke="#5A3848" stroke-width="6"/><path d="M18 44 Q50 62 82 44 M18 60 Q50 78 82 60" fill="none" stroke="#fff" stroke-width="6"/><text x="50" y="62" font-size="32" text-anchor="middle" font-family="Klee One, serif" font-weight="600" fill="#5A3848">あ</text></svg>`,
-  wear: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M50 50 C36 26 12 24 12 44 C12 62 36 64 50 50 Z M50 50 C64 26 88 24 88 44 C88 62 64 64 50 50 Z" fill="#FF9EC0" stroke="#5A3848" stroke-width="6" stroke-linejoin="round"/><path d="M44 56 L32 86 L44 80 L50 88 L52 58 Z M56 56 L68 86 L56 80 L50 88 L48 58 Z" fill="#FF7FA8" stroke="#5A3848" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="10" fill="#FF7FA8" stroke="#5A3848" stroke-width="6"/></svg>`,
-  room: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M20 48 L20 86 L80 86 L80 48" fill="#FFE0EC" stroke="#5A3848" stroke-width="6" stroke-linejoin="round"/><path d="M10 52 L50 16 L90 52 Z" fill="#FF7FA8" stroke="#5A3848" stroke-width="6" stroke-linejoin="round"/><path d="M40 86 L40 64 Q50 54 60 64 L60 86 Z" fill="#C0708C" stroke="#5A3848" stroke-width="5" stroke-linejoin="round"/><path d="M50 30 c-3-5-10-2-8 3 1 3 8 7 8 7s7-4 8-7c2-5-5-8-8-3z" fill="#fff"/></svg>`,
-  gacha: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="36" fill="#fff" stroke="#5A3848" stroke-width="6"/><path d="M14 50 A36 36 0 0 1 86 50 Z" fill="#D8BDFF" stroke="#5A3848" stroke-width="6" stroke-linejoin="round"/><ellipse cx="36" cy="32" rx="8" ry="5" fill="#fff" opacity=".85" transform="rotate(-25 36 32)"/><path d="M70 22 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#FFE27A"/></svg>`,
-  status: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M50 86 C18 64 8 46 14 30 C20 14 42 12 50 28 C58 12 80 14 86 30 C92 46 82 64 50 86 Z" fill="#FFB0CD" stroke="#5A3848" stroke-width="6" stroke-linejoin="round"/><path d="M22 50 H36 L42 38 L50 62 L56 48 H78" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  games: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="52" r="36" fill="#FFE45C" stroke="#2A1630" stroke-width="6"/><path d="M18 44 Q50 62 82 44 M18 60 Q50 78 82 60" fill="none" stroke="#fff" stroke-width="6"/><text x="50" y="62" font-size="32" text-anchor="middle" font-family="Klee One, serif" font-weight="600" fill="#2A1630">あ</text></svg>`,
+  wear: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M50 50 C36 26 12 24 12 44 C12 62 36 64 50 50 Z M50 50 C64 26 88 24 88 44 C88 62 64 64 50 50 Z" fill="#FF8FC4" stroke="#2A1630" stroke-width="6" stroke-linejoin="round"/><path d="M44 56 L32 86 L44 80 L50 88 L52 58 Z M56 56 L68 86 L56 80 L50 88 L48 58 Z" fill="#FF5CA8" stroke="#2A1630" stroke-width="5" stroke-linejoin="round"/><circle cx="50" cy="50" r="10" fill="#FF5CA8" stroke="#2A1630" stroke-width="6"/></svg>`,
+  room: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M20 48 L20 86 L80 86 L80 48" fill="#FFE0EC" stroke="#2A1630" stroke-width="6" stroke-linejoin="round"/><path d="M10 52 L50 16 L90 52 Z" fill="#FF5CA8" stroke="#2A1630" stroke-width="6" stroke-linejoin="round"/><path d="M40 86 L40 64 Q50 54 60 64 L60 86 Z" fill="#D06087" stroke="#2A1630" stroke-width="5" stroke-linejoin="round"/><path d="M50 30 c-3-5-10-2-8 3 1 3 8 7 8 7s7-4 8-7c2-5-5-8-8-3z" fill="#fff"/></svg>`,
+  gacha: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="36" fill="#fff" stroke="#2A1630" stroke-width="6"/><path d="M14 50 A36 36 0 0 1 86 50 Z" fill="#C9B6FF" stroke="#2A1630" stroke-width="6" stroke-linejoin="round"/><ellipse cx="36" cy="32" rx="8" ry="5" fill="#fff" opacity=".85" transform="rotate(-25 36 32)"/><path d="M70 22 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#FFE45C"/></svg>`,
+  status: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M50 86 C18 64 8 46 14 30 C20 14 42 12 50 28 C58 12 80 14 86 30 C92 46 82 64 50 86 Z" fill="#FFB8DA" stroke="#2A1630" stroke-width="6" stroke-linejoin="round"/><path d="M22 50 H36 L42 38 L50 62 L56 48 H78" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   foodS: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${FOOD_ICONS.onigiri}</svg>`,
-  joyS: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M50 88 C16 64 6 44 14 28 C22 12 42 12 50 28 C58 12 78 12 86 28 C94 44 84 64 50 88 Z" fill="#FF7FA8" stroke="#5A3848" stroke-width="7" stroke-linejoin="round"/></svg>`,
-  cozyS: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M20 50 L20 88 L80 88 L80 50" fill="#B9E6C9" stroke="#5A3848" stroke-width="7" stroke-linejoin="round"/><path d="M8 54 L50 16 L92 54 Z" fill="#7FD3A8" stroke="#5A3848" stroke-width="7" stroke-linejoin="round"/></svg>`
+  joyS: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M50 88 C16 64 6 44 14 28 C22 12 42 12 50 28 C58 12 78 12 86 28 C94 44 84 64 50 88 Z" fill="#FF5CA8" stroke="#2A1630" stroke-width="7" stroke-linejoin="round"/></svg>`,
+  cozyS: `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M20 50 L20 88 L80 88 L80 50" fill="#B1EEC7" stroke="#2A1630" stroke-width="7" stroke-linejoin="round"/><path d="M8 54 L50 16 L92 54 Z" fill="#6FE3A8" stroke="#2A1630" stroke-width="7" stroke-linejoin="round"/></svg>`
 };
 function meter(icoKey, value, cls, label) {
   const v = Math.round(value);
@@ -4988,26 +5022,26 @@ function openStatusSheet() {
   }, { live: true });
 }
 /* ===================== Капсульный автомат (がちゃがちゃ) ===================== */
-const CAP_COL = { 1: ["#FFB0CD", "#AED8FF", "#A9E7CF"], 2: ["#AED8FF", "#D8BDFF"], 3: ["#FFD84D"] };
+const CAP_COL = { 1: ["#FFB8DA", "#9FD8FF", "#9EF2D1"], 2: ["#9FD8FF", "#C9B6FF"], 3: ["#FFE45C"] };
 function gachaMachine(big) {
-  const caps = [[70, 70, "#FFB0CD"], [100, 62, "#AED8FF"], [130, 72, "#FFE27A"], [82, 100, "#D8BDFF"], [114, 100, "#A9E7CF"], [58, 104, "#FFE27A"], [142, 104, "#FFB0CD"], [98, 126, "#FFB0CD"], [126, 128, "#AED8FF"], [72, 128, "#A9E7CF"]];
-  const cap = ([x, y, c]) => `<g><circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="#5A3848" stroke-width="3"/><path d="M${x - 13} ${y} A13 13 0 0 1 ${x + 13} ${y} Z" fill="${c}" stroke="#5A3848" stroke-width="3" stroke-linejoin="round"/><ellipse cx="${x - 5}" cy="${y - 6}" rx="3.4" ry="2" fill="#fff" opacity=".8"/></g>`;
+  const caps = [[70, 70, "#FFB8DA"], [100, 62, "#9FD8FF"], [130, 72, "#FFE45C"], [82, 100, "#C9B6FF"], [114, 100, "#9EF2D1"], [58, 104, "#FFE45C"], [142, 104, "#FFB8DA"], [98, 126, "#FFB8DA"], [126, 128, "#9FD8FF"], [72, 128, "#9EF2D1"]];
+  const cap = ([x, y, c]) => `<g><circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="#2A1630" stroke-width="3"/><path d="M${x - 13} ${y} A13 13 0 0 1 ${x + 13} ${y} Z" fill="${c}" stroke="#2A1630" stroke-width="3" stroke-linejoin="round"/><ellipse cx="${x - 5}" cy="${y - 6}" rx="3.4" ry="2" fill="#fff" opacity=".8"/></g>`;
   return svgNode(`<svg viewBox="0 0 200 250" class="g-machine${big ? " big" : ""}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <path d="M78 24 Q100 6 122 24 Z" fill="#FF9EC0" stroke="#5A3848" stroke-width="4" stroke-linejoin="round"/><path d="M100 4 c-4-6-12-3-10 3 1 4 10 9 10 9s9-5 10-9c2-6-6-9-10-3z" fill="#FF7FA8" stroke="#5A3848" stroke-width="2.4"/>
-    <circle cx="100" cy="94" r="74" fill="#EAF6FF" stroke="#5A3848" stroke-width="5"/>
+    <path d="M78 24 Q100 6 122 24 Z" fill="#FF8FC4" stroke="#2A1630" stroke-width="4" stroke-linejoin="round"/><path d="M100 4 c-4-6-12-3-10 3 1 4 10 9 10 9s9-5 10-9c2-6-6-9-10-3z" fill="#FF5CA8" stroke="#2A1630" stroke-width="2.4"/>
+    <circle cx="100" cy="94" r="74" fill="#EAF6FF" stroke="#2A1630" stroke-width="5"/>
     <g class="g-caps">${caps.map(cap).join("")}</g>
     <path d="M52 52 Q70 30 96 26" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".8"/>
-    <rect x="30" y="150" width="140" height="94" rx="24" fill="#FF9EC0" stroke="#5A3848" stroke-width="5"/>
-    <text x="100" y="178" text-anchor="middle" font-family="Klee One, serif" font-weight="600" font-size="19" fill="#fff" stroke="#E0558A" stroke-width="3" paint-order="stroke">がちゃがちゃ</text>
-    <g class="g-handle"><circle cx="80" cy="212" r="20" fill="#fff" stroke="#5A3848" stroke-width="4"/><rect x="74" y="195" width="12" height="34" rx="6" fill="#FFE27A" stroke="#5A3848" stroke-width="3"/></g>
-    <rect x="124" y="198" width="30" height="30" rx="9" fill="#5A3848"/><rect x="128" y="202" width="22" height="10" rx="4" fill="#7A4E66"/>
+    <rect x="30" y="150" width="140" height="94" rx="24" fill="#FF8FC4" stroke="#2A1630" stroke-width="5"/>
+    <text x="100" y="178" text-anchor="middle" font-family="Klee One, serif" font-weight="600" font-size="19" fill="#fff" stroke="#F73E84" stroke-width="3" paint-order="stroke">がちゃがちゃ</text>
+    <g class="g-handle"><circle cx="80" cy="212" r="20" fill="#fff" stroke="#2A1630" stroke-width="4"/><rect x="74" y="195" width="12" height="34" rx="6" fill="#FFE45C" stroke="#2A1630" stroke-width="3"/></g>
+    <rect x="124" y="198" width="30" height="30" rx="9" fill="#2A1630"/><rect x="128" y="202" width="22" height="10" rx="4" fill="#864367"/>
   </svg>`);
 }
 function capsuleEl(r) {
   const cols = CAP_COL[r], c = cols[Math.floor(Math.random() * cols.length)];
   return svgNode(`<svg viewBox="0 0 80 80" class="g-capsule r${r}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <g class="g-bot"><path d="M8 40 A32 32 0 0 0 72 40 Z" fill="#fff" stroke="#5A3848" stroke-width="4" stroke-linejoin="round"/></g>
-    <g class="g-top"><path d="M8 40 A32 32 0 0 1 72 40 Z" fill="${c}" stroke="#5A3848" stroke-width="4" stroke-linejoin="round"/><ellipse cx="28" cy="22" rx="8" ry="4.6" fill="#fff" opacity=".8" transform="rotate(-25 28 22)"/>${r === 3 ? `<path d="M52 16 l2 4.4 4.4 2 -4.4 2 -2 4.4 -2 -4.4 -4.4 -2 4.4 -2z" fill="#fff"/>` : ""}</g>
+    <g class="g-bot"><path d="M8 40 A32 32 0 0 0 72 40 Z" fill="#fff" stroke="#2A1630" stroke-width="4" stroke-linejoin="round"/></g>
+    <g class="g-top"><path d="M8 40 A32 32 0 0 1 72 40 Z" fill="${c}" stroke="#2A1630" stroke-width="4" stroke-linejoin="round"/><ellipse cx="28" cy="22" rx="8" ry="4.6" fill="#fff" opacity=".8" transform="rotate(-25 28 22)"/>${r === 3 ? `<path d="M52 16 l2 4.4 4.4 2 -4.4 2 -2 4.4 -2 -4.4 -4.4 -2 4.4 -2z" fill="#fff"/>` : ""}</g>
   </svg>`);
 }
 function gachaPreview(id, mood = "normal") {
@@ -5103,8 +5137,8 @@ function openGacha() {
 }
 
 /* Игра «Заказы Мони» (ちゅうもん): пишешь слова хираганой от руки */
-const CW_ICON = `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g stroke="#5A3848" stroke-width="4"><rect x="12" y="30" width="22" height="22" rx="4" fill="#fff"/><rect x="34" y="30" width="22" height="22" rx="4" fill="#FFE0EC"/><rect x="56" y="30" width="22" height="22" rx="4" fill="#fff"/><rect x="34" y="8" width="22" height="22" rx="4" fill="#fff"/><rect x="34" y="52" width="22" height="22" rx="4" fill="#fff"/><rect x="34" y="74" width="22" height="22" rx="4" fill="#fff"/></g><text x="45" y="48" font-size="15" text-anchor="middle" font-family="Klee One, serif" font-weight="600" fill="#5A3848">あ</text><text x="67" y="48" font-size="15" text-anchor="middle" font-family="Klee One, serif" font-weight="600" fill="#5A3848">い</text></svg>`;
-const ORDER_ICON = `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M22 12 H78 V88 L70 82 L62 88 L54 82 L46 88 L38 82 L30 88 L22 82 Z" fill="#FFFDF6" stroke="#5A3848" stroke-width="5" stroke-linejoin="round"/><path d="M32 30 H68 M32 44 H60 M32 58 H64" stroke="#FFB0CD" stroke-width="5" stroke-linecap="round"/><text x="50" y="27" font-size="0"> </text><path d="M64 66 l14 -26 6 4 -14 26 -8 4z" fill="#FF7FA8" stroke="#5A3848" stroke-width="4" stroke-linejoin="round"/></svg>`;
+const CW_ICON = `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g stroke="#2A1630" stroke-width="4"><rect x="12" y="30" width="22" height="22" rx="4" fill="#fff"/><rect x="34" y="30" width="22" height="22" rx="4" fill="#FFE0EC"/><rect x="56" y="30" width="22" height="22" rx="4" fill="#fff"/><rect x="34" y="8" width="22" height="22" rx="4" fill="#fff"/><rect x="34" y="52" width="22" height="22" rx="4" fill="#fff"/><rect x="34" y="74" width="22" height="22" rx="4" fill="#fff"/></g><text x="45" y="48" font-size="15" text-anchor="middle" font-family="Klee One, serif" font-weight="600" fill="#2A1630">あ</text><text x="67" y="48" font-size="15" text-anchor="middle" font-family="Klee One, serif" font-weight="600" fill="#2A1630">い</text></svg>`;
+const ORDER_ICON = `<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M22 12 H78 V88 L70 82 L62 88 L54 82 L46 88 L38 82 L30 88 L22 82 Z" fill="#FFFDF6" stroke="#2A1630" stroke-width="5" stroke-linejoin="round"/><path d="M32 30 H68 M32 44 H60 M32 58 H64" stroke="#FFB8DA" stroke-width="5" stroke-linecap="round"/><text x="50" y="27" font-size="0"> </text><path d="M64 66 l14 -26 6 4 -14 26 -8 4z" fill="#FF5CA8" stroke="#2A1630" stroke-width="4" stroke-linejoin="round"/></svg>`;
 // Что Моня может заказать в лавочке: только вещи — еда, напитки, одежда, предметы. [слово, чтение, перевод, картинка]
 const ORDER_ITEMS = [
   ["すし", "суси", "суси", "🍣"], ["おちゃ", "отя", "чай", "🍵"], ["みず", "мидзу", "вода", "💧"], ["しお", "сио", "соль", "🧂"],
@@ -5127,7 +5161,7 @@ const ICON_FROM_FOOD = { "すし": "sushi", "いちご": "ichigo", "おにぎり
 function wordIcon(w, cls = "") {
   if (w[0] === "#") return numBadge(w.slice(1), cls);
   const inner = WordIcons.get(w) || (ICON_FROM_FOOD[w] && FOOD_ICONS[ICON_FROM_FOOD[w]]);
-  if (inner) return svgNode(`<svg viewBox="0 0 100 100" class="word-ico ${cls}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`);
+  if (inner) return inkShadow(svgNode(`<svg viewBox="0 0 100 100" class="word-ico ${cls}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`), 3.5);
   return h("span", { class: "word-emo " + cls, "aria-hidden": "true" }, WORD_EMO[w] || (CW_WORDS.find((x) => x[0] === w) || [])[3] || "🎁");
 }
 // вещи, все знаки которых уже выучены (маленькие ゃゅょっ — если выучен большой знак)
@@ -10094,6 +10128,8 @@ function homeView() {
     if (curScript() === "hira" && nextLessonIndex("kata") === 0) actions.append(h("button", { class: "btn primary", type: "button", onclick: () => setScript("kata") }, "Начать катакану"));
   }
   today.append(actions);
+  // Моня выглядывает из-за края карточки «Сегодня», как в концепции «Пурикура»
+  today.append(h("div", { class: "today-peek", "aria-hidden": "true" }, mascot(due.length ? "happy" : "normal")));
   today.append(h("div", { class: "stats num" },
     h("span", {}, "Знаков: ", h("b", {}, `${nLearned}/${scriptKana().length}`)),
     h("span", {}, "Уроков: ", h("b", {}, `${nDone}/${LL.length}`)),
