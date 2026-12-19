@@ -30,14 +30,14 @@ pt = t[:a] + fonts + t[b:]
 app = fill(pt, True)
 split = app.index('<div class="wrap" id="app">')
 head_extra = ('<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
-  '<meta name="theme-color" content="#FFD9E6">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
+  '<meta name="theme-color" content="#FFE9F3">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n'
   '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Котомо">\n'
   '<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="apple-touch-icon.png">\n<link rel="icon" type="image/png" href="icon-192.png">\n')
 html = '<!doctype html>\n<html lang="ru">\n<head>\n' + head_extra + app[:split] + '\n</head>\n<body>\n' + app[split:] + '\n</body>\n</html>\n'
 open(f'{OUT}/index.html', 'w', encoding='utf-8').write(html)
 
 manifest = {"name": "Котомо · ことも", "short_name": "Котомо", "start_url": "./", "scope": "./", "display": "standalone",
-  "orientation": "portrait", "background_color": "#FFEDF3", "theme_color": "#FFD9E6", "lang": "ru",
+  "orientation": "portrait", "background_color": "#FFE9F3", "theme_color": "#FFE9F3", "lang": "ru",
   "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
             {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
             {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
