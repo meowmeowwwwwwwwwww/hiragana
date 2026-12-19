@@ -758,6 +758,13 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .v-theme .v-cat-main b { font-size: 15px; }
 .v-theme .v-cat-n { font-size: 14px; }
 .v-theme-tags { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 18px; }
+.v-drill { border-style: dashed; background: rgb(255 255 255 / .7); }
+.v-sec .v-chev.side, .v-chev.side { transform: rotate(-45deg) translate(-1px, -1px); }
+.v-cat-main .muted.nd-sub { font-family: var(--ui); }
+.nd-list { display: grid; gap: 8px; margin-top: 12px; }
+.nd-hint { margin-top: 10px; }
+.nd-hint .btn { display: flex; margin-top: 8px; }
+.num-miss { display: grid; gap: 6px; text-align: left; }
 .v-tag { font-style: normal; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
 .v-tag.new { background: #FFF1C4; color: #A9781A; }
 .v-tag.due { background: #FFD3E2; color: var(--primary-deep); }
@@ -1067,23 +1074,6 @@ details.how .how-body { display: grid; gap: 10px; margin-top: 12px; max-width: 6
 .v-rule { display: flex; gap: 12px; align-items: center; padding: 8px 12px; border-radius: 18px; background: rgb(255 255 255 / .8); }
 .v-rule b { font-family: var(--kana); font-size: 22px; font-weight: 600; }
 .v-rule p { margin: 2px 0 0; font-size: 14px; }
-.num-plan { display: flex; flex-wrap: wrap; gap: 6px; }
-.num-plan span { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 5px; border-radius: 999px; background: #fff; font-weight: 800; font-size: 14px; box-shadow: 0 2px 0 var(--line); }
-.num-plan b { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 12px; }
-.num-known { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
-.num-known > span { display: inline-flex; align-items: baseline; gap: 4px; padding: 4px 10px; border-radius: 999px; background: rgb(255 255 255 / .6); color: var(--muted); font-size: 14px; }
-.num-known > span.seen { background: #fff; color: var(--ink); }
-.num-known > span.cur { background: var(--primary); color: #fff; }
-.num-known [lang] { font-family: var(--kana); font-size: 14px; }
-.num-meet { gap: 10px; }
-.num-hero { display: flex; align-items: center; justify-content: center; gap: 16px; }
-.num-digit { font-size: 88px; font-weight: 800; line-height: 1; color: var(--primary); text-shadow: 0 3px 0 #fff, 3px 0 0 #fff, -3px 0 0 #fff, 0 -3px 0 #fff; }
-.num-berries { display: grid; grid-template-columns: repeat(5, 30px); gap: 4px; }
-.num-berry { width: 30px; height: 30px; filter: none; }
-.num-times { white-space: nowrap; font-size: 24px; font-weight: 800; color: var(--muted); background: #fff; padding: 6px 12px; border-radius: 16px; }
-.num-times b { color: var(--ink); }
-.num-digit.long { font-size: 64px; white-space: nowrap; }
-.num-word { font-family: var(--kana); font-weight: 600; font-size: 64px; line-height: 1.15; color: var(--ink); }
 .small-kana { font-size: .8em; }
 .choice-card { display: grid; place-items: center; min-height: 120px; padding: 10px 14px; border-radius: 26px; background: #fff; border: 3px solid #fff; box-shadow: var(--shadow); font-weight: 800; color: var(--ink); }
 .choice-card.num { font-size: 64px; color: var(--primary); }
@@ -1365,7 +1355,7 @@ ruby.kj rt { font-family: var(--ui, inherit); font-size: .48em; font-weight: 700
       <span id="brand-mascot"></span>
       <div>
         <h1 id="brand-t">Тетрадь хираганы</h1>
-        <p><span id="brand-n">13 уроков</span> с <span id="brand-pet">Моней</span> <span class="kao">(&gt;ᴗ&lt;)♡</span></p>
+        <p><span id="brand-n">12 уроков</span> с <span id="brand-pet">Моней</span> <span class="kao">(&gt;ᴗ&lt;)♡</span></p>
       </div>
     </div>
   </header>
@@ -3446,9 +3436,6 @@ const LESSONS = [
   { title: "Слияния, маленькая っ и итоговая проверка", kana: "", kind: "yoon",
     tip: "Маленькие ゃ ゅ ょ сливаются с предыдущим знаком, маленькая っ удваивает согласный. В конце — 15 случайных знаков по памяти.",
     words: [["きょう","кё:","kyō","сегодня"],["おちゃ","отя","ocha","чай"],["しゃしん","сясин","shashin","фотография"],["でんしゃ","дэнся","densha","электричка"],["ひゃく","хяку","hyaku","сто"],["きって","киттэ","kitte","почтовая марка"],["ざっし","дзасси","zasshi","журнал"],["がっこう","гакко:","gakkō","школа"],["ちょっと","тётто","chotto","немного"],["りょこう","рёко:","ryokō","путешествие"]] },
-  { title: "Цифры", kana: "", kind: "numbers",
-    tip: "Числа учим порциями: 1–5, 6–10, потом сто, тысяча и десять тысяч. А из этих слов, как из конструктора, складывается любое число.",
-    words: [] }
 ];
 // ===== Катакана =====
 const KATA_LESSONS = [
@@ -3593,29 +3580,6 @@ Object.assign(MNEMO, {
   "ン": "*Н*-н-н… пуск! Ракета взлетает снизу вверх. У ソ черта падает сверху вниз."
 });
 // Числа: [цифры, хирагана, чтение кириллицей, латиницей, другие чтения]
-const NUMS = [
-  ["1", "いち", "ити", "ichi"], ["2", "に", "ни", "ni"], ["3", "さん", "сан", "san"], ["4", "よん", "ён", "yon", "し «си» — реже"],
-  ["5", "ご", "го", "go"], ["6", "ろく", "року", "roku"], ["7", "なな", "нана", "nana", "しち «сити» — тоже можно"], ["8", "はち", "хати", "hachi"],
-  ["9", "きゅう", "кю:", "kyū", "く «ку» — реже"], ["10", "じゅう", "дзю:", "jū"], ["100", "ひゃく", "хяку", "hyaku"], ["1000", "せん", "сэн", "sen"], ["10000", "いちまん", "итиман", "ichiman"]
-];
-// Порции урока «Цифры» и подсказки, как запомнить (*жирным* — главное)
-const NUM_GROUPS = [["1", "2", "3", "4", "5"], ["6", "7", "8", "9", "10"], ["100", "1000", "10000"]];
-const NUM_GROUP_NAME = ["1–5", "6–10", "большие"];
-const NUM_MNEMO = {
-  "1": "*いち*ご — это клубника! Одна клубничка — *いち*.",
-  "2": "Посмотри на знак *に*: справа у него две чёрточки — как два пальчика.",
-  "3": "«*Сан*» — трое катятся на *сан*ках.",
-  "4": "«*Ён*» — *ё*жик на четырёх лапках.",
-  "5": "«*Го!*» — дай пять и вперёд!",
-  "6": "«*Року*» — *рок*-гитара: у неё шесть струн.",
-  "7": "«*Нана*» — в гамме семь нот, поём «*на-на*-на».",
-  "8": "«*Хати*» — как верный пёс *Хати*ко. А ещё はち — это пчела.",
-  "9": "«*Кю:*» — девять раз пискнула мышка: *кю*-*кю*…",
-  "10": "«*Дзю:*» — две ладошки, десять пальчиков. じゅう встретится во всех числах от 11 до 99.",
-  "100": "«*Хяку*» — будто чихнули сто раз подряд: *хя*-ап-*чху*!",
-  "1000": "«*Сэн*» — у *сэн*сэя тысяча учеников.",
-  "10000": "Десять тысяч — отдельное слово *まん*, в русском такого нет. «*Ман*» — *ман*дарины: целых 10 000 штук! А одна такая куча — *いち*まん."
-};
 const NUM_DIG = ["", "いち", "に", "さん", "よん", "ご", "ろく", "なな", "はち", "きゅう"];
 // Число → кусочки хираганы: 24 → に じゅう よん, 300 → さん びゃく, 10000 → いち まん
 function numToks(n) {
@@ -3654,6 +3618,12 @@ function numDecoys(toks) {
 }
 const rndInt = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const pick1 = (a) => a[Math.floor(Math.random() * a.length)];
+// Картинка числа: цифры на «тетрадном» квадрате
+function numBadge(d, cls = "") {
+  const t = fmtNum(d), fs = t.length > 4 ? 26 : t.length > 3 ? 32 : t.length > 2 ? 40 : 52;
+  return svgNode(`<svg viewBox="0 0 100 100" class="word-ico num-badge ${cls}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="12" width="84" height="76" rx="20" fill="#FFF0F5" stroke="#FFD0E1" stroke-width="4"/><text x="50" y="${52 + fs * 0.36}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="#FF6F9F" font-family="Nunito, system-ui, sans-serif">${t}</text></svg>`);
+}
+const fmtNum = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 // Похожие числа для выбора ответа: переставленные цифры, ±10, другая цифра в одном разряде
 function numLookalikes(n, k = 3) {
   const out = new Set(), s = String(n);
@@ -3956,7 +3926,26 @@ const VOCAB_WORDS = [
   { w: "とお", cyr: "то:", lat: "too", ru: "десять (штук)", mn: "Десять — *то:*, коротко и без つ.", trap: "Долгое «о:» здесь через お: とお (не とう)." },
   { w: "いくつ", cyr: "икуцу", lat: "ikutsu", ru: "сколько (штук)?", mn: "*Ику*ра — сколько *цу*? «*икуцу*». Для людей — なんにん.", trap: "いくつ — сколько вещей. Сколько людей — なんにん." },
   { w: "ちかく", cyr: "тикаку", lat: "chikaku", ru: "рядом, поблизости", mn: "*Чик* — и *каку*ю минуту уже рядом: «*тикаку*». ちかく に こうえん が あります." },
-  { w: "やすみ", cyr: "ясуми", lat: "yasumi", ru: "выходной, каникулы, отдых", mn: "*Я*-*сум*ку бросила — выходной! «*ясуми*». やすみ に あそびに きて ください." }
+  { w: "やすみ", cyr: "ясуми", lat: "yasumi", ru: "выходной, каникулы, отдых", mn: "*Я*-*сум*ку бросила — выходной! «*ясуми*». やすみ に あそびに きて ください." },
+  // Числа. id — ключ в повторении и картинка-цифра (さん «три» и さん «-сан» пишутся одинаково), d — само число
+  { id: "#1", d: "1", w: "いち", cyr: "ити", lat: "ichi", ru: "один", mn: "*いち*ご — это клубника! Одна клубничка — *いち*." },
+  { id: "#2", d: "2", w: "に", cyr: "ни", lat: "ni", ru: "два", mn: "Посмотри на знак *に*: справа у него две чёрточки — как два пальчика." },
+  { id: "#3", d: "3", w: "さん", cyr: "сан", lat: "san", ru: "три", mn: "«*Сан*» — трое катятся на *сан*ках. Звучит как вежливое -さん, но это другое слово." },
+  { id: "#4", d: "4", w: "よん", cyr: "ён", lat: "yon", ru: "четыре", mn: "«*Ён*» — *ё*жик на четырёх лапках.", trap: "Есть и чтение し «си», но в счёте говорят よん: し звучит как «смерть»." },
+  { id: "#5", d: "5", w: "ご", cyr: "го", lat: "go", ru: "пять", mn: "«*Го!*» — дай пять и вперёд!" },
+  { id: "#6", d: "6", w: "ろく", cyr: "року", lat: "roku", ru: "шесть", mn: "«*Року*» — *рок*-гитара: у неё шесть струн." },
+  { id: "#7", d: "7", w: "なな", cyr: "нана", lat: "nana", ru: "семь", mn: "«*Нана*» — в гамме семь нот, поём «*на-на*-на».", trap: "Бывает и しち «сити», но его легко спутать с いち. В счёте надёжнее なな." },
+  { id: "#8", d: "8", w: "はち", cyr: "хати", lat: "hachi", ru: "восемь", mn: "«*Хати*» — как верный пёс *Хати*ко. А ещё はち — это пчела." },
+  { id: "#9", d: "9", w: "きゅう", cyr: "кю:", lat: "kyū", ru: "девять", mn: "«*Кю:*» — девять раз пискнула мышка: *кю*-*кю*…", trap: "Маленькая ゅ и долгое う: き・ゅ・う. Бывает и чтение く «ку» — реже." },
+  { id: "#10", d: "10", w: "じゅう", cyr: "дзю:", lat: "jū", ru: "десять", mn: "«*Дзю:*» — две ладошки, десять пальчиков. じゅう встретится во всех числах от 11 до 99.", trap: "Маленькая ゅ и долгое う: じ・ゅ・う." },
+  { id: "#100", d: "100", w: "ひゃく", cyr: "хяку", lat: "hyaku", ru: "сто", mn: "«*Хяку*» — будто чихнули сто раз подряд: *хя*-ап-*чху*! Сто — просто ひゃく, без いち.", trap: "Маленькая ゃ: ひゃく. С большой や вышло бы ひやく «хияку»." },
+  { id: "#300", d: "300", w: "さんびゃく", cyr: "самбяку", lat: "sanbyaku", ru: "триста", mn: "После ん звук становится звонче: さん + ひゃく → さん*びゃく*.", trap: "Не さんひゃく: после さん ひ превращается в び." },
+  { id: "#600", d: "600", w: "ろっぴゃく", cyr: "роппяку", lat: "roppyaku", ru: "шестьсот", mn: "ろく + ひゃく сжимаются: ろく теряет く, остаётся *ろっ*, а ひ получает кружок — *ろっぴゃく*.", trap: "Маленькая っ и ぴ с кружком: ろ・っ・ぴ・ゃ・く." },
+  { id: "#800", d: "800", w: "はっぴゃく", cyr: "хаппяку", lat: "happyaku", ru: "восемьсот", mn: "Как 600: はち + ひゃく → *はっぴゃく*. «*Хэппи*» — восемьсот радостей!", trap: "Маленькая っ и ぴ с кружком: は・っ・ぴ・ゃ・く." },
+  { id: "#1000", d: "1000", w: "せん", cyr: "сэн", lat: "sen", ru: "тысяча", mn: "«*Сэн*» — у *сэн*сэя тысяча учеников. Тысяча — просто せん, без いち." },
+  { id: "#3000", d: "3000", w: "さんぜん", cyr: "сандзэн", lat: "sanzen", ru: "три тысячи", mn: "Как с сотнями: после さん せ звучит звонче — さん*ぜん*.", trap: "Не さんせん: после さん — ぜ." },
+  { id: "#8000", d: "8000", w: "はっせん", cyr: "хассэн", lat: "hassen", ru: "восемь тысяч", mn: "はち + せん → *はっせん*: はち сжимается до はっ.", trap: "Маленькая っ: は・っ・せ・ん." },
+  { id: "#10000", d: "10000", w: "いちまん", cyr: "итиман", lat: "ichiman", ru: "десять тысяч", mn: "Десять тысяч — отдельное слово *まん*, в русском такого нет. «*Ман*» — *ман*дарины: целых 10 000 штук! Одна такая куча — *いち*まん.", trap: "Здесь いち нужно: いちまん, а не просто まん." }
 ];
 // Разделы и темы (вкладка «Слова»). Темы — только по смыслу (лексические поля), не по листку или азбуке. Каждое слово — ровно в одной теме;
 // новое слово добавляется в VOCAB_WORDS и в подходящую тему. sec — раздел из VOCAB_SECS. Прогресс слов не зависит от тем: тему можно менять свободно.
@@ -3966,7 +3955,7 @@ const VOCAB_SECS = [
   { id: "food", title: "Еда и напитки", jp: "たべもの", icon: "ごはん" },
   { id: "home", title: "Дом и вещи", jp: "いえ と もの", icon: "まど" },
   { id: "life", title: "Мир вокруг", jp: "まち・しぜん・じかん", icon: "やま" },
-  { id: "nums", title: "Счёт", jp: "かず", icon: "みっつ" },
+  { id: "nums", title: "Числа и счёт", jp: "かず", icon: "#123" },
   { id: "desc", title: "Действия, признаки, вопросы", jp: "どうし・けいようし", icon: "おいしい" }
 ];
 const VOCAB_CATS = [
@@ -3995,6 +3984,8 @@ const VOCAB_CATS = [
   { id: "hobby", sec: "life", title: "Хобби, музыка и спорт", jp: "しゅみ", icon: "ピアノ", words: ["マンガ", "カラオケ", "パーティー", "ピアノ", "デュエット", "モーツァルト", "ボクシング", "ヨット"] },
   { id: "nature", sec: "life", title: "Природа и животные", jp: "しぜん と どうぶつ", icon: "やま", words: ["そら", "うみ", "やま", "ハイビスカス", "いぬ", "ねこ", "ペット", "パンダ", "ゴリラ", "エンゼルフィッシュ"] },
   { id: "time", sec: "life", title: "Время", jp: "じかん", icon: "あさ", words: ["じかん", "あさ", "ひる", "よる", "きょう", "あき", "やすみ"] },
+  { id: "num1", sec: "nums", title: "Числа 1–10", jp: "いち・に・さん", icon: "#3", words: ["#1", "#2", "#3", "#4", "#5", "#6", "#7", "#8", "#9", "#10"] },
+  { id: "num100", sec: "nums", title: "Сто, тысяча, десять тысяч", jp: "ひゃく・せん・まん", icon: "#100", words: ["#100", "#300", "#600", "#800", "#1000", "#3000", "#8000", "#10000"] },
   { id: "things10", sec: "nums", title: "Счёт вещей: ひとつ…とお", jp: "ひとつ・ふたつ", icon: "みっつ", words: ["ひとつ", "ふたつ", "みっつ", "よっつ", "いつつ", "むっつ", "ななつ", "やっつ", "ここのつ", "とお"] },
   { id: "count", sec: "nums", title: "Счёт людей и возраст", jp: "にんずう と とし", icon: "さんにん", words: ["ひとり", "ふたり", "さんにん", "よにん", "ごにん", "ろくにん", "はたち"] },
   { id: "verbs", sec: "desc", title: "Глаголы: ем, пью, есть, иду", jp: "どうし", icon: "たべます", words: ["たべます", "のみます", "あります", "います", "いきます"] },
@@ -4003,11 +3994,13 @@ const VOCAB_CATS = [
   { id: "adv", sec: "desc", title: "Как часто и сколько", jp: "いつも・よく", icon: "いつも", words: ["いつも", "よく", "あまり", "すこし"] },
   { id: "questions", sec: "desc", title: "Вопросы и ответы", jp: "しつもん と こたえ", icon: "だれ", words: ["だれ", "なに", "どこ", "いくつ", "なにご", "なんさい", "なんねんせい", "なんにん", "ええ", "そう"] }
 ];
-const VOCAB_SETS = VOCAB_CATS.map((c) => Object.assign({}, c, { words: c.words.map((w) => VOCAB_WORDS.find((x) => x.w === w)) }));
+// ключ слова: обычно само слово, у чисел — id
+const vKey = (x) => x.id || x.w;
+const VOCAB_SETS = VOCAB_CATS.map((c) => Object.assign({}, c, { words: c.words.map((k) => VOCAB_WORDS.find((x) => vKey(x) === k)) }));
 const VOCAB_ALL = VOCAB_SETS.flatMap((x) => x.words);
 const VOCAB_EVERY = { id: "all", title: "Все слова", jp: "ぜんぶ", words: VOCAB_ALL };
 const vSet = (id) => (id === "all" ? VOCAB_EVERY : VOCAB_SETS.find((x) => x.id === id) || VOCAB_EVERY);
-const vCatOf = (w) => (VOCAB_SETS.find((st) => st.words.some((x) => x.w === w)) || VOCAB_EVERY).id;
+const vCatOf = (k) => (VOCAB_SETS.find((st) => st.words.some((x) => vKey(x) === k)) || VOCAB_EVERY).id;
 // Неверные написания: сначала ловушки из учебника, потом похожие знаки, тэнтэн, маленькие/большие, перестановки
 const VOCAB_TRAPS = { "ソファ": ["ソフア", "ンファ", "ソハ"], "フィリピン": ["フイリピン", "フィリピソ", "ヒィリピン"], "パーティー": ["パーチー", "パテー", "パーテ"],
   "コーヒー": ["コヒー", "コーヒ", "コーピー"], "シャツ": ["シヤツ", "シャシ", "ツャツ"], "ジュース": ["ジユース", "ジュス", "シュース"], "チェーン": ["チエーン", "チェーソ", "テェーン"],
@@ -5633,12 +5626,7 @@ function startLesson(li) {
   const light = L.kind === "dakuten" || L.kind === "ext";
   const phases = [];
   phases.push({ t: "intro" });
-  if (L.kind === "numbers") {
-    for (const g of [0, 1]) phases.push({ t: "nmeet", g }, { t: "nquiz", g }, { t: "nwrite", g });
-    phases.push({ t: "nquiz", g: "mix" }, { t: "nbuild", r: "tens" });
-    phases.push({ t: "nmeet", g: 2 }, { t: "nquiz", g: 2 }, { t: "nwrite", g: 2 });
-    phases.push({ t: "nbuild", r: "big" }, { t: "nfinal" });
-  } else if (L.kind === "ext") {
+  if (L.kind === "ext") {
     // звуки из других языков: по группам — знакомство и чтение; ヴ — новый знак, его пишем
     GAIRAI.forEach((g, gi) => { phases.push({ t: "xmeet", g: gi }); if (g.kana) phases.push({ t: "meet", k: g.kana }); phases.push({ t: "xread", g: gi }); });
     phases.push({ t: "xmix" }, { t: "xwrite" });
@@ -5648,17 +5636,13 @@ function startLesson(li) {
   } else {
     phases.push({ t: "yoon" });
   }
-  if (L.kind !== "numbers") {
-    phases.push({ t: "words" });
-    if (L.kind !== "yoon") phases.push({ t: "dict" });
-    else phases.push({ t: "final" });
-  }
+  phases.push({ t: "words" });
+  if (L.kind !== "yoon") phases.push({ t: "dict" });
+  else phases.push({ t: "final" });
   phases.push({ t: "finish" });
   const stats = { wOk: 0, wTot: 0, rOk: 0, rTot: 0 };
   let pi = -1;
   let saved = lessonResume(li, sc);
-  // урок «Цифры» переделан: старое место внутри него не подходит к новым этапам
-  if (saved && L.kind === "numbers" && saved.nv !== 2) saved = null;
   let sub = null; // где продолжить внутри этапа
   // Запоминаем место в уроке после каждого шага, чтобы можно было выйти и вернуться
   const keep = (state) => {
@@ -5689,11 +5673,6 @@ function startLesson(li) {
     if (ph.t === "words") return words();
     if (ph.t === "dict") return dictation();
     if (ph.t === "final") return finalTest();
-    if (ph.t === "nmeet") return numMeet(ph.g);
-    if (ph.t === "nquiz") return numQuiz(ph.g);
-    if (ph.t === "nwrite") return numWrite(ph.g);
-    if (ph.t === "nbuild") return numBuild(ph.r);
-    if (ph.t === "nfinal") return numFinal();
     if (ph.t === "finish") return finish();
   }
 
@@ -5701,12 +5680,7 @@ function startLesson(li) {
     if (ph.t === "meet") return `знакомство с ${ph.k}`;
     if (ph.t === "xmeet") return `звуки: ${GAIRAI[ph.g].title}`;
     if (ph.t === "xread") return `читаем: ${GAIRAI[ph.g].title}`;
-    const gn = ph.g === "mix" ? "1–10" : NUM_GROUP_NAME[ph.g];
-    if (ph.t === "nmeet") return `знакомство: ${gn}`;
-    if (ph.t === "nquiz") return `узнаём числа ${gn}`;
-    if (ph.t === "nwrite") return `пишем ${gn}`;
-    if (ph.t === "nbuild") return ph.r === "tens" ? "числа до 99" : "сотни и тысячи";
-    return { nfinal: "итоговая проверка чисел", drill: "закрепление", yoon: "слияния", xmix: "звуки вперемешку", xwrite: "пишем звуки", words: "чтение слов", dict: "диктант", final: "итоговая проверка" }[ph.t] || "начало";
+    return { drill: "закрепление", yoon: "слияния", xmix: "звуки вперемешку", xwrite: "пишем звуки", words: "чтение слов", dict: "диктант", final: "итоговая проверка" }[ph.t] || "начало";
   }
   function intro() {
     sh.stage("начало");
@@ -5720,10 +5694,6 @@ function startLesson(li) {
       const [ji, dji, zu, dzu] = [..."じぢずづ"].map((c) => (isK ? toKata(c) : c));
       if (L.kana.includes(ji) || L.kana.includes(dji)) parts.push(h("p", {}, `${ji} и ${dji} читаются одинаково — «дзи», ${zu} и ${dzu} — «дзу». В словах почти всегда пишут ${ji} и ${zu}, а ${dji} и ${dzu} встречаются редко.`));
       parts.push(h("p", { class: "muted" }, "Для каждого знака: посмотри анимацию и сразу напиши по памяти. Потом закрепление, слова и короткий диктант."));
-    } else if (L.kind === "numbers") {
-      parts.push(h("div", { class: "num-plan" }, ["1–5", "6–10", "до 99", "100 · 1000 · 10 000", "сотни и тысячи"].map((x, i) => h("span", {}, h("b", { class: "num" }, String(i + 1)), x))),
-        h("p", {}, "С каждым числом сначала знакомишься: слово, звук и подсказка, как запомнить. Потом узнаёшь его среди других и пишешь рукой. Так за раз нужно удержать в голове только пять слов."),
-        h("p", { class: "muted" }, "Все знаки ты уже знаешь по урокам. Здесь главное — запомнить, какое слово за каким числом."));
     } else if (L.kind === "ext") {
       parts.push(h("p", {}, "Это звуки с листка «Катакана, практика 8»: обычный знак + маленькая гласная читаются одним слогом. フ «фу» + ァ = ファ «фа»."),
         h("div", { class: "pairs" }, ["ヴァ", "ウィ", "ファ", "ツァ", "ティ", "デュ", "シェ", "チェ"].map((y) => h("span", { class: "pair" }, h("span", { class: "ja", lang: "ja" }, y), h("span", {}, sylOpts(y, 0)[0] + " · " + sylOpts(y, 1)[0])))),
@@ -5916,186 +5886,6 @@ function startLesson(li) {
     word();
   }
 
-  // ---- урок «Цифры» ----
-  const numRow = (d) => NUMS.find((x) => x[0] === d);
-  const fmtNum = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  // наглядно: клубнички для 1–10, «10 × …» для больших
-  function numVisual(d) {
-    const n = +d;
-    if (n <= 10) return h("div", { class: "num-berries" + (n > 5 ? " two" : "") }, Array.from({ length: n }, () => berrySticker("num-berry")));
-    const parts = { 100: ["10", "10"], 1000: ["10", "100"], 10000: ["10", "1 000"] }[n];
-    return h("div", { class: "num-times" }, h("b", {}, parts[0]), " × ", h("b", {}, parts[1]));
-  }
-  function numMnemo(d) {
-    const p = h("p", { class: "mnemo-text" });
-    NUM_MNEMO[d].split("*").forEach((part, i) => p.append(i % 2 ? h("b", {}, part) : document.createTextNode(part)));
-    return h("div", { class: "mnemo" }, h("div", { class: "mnemo-title" }, heartSticker("#FFB0CD"), "Как запомнить"), p);
-  }
-  // Знакомство: по одному числу, рядом — уже пройденные из этой порции
-  function numMeet(g) {
-    const st = takeSub(), list = NUM_GROUPS[g];
-    let i = st ? st.i || 0 : 0;
-    function show() {
-      sh.stage(`знакомство · ${NUM_GROUP_NAME[g]}`); sh.count(`${i} / ${list.length}`);
-      if (i >= list.length) return next();
-      keep({ i });
-      const [d, w, cyr, lat, alt] = numRow(list[i]);
-      say(w);
-      sh.set(h("div", { class: "task" },
-        h("div", { class: "num-known" }, list.map((x, j) => h("span", { class: j < i ? "seen" : j === i ? "cur" : "" }, h("b", { class: "num" }, fmtNum(x)), j < i ? h("span", { lang: "ja" }, numRow(x)[1]) : null))),
-        h("div", { class: "meet num-meet" },
-          h("div", { class: "num-hero" }, h("div", { class: "num-digit num" + (d.length > 3 ? " long" : "") }, fmtNum(d)), numVisual(d)),
-          h("div", { class: "num-word", lang: "ja" }, kanaText(w)),
-          h("div", { class: "facts" }, h("span", {}, `${cyr} · ${lat}`), h("span", {}, nZnak([...w].length)), sayBtn(w)),
-          numMnemo(d),
-          alt ? h("p", { class: "note" }, `Бывает и другое чтение: ${alt}. В счёте говорят ${w}.`) : null),
-        h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: () => { i++; show(); } }, i + 1 < list.length ? "Следующее число" : "Проверим себя"))));
-    }
-    show();
-  }
-  // Выбор ответа из 4 вариантов; ошибка — показываем верный, число вернётся чуть позже
-  // Узнавание: каждое число в обе стороны (цифра → слово и слово → цифра)
-  function numQuiz(g) {
-    const st = takeSub();
-    const ten = NUM_GROUPS[0].concat(NUM_GROUPS[1]);
-    const pool = g === "mix" ? ten : NUM_GROUPS[g];
-    const others = g === 2 ? NUM_GROUPS[2].concat(["10"]) : g === "mix" ? ten : NUM_GROUPS[g];
-    let queue, total, doneCount;
-    if (st && st.queue) ({ queue, total, doneCount } = st);
-    else {
-      queue = g === "mix" ? shuffle(ten.slice()).slice(0, 8).map((d, j) => ({ d, dir: j % 2 ? "kd" : "dk" }))
-        : shuffle(pool.flatMap((d) => [{ d, dir: "dk" }, { d, dir: "kd" }]));
-      for (let j = 1; j < queue.length; j++) if (queue[j].d === queue[j - 1].d) { const x = (j + 2) % queue.length; [queue[j], queue[x]] = [queue[x], queue[j]]; }
-      total = queue.length; doneCount = 0;
-    }
-    function serve() {
-      sh.stage(g === "mix" ? "узнаём 1–10 вперемешку" : `узнаём ${NUM_GROUP_NAME[g]}`); sh.count(`${doneCount} / ${total}`);
-      if (!queue.length) return next();
-      keep({ queue, total, doneCount });
-      const it = queue.shift(), [d, w, cyr] = numRow(it.d);
-      const opts = shuffle([d].concat(shuffle(others.filter((x) => x !== d)).slice(0, 3)));
-      const kd = it.dir === "kd";
-      sh.set(choiceTask({
-        label: kd ? "Какое это число?" : "Как это число по-японски?",
-        show: kd ? w : fmtNum(d), showJa: kd, ja: !kd, say: w,
-        options: kd ? opts.map(fmtNum) : opts.map((x) => numRow(x)[1]), answer: kd ? fmtNum(d) : w,
-        reveal: h("span", {}, h("b", { class: "num" }, fmtNum(d)), " — ", h("span", { lang: "ja" }, kanaText(w)), ` «${cyr}»`),
-        onDone: ({ ok }) => { stats.rTot++; if (ok) { stats.rOk++; doneCount++; } else queue.splice(Math.min(queue.length, 2 + Math.floor(Math.random() * 2)), 0, it); serve(); }
-      }));
-    }
-    serve();
-  }
-  // Письмо: видишь цифру, пишешь слово по знаку; звук знака — только по подсказке
-  function numWrite(g) {
-    const st = takeSub();
-    const list = st && st.list ? st.list : shuffle(NUM_GROUPS[g].slice());
-    let wi = st ? st.wi || 0 : 0;
-    function word() {
-      sh.stage(`пишем ${NUM_GROUP_NAME[g]}`); sh.count(`${wi} / ${list.length}`);
-      if (wi >= list.length) return next();
-      keep({ list, wi });
-      const [d, w, cyr] = numRow(list[wi]), chars = [...w];
-      let ci = 0;
-      function one() {
-        const c = chars[ci], small = isSmall(c);
-        const slots = h("div", { class: "slots", "aria-label": "Число" }, chars.map((x, j) => h("span", { class: "slot" + (j < ci ? "" : " empty") + (j === ci ? " cur" : "") + (isSmall(x) ? " small" : ""), lang: "ja" }, x)));
-        const tip = h("button", { class: "hint-chip as-btn", type: "button", onclick: () => { tip.textContent = `«${cyr}»`; tip.disabled = true; } }, "как звучит?");
-        const head = h("div", { class: "task-head" }, h("div", { class: "task-label" }, "Запиши число хираганой"), h("div", { class: "task-big num" }, fmtNum(d)), h("div", { class: "task-sub" }, tip, sayBtn(w)));
-        const task = writeTask({ reward: true, k: c, mode: "memory", allowForgot: true, compact: true,
-          label: small ? `Знак ${ci + 1} из ${chars.length} — маленький, внизу клетки` : `Знак ${ci + 1} из ${chars.length}`,
-          nextLabel: ci + 1 < chars.length ? "Следующий знак" : "Готово",
-          onDone: (r) => { stats.wTot++; if (r.firstOk) stats.wOk++; ci++; if (ci < chars.length) one(); else { wi++; word(); } } });
-        sh.set(h("div", { class: "task word-task" }, head, slots, task));
-      }
-      one();
-    }
-    word();
-  }
-  // Правило перед сборкой: короткие строчки с примерами
-  const NUM_RULES = {
-    tens: { title: "Числа до 99 — как конструктор", lines: [
-      ["11–19: じゅう и единицы — «десять-один».", [11, 15]],
-      ["Десятки: сколько раз по десять + じゅう.", [20, 30]],
-      ["Всё вместе — как по-русски «два десятка четыре».", [24, 99]]] },
-    big: { title: "Сотни и тысячи", lines: [
-      ["Сотни: цифра + ひゃく. Сто — просто ひゃく, без いち.", [100, 200]],
-      ["Три особые сотни: звук становится звонче, а ろく и はち сжимаются в ろっ и はっ.", [300, 600, 800]],
-      ["Тысячи так же: цифра + せん, а тысяча — просто せん. Особые — 3000 и 8000.", [3000, 8000]],
-      ["10 000 — いちまん: японцы считают десятками тысяч.", [10000]]] }
-  };
-  function numRuleCard(r, go) {
-    const R = NUM_RULES[r];
-    sh.set(h("div", { class: "task explain" }, h("h2", {}, R.title),
-      R.lines.map(([text, ex]) => h("div", { class: "num-rule" }, h("p", {}, text),
-        ex.map((n) => { const t = numToks(n); return h("div", { class: "num-ex" }, h("b", { class: "num" }, fmtNum(n)), h("span", { class: "num-ex-toks", lang: "ja" }, t.map((x) => h("span", {}, kanaText(x)))), h("span", { class: "muted" }, numCyr(t)), sayBtn(t.join(""))); }))),
-      h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: go }, "Собрать самой"))));
-  }
-  function buildTask(n, onDone) {
-    const toks = numToks(n), need = toks.length, picked = [];
-    const tiles = shuffle(toks.map((t, j) => ({ t, id: "a" + j })).concat(numDecoys(toks).map((t, j) => ({ t, id: "d" + j }))));
-    const slots = h("div", { class: "num-slots" }), pool = h("div", { class: "num-tiles" });
-    const fb = h("div", { class: "act-bar", hidden: true });
-    let done = false, tries = 0;
-    const draw = () => {
-      slots.replaceChildren(...Array.from({ length: need }, (_, j) => h("button", { class: "num-slot" + (picked[j] ? " full" : ""), type: "button", lang: "ja", disabled: done || !picked[j], onclick: () => { picked.splice(j, 1); draw(); } }, picked[j] ? kanaText(picked[j].t) : "")));
-      pool.replaceChildren(...tiles.map((tl) => h("button", { class: "num-tile", type: "button", lang: "ja", disabled: done || picked.includes(tl) || picked.length >= need, onclick: () => { picked.push(tl); draw(); if (picked.length === need) check(); } }, kanaText(tl.t))));
-    };
-    function check() {
-      done = true; tries++; draw();
-      const ok = picked.map((x) => x.t).join("") === toks.join("");
-      if (ok && tries === 1) award(1);
-      fb.hidden = false;
-      const nextBtn = h("button", { class: "btn primary", type: "button", onclick: () => onDone(ok && tries === 1) }, "Дальше");
-      const again = h("button", { class: "btn", type: "button", onclick: () => { done = false; picked.length = 0; fb.hidden = true; draw(); } }, "Ещё раз");
-      fb.replaceChildren(
-        h("div", { class: "act-verdict " + (ok ? "ok" : "bad") }, mascot(ok ? "happy" : "sad"),
-          h("div", {}, h("div", { class: "verdict-title" }, jpTitle(ok ? "good" : "oops"), ok ? "Верно" : "Не совсем", ok && tries === 1 ? h("span", { class: "gain" }, "+1 ★") : null),
-            h("div", { class: "act-reveal" }, h("span", { lang: "ja" }, toks.map((x) => kanaText(x)).flatMap((x, i) => (i ? [" · ", ...x] : x))), ` «${numCyr(toks)}»`))),
-        ok ? nextBtn : h("div", { class: "act-row" }, again));
-      if (ok) say(toks.join(""));
-    }
-    draw();
-    return h("div", { class: "task" },
-      h("div", { class: "task-head" }, h("div", { class: "task-label" }, "Собери число из кусочков"), h("div", { class: "task-big num" }, fmtNum(n))),
-      slots, pool, fb);
-  }
-  function numBuildList(r) {
-    if (r === "tens") return shuffle([rndInt(11, 19), rndInt(11, 19), rndInt(2, 9) * 10, rndInt(2, 9) * 10, rndInt(21, 99), rndInt(21, 99), rndInt(21, 99)]);
-    return shuffle([pick1([200, 400, 500, 700, 900]), pick1([300, 600, 800]), rndInt(101, 999), pick1([2000, 4000, 5000, 6000, 7000, 9000]), pick1([3000, 8000]), rndInt(1990, 2030), pick1([10000, 20000, 30000])]);
-  }
-  function numBuild(r) {
-    const st = takeSub();
-    const list = st && st.list ? st.list : numBuildList(r);
-    let i = st ? st.i || 0 : 0;
-    function serve() {
-      sh.stage(r === "tens" ? "числа до 99" : "сотни и тысячи"); sh.count(`${i} / ${list.length}`);
-      if (i >= list.length) return next();
-      keep({ list, i });
-      sh.set(buildTask(list[i], (ok) => { stats.wTot++; if (ok) stats.wOk++; i++; serve(); }));
-    }
-    if (i === 0) numRuleCard(r, serve); else serve();
-  }
-  // Итог: вперемешку читаем составные числа (выбор) и собираем их
-  function numFinal() {
-    const st = takeSub();
-    const items = st && st.items ? st.items : shuffle([rndInt(11, 99), rndInt(11, 99), rndInt(101, 999), rndInt(1001, 9999), pick1([300, 600, 800, 3000, 8000]), rndInt(11, 99), rndInt(101, 999), rndInt(1990, 2030)]).map((n, j) => ({ n, kind: j % 2 ? "build" : "read" }));
-    let i = st ? st.i || 0 : 0;
-    function serve() {
-      sh.stage("итоговая проверка"); sh.count(`${i} / ${items.length}`);
-      if (i >= items.length) return next();
-      keep({ items, i });
-      const { n, kind } = items[i];
-      const after = (ok) => { if (kind === "read") { stats.rTot++; if (ok) stats.rOk++; } else { stats.wTot++; if (ok) stats.wOk++; } i++; serve(); };
-      if (kind === "build") return sh.set(buildTask(n, after));
-      const toks = numToks(n), w = toks.join("");
-      sh.set(choiceTask({ label: "Какое это число?", show: w, showJa: true, say: w,
-        options: shuffle([n].concat(numLookalikes(n))).map(fmtNum), answer: fmtNum(n),
-        reveal: h("span", {}, h("b", { class: "num" }, fmtNum(n)), " — ", h("span", { lang: "ja" }, toks.map((x) => kanaText(x)).flatMap((x, j) => (j ? [" · ", ...x] : x))), ` «${numCyr(toks)}»`),
-        onDone: ({ ok }) => after(ok) }));
-    }
-    serve();
-  }
-
   function finalTest() {
     const st = takeSub();
     const pool = learned(sc).filter((k) => KANA[k]);
@@ -6127,13 +5917,147 @@ function startLesson(li) {
       h("div", { class: "big-stats" },
         h("div", {}, h("b", {}, pct(stats.wOk, stats.wTot)), h("span", {}, "письмо с первой попытки")),
         h("div", {}, h("b", {}, pct(stats.rOk, stats.rTot)), h("span", {}, "чтение"))),
-      h("p", { class: "note" }, L.kind === "numbers" ? "Числа пройдены! Если в задании попадётся число вроде 47, складывай его по кусочкам: よん じゅう なな." : L.kind === "ext" ? "Теперь ты читаешь звуки из других языков: ファ, ティ, ヴァ, ツァ, デュ, チェ… Слова с листка — на вкладке «Слова», их можно повторять вместе с остальными." : kana.length ? `Новые знаки попали в повторение. Завтра начни с него: так знаки переходят в долгую память.` : `${SCRIPT_NAME[sc][1]} пройдена целиком. Дальше — только повторение по расписанию.`),
+      h("p", { class: "note" }, L.kind === "ext" ? "Теперь ты читаешь звуки из других языков: ファ, ティ, ヴァ, ツァ, デュ, チェ… Слова с листка — на вкладке «Слова», их можно повторять вместе с остальными." : kana.length ? `Новые знаки попали в повторение. Завтра начни с него: так знаки переходят в долгую память.` : `${SCRIPT_NAME[sc][1]} пройдена целиком. Дальше — только повторение по расписанию.`),
       h("div", { class: "row", style: "justify-content:center" },
         h("button", { class: "btn primary", type: "button", onclick: () => closeShell() }, "К урокам"),
         nxt >= 0 && nxt !== li ? h("button", { class: "btn", type: "button", onclick: () => { closeShell(); startLesson(nxt); } }, `Урок ${nxt + 1}`) : null)));
   }
 
   next();
+}
+
+/* ===================== Тренажёр «Как складываются числа» ===================== */
+// Слова-числа (1–10, сто, тысяча, まん) учатся в «Словах» с повторением. Здесь — система: из них собираются 24, 300, 1990.
+// Сначала правило с примерами, потом сборка из кусочков (это и есть письмо: в каком порядке и с какими звуками),
+// между ними — чтение: видишь число хираганой, выбираешь цифрами. Ошибка — число вернётся в конце ещё раз.
+const NUM_RULES = {
+  tens: { title: "Числа до 99 — как конструктор", lines: [
+    ["11–19: じゅう и единицы — «десять-один».", [11, 15]],
+    ["Десятки: сколько раз по десять + じゅう.", [20, 30]],
+    ["Всё вместе — как по-русски «два десятка четыре».", [24, 99]]] },
+  big: { title: "Сотни и тысячи", lines: [
+    ["Сотни: цифра + ひゃく. Сто — просто ひゃく, без いち.", [100, 200]],
+    ["Три особые сотни: звук становится звонче, а ろく и はち сжимаются в ろっ и はっ.", [300, 600, 800]],
+    ["Тысячи так же: цифра + せん, а тысяча — просто せん. Особые — 3000 и 8000.", [3000, 8000]],
+    ["10 000 — いちまん: японцы считают десятками тысяч.", [10000]]] }
+};
+const NUM_DRILLS = [
+  { id: "tens", title: "Числа до 99", sub: "11, 20, 47: じゅう как конструктор", ex: 47 },
+  { id: "big", title: "Сотни и тысячи", sub: "300, 800, 3000: особые звуки", ex: 300 },
+  { id: "mix", title: "Вперемешку", sub: "24, 650, 1990: читаем и собираем", ex: 1990 }
+];
+const numToksLine = (toks) => h("span", { lang: "ja" }, toks.map((x) => kanaText(x)).flatMap((x, i) => (i ? [" · ", ...x] : x)));
+function numRuleCard(r, go) {
+  const R = NUM_RULES[r];
+  return h("div", { class: "task explain" }, h("h2", {}, R.title),
+    R.lines.map(([text, ex]) => h("div", { class: "num-rule" }, h("p", {}, text),
+      ex.map((n) => { const t = numToks(n); return h("div", { class: "num-ex" }, h("b", { class: "num" }, fmtNum(n)), h("span", { class: "num-ex-toks", lang: "ja" }, t.map((x) => h("span", {}, kanaText(x)))), h("span", { class: "muted" }, numCyr(t)), sayBtn(t.join(""))); }))),
+    h("div", { class: "row", style: "justify-content:center" }, h("button", { class: "btn primary", type: "button", onclick: go }, "Собрать самой")));
+}
+// Сборка числа из кусочков хираганы; среди кусочков — похожие по звуку ловушки (ひゃく/びゃく/ぴゃく…)
+function numBuildTask(n, onDone) {
+  const toks = numToks(n), need = toks.length, picked = [];
+  const tiles = shuffle(toks.map((t, j) => ({ t, id: "a" + j })).concat(numDecoys(toks).map((t, j) => ({ t, id: "d" + j }))));
+  const slots = h("div", { class: "num-slots" }), pool = h("div", { class: "num-tiles" });
+  const fb = h("div", { class: "act-bar", hidden: true });
+  let done = false, tries = 0;
+  const draw = () => {
+    slots.replaceChildren(...Array.from({ length: need }, (_, j) => h("button", { class: "num-slot" + (picked[j] ? " full" : ""), type: "button", lang: "ja", disabled: done || !picked[j], onclick: () => { picked.splice(j, 1); draw(); } }, picked[j] ? kanaText(picked[j].t) : "")));
+    pool.replaceChildren(...tiles.map((tl) => h("button", { class: "num-tile", type: "button", lang: "ja", disabled: done || picked.includes(tl) || picked.length >= need, onclick: () => { picked.push(tl); draw(); if (picked.length === need) check(); } }, kanaText(tl.t))));
+  };
+  function check() {
+    done = true; tries++; draw();
+    const ok = picked.map((x) => x.t).join("") === toks.join("");
+    if (ok && tries === 1) award(1);
+    fb.hidden = false;
+    const nextBtn = h("button", { class: "btn primary", type: "button", onclick: () => onDone(tries === 1) }, "Дальше");
+    const again = h("button", { class: "btn", type: "button", onclick: () => { done = false; picked.length = 0; fb.hidden = true; draw(); } }, "Ещё раз");
+    fb.replaceChildren(
+      h("div", { class: "act-verdict " + (ok ? "ok" : "bad") }, mascot(ok ? "happy" : "sad"),
+        h("div", {}, h("div", { class: "verdict-title" }, jpTitle(ok ? "good" : "oops"), ok ? "Верно" : "Не совсем", ok && tries === 1 ? h("span", { class: "gain" }, "+1 ★") : null),
+          h("div", { class: "act-reveal" }, numToksLine(toks), ` «${numCyr(toks)}»`))),
+      ok ? nextBtn : h("div", { class: "act-row" }, again));
+    if (ok) say(toks.join(""));
+  }
+  draw();
+  return h("div", { class: "task" },
+    h("div", { class: "task-head" }, h("div", { class: "task-label" }, "Собери число из кусочков"), h("div", { class: "task-big num" }, fmtNum(n))),
+    slots, pool, fb);
+}
+function numReadTask(n, onDone) {
+  const toks = numToks(n), w = toks.join("");
+  return choiceTask({ label: "Какое это число?", show: w, showJa: true, say: w,
+    options: shuffle([n].concat(numLookalikes(n))).map(fmtNum), answer: fmtNum(n),
+    reveal: h("span", {}, h("b", { class: "num" }, fmtNum(n)), " — ", numToksLine(toks), ` «${numCyr(toks)}»`),
+    onDone: ({ ok }) => onDone(ok) });
+}
+function numDrillNums(r) {
+  if (r === "tens") return [rndInt(11, 19), rndInt(11, 19), rndInt(2, 9) * 10, rndInt(2, 9) * 10, rndInt(21, 99), rndInt(21, 99), rndInt(21, 99), rndInt(21, 99), rndInt(11, 99), rndInt(11, 99)];
+  if (r === "big") return [pick1([200, 400, 500, 700, 900]), pick1([300, 600, 800]), pick1([300, 600, 800]), rndInt(101, 999), rndInt(101, 999), pick1([2000, 4000, 5000, 6000, 7000, 9000]), pick1([3000, 8000]), rndInt(1001, 9999), rndInt(1990, 2030), pick1([10000, 20000, 30000])];
+  return [rndInt(11, 99), rndInt(11, 99), rndInt(101, 999), rndInt(101, 999), pick1([300, 600, 800, 3000, 8000]), rndInt(1001, 9999), rndInt(1990, 2030), rndInt(11, 99), rndInt(101, 999), pick1([10000, 20000, 50000])];
+}
+function startNumDrill(r) {
+  const D = NUM_DRILLS.find((x) => x.id === r);
+  const sh = openShell("Числа");
+  const nums = [...new Set(numDrillNums(r))];
+  // первые два — сборка (сразу после правила), дальше сборка и чтение вперемешку
+  const queue = nums.map((n, j) => ({ n, kind: j < 2 ? "build" : j % 3 === 2 ? "read" : "build" }));
+  queue.splice(2, queue.length - 2, ...shuffle(queue.slice(2)));
+  const total = queue.length, misses = [];
+  let done = 0, ok1 = 0;
+  const serve = () => {
+    sh.progress(done / total); sh.count(`${done} / ${total}`);
+    if (!queue.length) return finish();
+    const it = queue.shift();
+    sh.stage(it.re ? "ещё раз" : D.title.toLowerCase());
+    const after = (ok) => {
+      if (!it.re) { done++; if (ok) ok1++; else { misses.push(it.n); queue.push({ n: it.n, kind: "build", re: true }); } }
+      serve();
+    };
+    sh.set(it.kind === "build" ? numBuildTask(it.n, after) : numReadTask(it.n, after));
+  };
+  function finish() {
+    sh.progress(1); sh.stage("готово"); sh.count("");
+    if (!S.nd) S.nd = {};
+    S.nd[r] = { at: Date.now(), ok: ok1, tot: total };
+    save();
+    sh.set(h("div", { class: "summary" },
+      h("div", { class: "say-row" }, mascot("happy", true), bubble(ok1 === total ? "congrats" : "good", ok1 === total ? "Без ошибок!" : "Хорошо!")),
+      h("h2", {}, D.title),
+      h("div", { class: "big-stats" }, h("div", {}, h("b", {}, `${ok1}/${total}`), h("span", {}, "верно с первого раза"))),
+      misses.length ? h("div", {}, h("p", { class: "muted" }, "Были ошибки:"), h("div", { class: "num-miss" }, misses.map((n) => { const t = numToks(n); return h("div", { class: "num-ex" }, h("b", { class: "num" }, fmtNum(n)), h("span", { class: "num-ex-toks", lang: "ja" }, t.map((x) => h("span", {}, kanaText(x)))), h("span", { class: "muted" }, numCyr(t))); }))) : null,
+      h("p", { class: "note" }, "Числа здесь каждый раз новые, так что тренажёр можно проходить сколько угодно. Сами слова-числа повторяются по расписанию вместе с остальными словами."),
+      h("div", { class: "row", style: "justify-content:center" },
+        h("button", { class: "btn primary", type: "button", onclick: () => { closeShell(); startNumDrill(r); } }, "Ещё раз"),
+        h("button", { class: "btn", type: "button", onclick: () => closeShell() }, "Готово"))));
+  }
+  if (r === "mix") serve();
+  else sh.set(numRuleCard(r, serve)), sh.stage("правило"), sh.count(`0 / ${total}`);
+}
+function numDrillSheet() {
+  openSheet("Как складываются числа", (close) => {
+    const base = vSet("num1"), started = vStartedN(base.words);
+    const go = (f) => () => { close(); setTimeout(f, 60); };
+    return [
+      h("div", { class: "sheet-head" }, h("div", {}, h("div", { class: "eyebrow", lang: "ja" }, "かず の くみたて"), h("h2", {}, "Как складываются числа")), h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))),
+      h("p", { class: "v-line" }, "Любое число собирается из слов-чисел, как из конструктора: 47 — よん じゅう なな, «четыре десятка семь». Здесь тренируется сама система: числа каждый раз новые, а расписание слов не сдвигается."),
+      started < base.words.length ? h("div", { class: "v-trap nd-hint" }, "Сначала стоит выучить слова темы «Числа 1–10»: из них собирается всё остальное.",
+        h("button", { class: "btn", type: "button", onclick: go(() => catSheet(base)) }, "Открыть тему")) : null,
+      h("div", { class: "nd-list" }, NUM_DRILLS.map((D) => {
+        const last = S.nd && S.nd[D.id];
+        return h("button", { class: "v-cat v-theme", type: "button", onclick: go(() => startNumDrill(D.id)) },
+          numBadge(String(D.ex), "v-theme-ico"),
+          h("span", { class: "v-cat-main" }, h("b", {}, D.title), h("span", { class: "muted nd-sub" }, D.sub)),
+          last ? h("span", { class: "v-cat-n num" }, `${last.ok}/${last.tot}`) : null);
+      }))].filter(Boolean);
+  });
+}
+function vNumDrillRow() {
+  return h("button", { class: "v-cat v-theme v-drill", type: "button", onclick: numDrillSheet },
+    numBadge("47", "v-theme-ico"),
+    h("span", { class: "v-cat-main" }, h("b", {}, "Как складываются числа"),
+      h("span", { class: "v-theme-tags" }, h("i", { class: "v-tag" }, "тренажёр"), h("span", { class: "muted nd-sub" }, "24 · 300 · 1990"))),
+    h("span", { class: "v-chev side", "aria-hidden": "true" }));
 }
 
 /* ===================== Повторение ===================== */
@@ -6865,6 +6789,7 @@ const WORD_EMO = Object.fromEntries(ORDER_ITEMS.map((x) => [x[0], x[3]]));
 // Рисунок слова в стиле тетради (icons.js или иконки еды из магазина); если рисунка нет — эмодзи
 const ICON_FROM_FOOD = { "すし": "sushi", "いちご": "ichigo", "おにぎり": "onigiri", "にく": "niku", "だんご": "dango", "もち": "mochi", "ほね": "hone" };
 function wordIcon(w, cls = "") {
+  if (w[0] === "#") return numBadge(w.slice(1), cls);
   const inner = WordIcons.get(w) || (ICON_FROM_FOOD[w] && FOOD_ICONS[ICON_FROM_FOOD[w]]);
   if (inner) return svgNode(`<svg viewBox="0 0 100 100" class="word-ico ${cls}" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`);
   return h("span", { class: "word-emo " + cls, "aria-hidden": "true" }, WORD_EMO[w] || (CW_WORDS.find((x) => x[0] === w) || [])[3] || "🎁");
@@ -6975,7 +6900,7 @@ function startOrders() {
 /* ===================== Кроссворд хираганой ===================== */
 // Слова кроссворда — те же, что в «Словах к тесту»
 // кроссворд — хираганой: слова с катаканой (アメリカじん) в него не берём
-const CW_WORDS = VOCAB_ALL.filter((x) => !isKata(x.w)).map((x) => [x.w, x.cyr, x.ru, ""]);
+const CW_WORDS = VOCAB_ALL.filter((x) => !isKata(x.w) && !x.id).map((x) => [x.w, x.cyr, x.ru, ""]);
 const CW_N = 8, CW_ROWS = 9, CW_WORDS_N = 7;
 // Генератор: 7 слов (сначала те, что реже попадались), слова пересекаются по общим знакам,
 // соседние слова не слипаются. Слово без общих знаков с остальными встаёт отдельным островком.
@@ -7092,10 +7017,10 @@ function startCrossword(fresh) {
     }
     const x = cw.words[sel];
     const clue = h("div", { class: "cw-clue" },
-      h("span", { class: "cw-emo" }, wordIcon(x.w)),
+      h("span", { class: "cw-emo" }, vIcon(x)),
       h("div", {}, h("div", { class: "cw-no" }, `${x.no} ${x.d ? "↓" : "→"} · ${[...x.w].length} ${plural([...x.w].length, "знак", "знака", "знаков")}`), h("div", { class: "cw-ru" }, x.ru)),
       h("button", { class: "tool-btn", type: "button", "aria-label": "Подсказка: как читается", title: "Как читается", onclick: (e) => { e.currentTarget.replaceWith(h("span", { class: "cw-read" }, `«${x.cyr}»`)); } }, icon("hint")));
-    const list = h("div", { class: "cw-list" }, cw.words.map((y, i) => h("button", { class: "cw-chip" + (i === sel ? " on" : "") + (wordDone(y) ? " done" : ""), type: "button", onclick: () => { sel = i; const e = cwCells(y).find((c) => !cw.filled[c.key]); if (e) openCell(e.key); else { curKey = null; draw(); } } }, h("b", {}, `${y.no}${y.d ? "↓" : "→"}`), wordIcon(y.w, "cw-chip-ico"))));
+    const list = h("div", { class: "cw-list" }, cw.words.map((y, i) => h("button", { class: "cw-chip" + (i === sel ? " on" : "") + (wordDone(y) ? " done" : ""), type: "button", onclick: () => { sel = i; const e = cwCells(y).find((c) => !cw.filled[c.key]); if (e) openCell(e.key); else { curKey = null; draw(); } } }, h("b", {}, `${y.no}${y.d ? "↓" : "→"}`), vIcon(y, "cw-chip-ico"))));
     sh.set(h("div", { class: "task cw" }, grid, clue, list,
       h("p", { class: "muted cw-tip" }, "Нажми на клетку и впиши знак. Знак на пересечении подходит обоим словам.")));
   }
@@ -7125,7 +7050,7 @@ function startCrossword(fresh) {
           if (next) { curKey = next.key; draw(); ui.refresh(); }
           else { close(); curKey = null; const nx = cw.words.findIndex((y) => !wordDone(y)); if (nx >= 0) sel = nx; draw(); }
         } });
-      return [h("div", { class: "sheet-head" }, h("div", { class: "cw-sheet-pic" }, wordIcon(x.w)), h("div", { style: "flex:1" }, h("div", { class: "eyebrow" }, "かきこむ"), h("h2", {}, "Впиши знак")), h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))), slots, task];
+      return [h("div", { class: "sheet-head" }, h("div", { class: "cw-sheet-pic" }, vIcon(x)), h("div", { style: "flex:1" }, h("div", { class: "eyebrow" }, "かきこむ"), h("h2", {}, "Впиши знак")), h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))), slots, task];
     });
   }
   function win() {
@@ -7138,7 +7063,7 @@ function startCrossword(fresh) {
     const box = h("div", { class: "summary" },
       h("div", { class: "say-row" }, mascot("great", true), bubble("congrats", "Кроссворд решён!")),
       grid,
-      h("div", { class: "cw-words" }, cw.words.map((x) => h("span", {}, wordIcon(x.w, "cw-chip-ico"), " ", h("b", { lang: "ja" }, x.w), " ", x.ru))),
+      h("div", { class: "cw-words" }, cw.words.map((x) => h("span", {}, vIcon(x, "cw-chip-ico"), " ", h("b", { lang: "ja" }, x.w), " ", x.ru))),
       h("div", { class: "row", style: "justify-content:center" },
         h("button", { class: "btn primary", type: "button", onclick: () => { closeShell(); startCrossword(true); } }, "Новый кроссворд"),
         h("button", { class: "btn", type: "button", onclick: () => { closeShell(); goTab("pet"); } }, `К ${petCase("dat")}`)));
@@ -7174,6 +7099,16 @@ function vState() {
   // места в занятиях по темам больше не нужны (новые слова учатся порциями), тесты бывших тем — тоже
   ["res", "resume", "best", "last", "cats"].forEach((k) => delete v[k]);
   for (const id of Object.keys(v.tests)) if (!VOCAB_SETS.some((st) => st.id === id)) delete v.tests[id];
+  // урок хираганы 13 «Цифры» стал темами «Числа…» в «Словах»: пройденный урок — числа уже в повторении
+  if (S.lessons && S.lessons[13]) {
+    if (S.lessons[13].done) {
+      const today = startOfDay();
+      for (const st of VOCAB_SETS.filter((x) => x.id === "num1" || x.id === "num100"))
+        for (const x of st.words) if (!v.srs[vKey(x)]) v.srs[vKey(x)] = { b: 2, due: today + rndInt(0, V_INT[2]) * DAY, n: 0 };
+    }
+    delete S.lessons[13];
+    lsWrite();
+  }
   if (S.kw) delete S.kw; // бывшие игры с листков катаканы
   if (S.kanji) delete S.kanji; // самый первый раздел кандзи; теперь кандзи — S.kj
   if (migrate) lsWrite(); // перенос сразу сохраняем, чтобы даты повторений не менялись при каждом запуске
@@ -7203,20 +7138,22 @@ function srsKit(store) {
   };
 }
 const VS = srsKit(() => vState().srs);
-const vKeys = (words) => words.map((x) => x.w);
+const vKeys = (words) => words.map(vKey);
 const vCard = VS.card;
 const vIsNew = VS.isNew;
 const vLevel = VS.level;
-const vKnownN = (words = VOCAB_ALL) => words.filter((x) => vLevel(x.w) >= 3).length;
-const vStartedN = (words = VOCAB_ALL) => words.filter((x) => vCard(x.w)).length;
-const vNewOf = (words = VOCAB_ALL) => words.filter((x) => vIsNew(x.w));
+const vKnownN = (words = VOCAB_ALL) => words.filter((x) => vLevel(vKey(x)) >= 3).length;
+const vStartedN = (words = VOCAB_ALL) => words.filter((x) => vCard(vKey(x))).length;
+const vNewOf = (words = VOCAB_ALL) => words.filter((x) => vIsNew(vKey(x)));
 const vDue = (words = VOCAB_ALL) => VS.due(vKeys(words)).map(vByW);
 const vNextDue = (words = VOCAB_ALL) => VS.next(vKeys(words));
 const vWeakest = (words, n) => VS.weakest(vKeys(words), n).map(vByW);
 const vStart = VS.start, vSchedule = VS.schedule, vLapse = VS.lapse;
-const vByW = (w) => VOCAB_ALL.find((x) => x.w === w);
+const vByW = (k) => VOCAB_ALL.find((x) => vKey(x) === k);
+// картинка слова; у чисел — цифра
+const vIcon = (x, cls) => wordIcon(vKey(x), cls);
 const vReveal = (x) => h("span", {}, h("b", { lang: "ja" }, kanaText(x.w)), ` «${x.cyr}» — ${x.ru}`);
-const vPicCard = (x, withRu = true) => h("div", { class: "v-card" }, wordIcon(x.w, "v-pic"), withRu ? h("div", { class: "v-ru" }, x.ru) : null);
+const vPicCard = (x, withRu = true) => h("div", { class: "v-card" }, vIcon(x, "v-pic"), withRu ? h("div", { class: "v-ru" }, x.ru) : null);
 function vMnemo(x) {
   const p = h("p", { class: "mnemo-text" });
   x.mn.split("*").forEach((part, i) => p.append(i % 2 ? h("b", {}, part) : document.createTextNode(part)));
@@ -7231,7 +7168,7 @@ function vRecap(x, ok, next) {
   return h("div", { class: "task v-recap" + (ok ? " ok" : "") },
     h("div", { class: "act-verdict " + (ok ? "ok" : "bad") }, mascot(ok ? "happy" : "sad"),
       h("div", {}, h("div", { class: "verdict-title" }, jpTitle(ok ? "good" : "oops"), ok ? "Верно" : "Запомни, как пишется"))),
-    h("div", { class: "meet v-meet" }, wordIcon(x.w, "v-pic-mid"),
+    h("div", { class: "meet v-meet" }, vIcon(x, "v-pic-mid"),
       h("div", { class: "v-word" + vWordCls(x.w), lang: "ja" }, kanaText(x.w)),
       h("div", { class: "facts" }, h("span", {}, `${x.cyr} · ${x.lat}`), sayBtn(x.w)),
       h("div", { class: "v-meaning" }, x.ru), ok ? null : vTrapNote(x)),
@@ -7304,7 +7241,7 @@ function vTaskWrite(x, sh, onDone, o = {}) {
     const head = listen
       ? h("div", { class: "v-write-head" }, h("button", { class: "v-ear", type: "button", "aria-label": "Послушать ещё", onclick: () => say(x.w) }, icon("speaker")),
         h("div", {}, h("div", { class: "task-label" }, "Диктант: послушай и напиши " + script), h("div", { class: "task-sub" }, tip)))
-      : h("div", { class: "v-write-head" }, wordIcon(x.w, "v-pic-s"), h("div", {}, h("div", { class: "task-label" }, "Напиши слово " + script), h("div", { class: "v-ru" }, x.ru), h("div", { class: "task-sub" }, tip, sayBtn(x.w))));
+      : h("div", { class: "v-write-head" }, vIcon(x, "v-pic-s"), h("div", {}, h("div", { class: "task-label" }, "Напиши слово " + script), h("div", { class: "v-ru" }, x.ru), h("div", { class: "task-sub" }, tip, sayBtn(x.w))));
     const task = writeTask({ reward: true, k: c, mode: "memory", allowForgot: true, compact: true,
       label: small ? `Знак ${ci + 1} из ${chars.length} — маленький, внизу клетки` : `Знак ${ci + 1} из ${chars.length}`,
       nextLabel: ci + 1 < chars.length ? "Следующий знак" : "Готово",
@@ -7373,9 +7310,9 @@ function startVocab(mode, only, setId = "all") {
       const x = words[i];
       say(x.w);
       sh.set(h("div", { class: "task" },
-        h("div", { class: "v-known" }, words.map((y, j) => h("span", { class: j < i ? "seen" : j === i ? "cur" : "" }, wordIcon(y.w), j < i ? h("span", { lang: "ja" }, y.w) : null))),
+        h("div", { class: "v-known" }, words.map((y, j) => h("span", { class: j < i ? "seen" : j === i ? "cur" : "" }, vIcon(y), j < i ? h("span", { lang: "ja" }, y.w) : null))),
         h("div", { class: "meet v-meet" },
-          wordIcon(x.w, "v-pic-big"),
+          vIcon(x, "v-pic-big"),
           h("div", { class: "v-word" + vWordCls(x.w), lang: "ja" }, kanaText(x.w)),
           h("div", { class: "facts" }, h("span", {}, `${x.cyr} · ${x.lat}`), sayBtn(x.w)),
           h("div", { class: "v-meaning" }, x.ru),
@@ -7391,26 +7328,26 @@ function startVocab(mode, only, setId = "all") {
       sh.set(t);
     };
     // письмо по значению, вперемешку; слово уходит в повторение (первое — завтра)
-    const write = () => queue("пишем", shuffle(words.map((x) => ({ w: x.w, k: "wr", grade: (ok) => vStart(x.w, ok) }))), (it, done) => taskOf(it, done), finish);
+    const write = () => queue("пишем", shuffle(words.map((x) => ({ w: vKey(x), k: "wr", grade: (ok) => vStart(vKey(x), ok) }))), (it, done) => taskOf(it, done), finish);
     meet();
   }
   // --- повторение по расписанию ---
   function due() {
-    const items = words.map((x) => ({ w: x.w, k: canListen() && vLevel(x.w) >= 2 && Math.random() < 0.3 ? "dc" : "wr",
-      grade: (ok, info) => vSchedule(x.w, ok ? (info.hinted ? "hard" : "ok") : "fail") }));
+    const items = words.map((x) => ({ w: vKey(x), k: canListen() && vLevel(vKey(x)) >= 2 && Math.random() < 0.3 ? "dc" : "wr",
+      grade: (ok, info) => vSchedule(vKey(x), ok ? (info.hinted ? "hard" : "ok") : "fail") }));
     queue(setName ? `по расписанию · ${setName}` : "по расписанию", shuffle(items), (it, done) => taskOf(it, done), finish);
   }
   // --- тренировка письмом вне расписания ---
   function practice() {
-    queue("тренировка", words.map((x) => ({ w: x.w, k: "wr", grade: (ok) => { if (!ok) vLapse(x.w); } })), (it, done) => taskOf(it, done), finish);
+    queue("тренировка", words.map((x) => ({ w: vKey(x), k: "wr", grade: (ok) => { if (!ok) vLapse(vKey(x)); } })), (it, done) => taskOf(it, done), finish);
   }
   // --- тест темы: каждое слово по разу; ошибка в начатом слове возвращает его пораньше ---
   function test() {
     const pattern = shuffle(["wr", "wr", "wr", "kr", "bd"].concat(canListen() ? ["ls", "dc"] : ["kr"]));
-    const items = words.map((x, j) => ({ w: x.w, k: x.trap ? pick1(["wr", "bd"]) : pattern[j % pattern.length], grade: (ok) => { if (!ok) vLapse(x.w); } }));
+    const items = words.map((x, j) => ({ w: vKey(x), k: x.trap ? pick1(["wr", "bd"]) : pattern[j % pattern.length], grade: (ok) => { if (!ok) vLapse(vKey(x)); } }));
     queue(`${words.length} вопросов`, items, (it, done) => taskOf(it, done, SET.words), testEnd, false);
   }
-  const missList = () => h("div", { class: "cw-words" }, [...new Set(misses)].map((w) => { const x = vByW(w); return h("span", {}, wordIcon(w, "cw-chip-ico"), " ", h("b", { lang: "ja" }, kanaText(w)), " ", x.ru); }));
+  const missList = () => h("div", { class: "cw-words" }, [...new Set(misses)].map((k) => { const x = vByW(k); return h("span", {}, vIcon(x, "cw-chip-ico"), " ", h("b", { lang: "ja" }, kanaText(x.w)), " ", x.ru); }));
   function testEnd() {
     sh.stage("итог"); sh.count(""); sh.progress(1);
     const score = stats.ok, tot = stats.tot;
@@ -7472,19 +7409,19 @@ function startCards(setId = "all") {
   }
   function start() {
     // сначала слабые слова; по всем словам — 20 самых слабых из начатых
-    const queue = SET.id === "all" ? vWeakest(SET.words, 20) : shuffle(SET.words.slice()).sort((a, b) => vLevel(a.w) - vLevel(b.w));
+    const queue = SET.id === "all" ? vWeakest(SET.words, 20) : shuffle(SET.words.slice()).sort((a, b) => vLevel(vKey(a)) - vLevel(vKey(b)));
     const total = queue.length; let known = 0, firstOk = 0; const tried = new Set();
     function show() {
       sh.stage(dir === "pic" ? "картинка → слово" : "слово → значение"); sh.count(`${known} / ${total}`); sh.progress(known / total);
       if (!queue.length) return end();
       const x = queue[0];
-      const front = dir === "pic" ? [wordIcon(x.w, "v-pic-big"), h("div", { class: "v-meaning" }, x.ru)] : [h("div", { class: "v-word" + vWordCls(x.w), lang: "ja" }, kanaText(x.w)), sayBtn(x.w)];
-      const back = [wordIcon(x.w, "v-pic-mid"), h("div", { class: "v-word" + vWordCls(x.w), lang: "ja" }, kanaText(x.w)),
+      const front = dir === "pic" ? [vIcon(x, "v-pic-big"), h("div", { class: "v-meaning" }, x.ru)] : [h("div", { class: "v-word" + vWordCls(x.w), lang: "ja" }, kanaText(x.w)), sayBtn(x.w)];
+      const back = [vIcon(x, "v-pic-mid"), h("div", { class: "v-word" + vWordCls(x.w), lang: "ja" }, kanaText(x.w)),
         h("div", { class: "facts" }, h("span", {}, `${x.cyr} · ${x.lat}`), sayBtn(x.w)), h("div", { class: "v-meaning" }, x.ru), x.trap ? vTrapNote(x) : null];
       const cardEl = h("button", { class: "v-flash", type: "button", "aria-label": "Перевернуть карточку" }, h("div", { class: "v-face" }, front, h("span", { class: "muted v-tap" }, "нажми, чтобы перевернуть")));
       const bar = h("div", { class: "row v-flash-bar" });
       const mark = (ok) => {
-        if (!tried.has(x.w)) { tried.add(x.w); if (!ok) vLapse(x.w); if (ok) firstOk++; save(); }
+        if (!tried.has(vKey(x))) { tried.add(vKey(x)); if (!ok) vLapse(vKey(x)); if (ok) firstOk++; save(); }
         queue.shift();
         if (ok) known++; else queue.push(x);
         show();
@@ -9738,7 +9675,7 @@ function kjTaskMean(x, onDone, pool) {
     options: kjOpts(x, (y) => y.ru, pool), answer: x.ru, reveal: h("span", {}, h("b", { lang: "ja" }, x.k), ` «${x.yomi}» — ${x.ru}.`), onDone: ({ ok }) => onDone(ok) }));
 }
 function kjTaskWord(x, onDone, pool) {
-  return kjTask(choiceTask({ label: "Как это пишется иероглифом?", card: h("div", { class: "gr-card" }, x.num ? h("div", { class: "kj-num num" }, String(x.num)) : wordIcon(x.w, "v-pic-big"), h("div", { class: "gr-line", lang: "ja" }, kanaText(x.yomi + (x.okuri || ""))), sayBtn(x.yomi + (x.okuri || ""))), kind: "ja",
+  return kjTask(choiceTask({ label: "Как это пишется иероглифом?", card: h("div", { class: "gr-card" }, x.num ? h("div", { class: "kj-num num" }, String(x.num)) : vIcon(x, "v-pic-big"), h("div", { class: "gr-line", lang: "ja" }, kanaText(x.yomi + (x.okuri || ""))), sayBtn(x.yomi + (x.okuri || ""))), kind: "ja",
     options: kjOpts(x, (y) => y.k, pool), answer: x.k, reveal: h("span", {}, h("b", { lang: "ja" }, kanaText(`{${x.k}|${x.yomi}}${x.okuri || ""}`)), ` — ${x.ru}.`), onDone: ({ ok }) => onDone(ok) }));
 }
 // Прочитай предложение без фуриганы и выбери перевод
@@ -11469,7 +11406,7 @@ function vFind() {
   const draw = () => {
     const q = norm1(wordsQuery.trim());
     if (!q) return res.replaceChildren();
-    const hits = VOCAB_ALL.filter((x) => [x.w, x.cyr, x.lat, x.ru].some((s) => norm1(s).includes(q)));
+    const hits = VOCAB_ALL.filter((x) => [x.w, x.cyr, x.lat, x.ru, x.d].some((s) => s && norm1(s).includes(q)));
     res.replaceChildren(...(hits.length ? hits.slice(0, 40).map(wordRow) : [h("p", { class: "muted v-none" }, "Такого слова пока нет")]));
   };
   const input = h("input", { type: "search", class: "v-search", placeholder: "Найти слово: ねこ, нэко или кошка", "aria-label": "Найти слово", autocomplete: "off", spellcheck: "false", enterkeyhint: "search" });
@@ -11492,7 +11429,7 @@ function vSecsView() {
           h("span", { class: "v-progress thin" }, h("span", { style: `width:${(n / words.length) * 100}%` }))),
         h("span", { class: "v-cat-n num" }, `${n}/${words.length}`, nDue ? h("i", { class: "v-cat-dot", title: "Есть слова на повторение" }) : null),
         h("span", { class: "v-chev", "aria-hidden": "true" })),
-      open ? h("div", { class: "v-sec-body" }, sets.map(vThemeRow)) : null);
+      open ? h("div", { class: "v-sec-body" }, sets.map(vThemeRow), sec.id === "nums" ? vNumDrillRow() : null) : null);
   }));
 }
 function vThemeRow(st) {
@@ -11624,7 +11561,7 @@ function gramSheet(x) {
       h("button", { class: "btn", type: "button", onclick: close }, "Закрыть"))]);
 }
 const wordRow = (x) => h("button", { class: "v-row", type: "button", onclick: () => wordSheet(x) },
-  wordIcon(x.w, "v-row-ico"), h("span", { class: "v-row-main" }, h("b", { lang: "ja" }, kanaText(x.w)), h("span", { class: "muted" }, x.cyr)), h("span", { class: "v-row-ru" }, x.ru), levelDots(x.w));
+  vIcon(x, "v-row-ico"), h("span", { class: "v-row-main" }, h("b", { lang: "ja" }, kanaText(x.w)), h("span", { class: "muted" }, x.cyr)), h("span", { class: "v-row-ru" }, x.ru), levelDots(vKey(x)));
 // Тема: слова и занятия по ней
 function catSheet(st) {
   openSheet(st.title, (close) => {
@@ -11635,7 +11572,7 @@ function catSheet(st) {
     return [
       h("div", { class: "sheet-head" }, h("div", {}, h("div", { class: "eyebrow", lang: "ja" }, st.jp), h("h2", {}, st.title)), h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))),
       h("div", { class: "muted v-line" }, `${vCount(st.words.length)} · выучено ${n} · учу ${learning} · новых ${nNew}` + (T && T.best ? ` · лучший тест ${T.best.score}/${T.best.tot}` : "")),
-      h("div", { class: "v-chips" }, st.words.map((x) => h("button", { class: "v-chip" + (vIsNew(x.w) ? " is-new" : ""), type: "button", onclick: () => wordSheet(x) }, wordIcon(x.w, "v-chip-ico"), h("b", { lang: "ja" }, kanaText(x.w)), h("span", {}, x.ru), vIsNew(x.w) ? h("i", { class: "v-tag new" }, "новое") : levelDots(x.w)))),
+      h("div", { class: "v-chips" }, st.words.map((x) => h("button", { class: "v-chip" + (vIsNew(vKey(x)) ? " is-new" : ""), type: "button", onclick: () => wordSheet(x) }, vIcon(x, "v-chip-ico"), h("b", { lang: "ja" }, kanaText(x.w)), h("span", {}, x.ru), vIsNew(vKey(x)) ? h("i", { class: "v-tag new" }, "новое") : levelDots(vKey(x))))),
       h("div", { class: "v-actions" },
         nNew ? btn(`Учить ${portion} ${plural(portion, "новое", "новых", "новых")}` + (nNew > portion ? ` из ${nNew}` : ""), () => startVocab("learn", null, st.id), true, " wide") : null,
         nDue ? btn(`Повторить ${nDue} по расписанию`, () => startVocab("due", null, st.id), !nNew, " wide") : null,
@@ -11646,14 +11583,15 @@ function catSheet(st) {
   });
 }
 function wordSheet(x) {
-  const c = vCard(x.w), cat = vSet(vCatOf(x.w));
+  const c = vCard(vKey(x)), cat = vSet(vCatOf(vKey(x)));
+  const kj = x.d ? KANJI.find((y) => y.num === +x.d) : x.id ? null : kjOfWord(x.w);
   openSheet(x.w, (close) => [
     h("div", { class: "sheet-head" }, h("div", {}, h("div", { class: "eyebrow" }, "Слово · " + cat.title), h("h2", {}, x.ru)), h("button", { class: "icon-btn", type: "button", "aria-label": "Закрыть", onclick: close }, icon("close"))),
-    h("div", { class: "meet v-meet" }, wordIcon(x.w, "v-pic-big"),
+    h("div", { class: "meet v-meet" }, vIcon(x, "v-pic-big"),
       h("div", { class: "v-word" + vWordCls(x.w), lang: "ja" }, kanaText(x.w)),
-      h("div", { class: "facts" }, h("span", {}, `${x.cyr} · ${x.lat}`), c ? levelDots(x.w) : null, sayBtn(x.w)),
+      h("div", { class: "facts" }, h("span", {}, `${x.cyr} · ${x.lat}`), c ? levelDots(vKey(x)) : null, sayBtn(x.w)),
       h("div", { class: "muted v-when" }, !c ? "Новое слово: его ещё не учила." : c.due <= Date.now() ? "Пора повторить." : `Следующее повторение — ${whenText(c.due)}.`),
-      kjOfWord(x.w) ? h("button", { class: "v-kj", type: "button", onclick: () => kanjiSheet(kjOfWord(x.w)) }, h("b", { lang: "ja" }, kjOfWord(x.w).k), h("span", {}, "Кандзи: ", h("b", {}, kjOfWord(x.w).k), " — так это слово пишут иероглифом. Нажми, чтобы посмотреть.")) : null,
+      kj ? h("button", { class: "v-kj", type: "button", onclick: () => kanjiSheet(kj) }, h("b", { lang: "ja" }, kj.k), h("span", {}, "Кандзи: ", h("b", {}, kj.k), " — так это " + (x.d ? "число" : "слово") + " пишут иероглифом. Нажми, чтобы посмотреть.")) : null,
       vMnemo(x), vTrapNote(x)),
     h("div", { class: "row", style: "justify-content:center" },
       h("button", { class: "btn primary", type: "button", onclick: () => { closeAllSheets(); setTimeout(() => startVocab(c ? "practice" : "learn", [x.w], cat.id), 60); } }, c ? "Написать" : "Выучить"),
@@ -11743,7 +11681,7 @@ function homeView() {
   } else if (ni >= 0) {
     const L = lessonList()[ni];
     today.append(h("h2", {}, `Урок ${ni + 1}. ${L.title}`),
-      h("div", { class: "lesson-kana", lang: "ja" }, L.kind === "ext" ? GAIRAI.map((g) => g.sounds[0]).join(" ") : L.kana || (L.kind === "numbers" ? "いち に さん … まん" : curScript() === "kata" ? "キャ キュ キョ ッ ー" : "きゃ きゅ きょ っ")),
+      h("div", { class: "lesson-kana", lang: "ja" }, L.kind === "ext" ? GAIRAI.map((g) => g.sounds[0]).join(" ") : L.kana || (curScript() === "kata" ? "キャ キュ キョ ッ ー" : "きゃ きゅ きょ っ")),
       h("p", { class: "muted" }, "Около 20 минут."));
     actions.append(h("button", { class: "btn primary", type: "button", onclick: () => startLesson(ni) }, lessonResume(ni) ? `Продолжить урок ${ni + 1}` : ni === 0 ? "Начать первый урок" : `Начать урок ${ni + 1}`));
   } else {
@@ -11760,7 +11698,7 @@ function homeView() {
   // карта уроков: 12 плиток вместо длинного списка
   const path = h("div", { class: "path" }, LL.map((L, i) => {
     const done = lessonDone(i), res = lessonResume(i), next = i === ni;
-    const kana = [...(L.tile || L.kana || (L.kind === "numbers" ? "いちにさん" : curScript() === "kata" ? "キャッ" : "きゃっ"))];
+    const kana = [...(L.tile || L.kana || (curScript() === "kata" ? "キャッ" : "きゃっ"))];
     return h("button", { class: "path-tile" + (done ? " done" : "") + (next ? " next" : ""), type: "button", onclick: () => startLesson(i), "aria-label": `Урок ${i + 1}. ${L.title}${done ? ", пройден" : res ? ", начат" : next ? ", следующий" : ""}` },
       h("span", { class: "path-no" }, String(i + 1)),
       h("span", { class: "path-kana", lang: "ja" }, kana.slice(0, 3).join("") + (kana.length > 3 ? "…" : "")),
