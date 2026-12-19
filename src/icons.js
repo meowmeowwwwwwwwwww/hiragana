@@ -779,7 +779,13 @@ const WordIcons = (() => {
       "kp:九": card("#E8F6E2", `<circle cx="22" cy="40" r="8" fill="${SK}" ${st(3.4)}/><path d="M28 46 L70 52 L84 72" fill="none" ${st(6)}/><path d="M34 48 L30 74 M78 64 L76 76" fill="none" ${st(5)}/>` +
         `<path d="M10 78 H90" stroke="#8FCB78" stroke-width="4" stroke-linecap="round"/><path d="M14 22 q3 -6 0 -10 M22 20 q3 -6 0 -10" fill="none" stroke="#6EB6E8" stroke-width="2.6" stroke-linecap="round"/>`),
       "kp:十": card("#FFF8EC", [30, 38, 46, 54, 62, 70].map((x) => `<rect x="${x - 3}" y="16" width="6" height="68" rx="3" fill="#E8C99A" ${st(2.2)}/>`).join("") + `<rect x="18" y="44" width="64" height="10" rx="4" fill="#FF7FA8" ${st(3)}/>`),
-      "kp:百": card("#EAF4FF", `<g transform="rotate(90 50 50)">${T(50, 64, 38, "100", "#4A6FC8")}</g>`)
+      "kp:百": card("#EAF4FF", `<g transform="rotate(90 50 50)">${T(50, 64, 38, "100", "#4A6FC8")}</g>`),
+      // урок 6: 食 — миска с едой под крышкой, 飲 — миска и человек с открытым ртом
+      "kp:食": card("#FFF3E8", `<path d="M18 42 L50 16 L82 42 Z" fill="#FF9EBB" ${st()}/><path d="M22 52 Q50 92 78 52 Z" fill="#AED8FF" ${st()}/>` +
+        `<ellipse cx="50" cy="52" rx="28" ry="7" fill="#fff" ${st(3)}/><path d="M42 80 L36 88 H64 L58 80" fill="#AED8FF" ${st(3.4)}/><circle cx="50" cy="16" r="4" fill="${O}"/>`),
+      "kp:飲": card("#E8F4FF", `<path d="M10 46 L28 32 L46 46 Z" fill="#FF9EBB" ${st(3.4)}/><path d="M12 54 Q28 80 44 54 Z" fill="#AED8FF" ${st(3.4)}/><ellipse cx="28" cy="54" rx="16" ry="4" fill="#fff" ${st(2.4)}/>` +
+        `<circle cx="70" cy="40" r="16" fill="${SK}" ${st()}/><ellipse cx="62" cy="46" rx="6" ry="7" fill="#2E2630" ${st(2)}/><circle cx="74" cy="34" r="2.6" fill="${O}"/>` +
+        `<path d="M70 56 L70 80 M70 64 L56 72 M70 64 L84 72 M70 80 L62 92 M70 80 L78 92" fill="none" ${st(4.4)}/><path d="M54 40 q-6 2 -8 6" fill="none" stroke="#6EB6E8" stroke-width="3" stroke-linecap="round"/>`)
     });
     // герои урока 5 (ключ "p:id")
     const bun = (cx, cy, r, c) => `<circle cx="${cx}" cy="${cy - r * 1.15}" r="${r * 0.42}" fill="${c}" ${st(4)}/>`;
@@ -792,6 +798,188 @@ const WordIcons = (() => {
       "p:yoshida": portrait("#EDE6FF", person(50, 42, 24, { hair: "#5E3B2A", shirt: "#B48ED8", collar: "#fff", tie: "#FFE27A" })),
       "p:hose": portrait("#FFE8D6", tan(person(50, 42, 24, { hair: "#2E2630", shirt: "#3E4A6E", collar: "#fff" })) + mous(50, 42, 24)),
       "p:kawai": portrait("#E3F0FF", person(50, 42, 24, { long: true, hair: "#5E3B2A", shirt: "#AED8FF", collar: "#fff" }))
+    });
+  }
+  // ---- уроки 6–7: блюда, кафе, «какой?», дом, счёт вещей ----
+  {
+    const steam2 = (xs, y = 30) => xs.map((x) => `<path d="M${x} ${y} q-5 -6 0 -11 q5 -5 0 -11" fill="none" stroke="#C9B6C0" stroke-width="3.4" stroke-linecap="round"/>`).join("");
+    const bowlB = (c = "#FF9EC0", y = 50) => `<path d="M10 ${y} H90 Q88 ${y + 34} 50 ${y + 36} Q12 ${y + 34} 10 ${y} Z" fill="${c}" ${st()}/><rect x="37" y="${y + 33}" width="26" height="7" rx="3" fill="${c}" ${st(4)}/>`;
+    const sticks = (x1, y1, x2, y2) => bar(`M${x1} ${y1} L${x2} ${y2}`, "#E8B07A", 3) + bar(`M${x1 + 8} ${y1 - 2} L${x2 + 8} ${y2 - 2}`, "#E8B07A", 3);
+    const mini = (key, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${I[key] || ""}</g>`;
+    const T = (x, y, sz, t, c = O) => `<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" fill="${c}">${t}</text>`;
+    const sunS = (x, y, r) => { let s = ""; for (let i = 0; i < 8; i++) s += `<path d="M${x} ${y - r - 3} V${y - r - 8}" transform="rotate(${i * 45} ${x} ${y})" stroke="#FFB347" stroke-width="4" stroke-linecap="round"/>`; return s + `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFD84D" ${st(3.4)}/>`; };
+    const moonS = (x, y, r) => `<path d="M${x} ${y - r} A${r} ${r} 0 1 0 ${x + r * 0.95} ${y + r * 0.45} A${r * 0.78} ${r * 0.78} 0 1 1 ${x} ${y - r} Z" fill="#FFE9A0" ${st(3.4)}/>`;
+    const cloud = (x, y, k = 1) => `<path d="M${x - 16 * k} ${y + 6 * k} q-8 0 -8 -7 q0 -8 9 -7 q2 -9 12 -8 q8 -6 15 2 q9 -1 9 8 q6 1 5 7 Q${x + 26 * k} ${y + 6 * k} ${x + 20 * k} ${y + 6 * k} Z" fill="#fff" ${st(3.4)}/>`;
+    const heartS = (x, y, s = 1, c = "#FF7FA8") => `<path d="M${x} ${y + 6 * s} C${x - 12 * s} ${y - 2 * s} ${x - 8 * s} ${y - 12 * s} ${x} ${y - 6 * s} C${x + 8 * s} ${y - 12 * s} ${x + 12 * s} ${y - 2 * s} ${x} ${y + 6 * s} Z" fill="${c}" ${st(2.6)}/>`;
+    // витрина кафе: навес, вывеска с картинкой блюда (key) или надписью
+    const shop = (aw, sign, key) => `<ellipse cx="50" cy="92" rx="44" ry="5" fill="#B9E6A8"/><rect x="14" y="48" width="72" height="43" rx="3" fill="#FFF0E0" ${st()}/>` +
+      `<path d="M10 48 L16 36 H84 L90 48 Z" fill="${aw}" ${st(4)}/>` + [26, 38, 50, 62, 74].map((x) => `<path d="M${x} 36 L${x - 2} 48" stroke="#fff" stroke-width="5"/>`).join("") + `<path d="M10 48 L16 36 H84 L90 48 Z" fill="none" ${st(4)}/>` +
+      `<rect x="22" y="58" width="26" height="20" rx="3" fill="#AED8FF" ${st(3.4)}/><path d="M35 58 V78" ${st(2.4)}/><rect x="56" y="60" width="22" height="31" rx="2" fill="#C98E5A" ${st(3.4)}/><circle cx="73" cy="76" r="2" fill="${O}"/>` +
+      `<rect x="26" y="2" width="48" height="32" rx="8" fill="#fff" ${st(4)}/>` + (key ? mini(key, 35, 3.5, 0.3) : T(50, 24, 14, sign, "#E24A84"));
+    // маленький домик
+    const hs = (x, y, k, wall = "#FFF0E0", roof = "#FF7FA8") => `<rect x="${x - 20 * k}" y="${y}" width="${40 * k}" height="${30 * k}" rx="3" fill="${wall}" ${st(4)}/><path d="M${x - 27 * k} ${y + 3 * k} L${x} ${y - 20 * k} L${x + 27 * k} ${y + 3 * k} Z" fill="${roof}" ${st(4)}/>` +
+      `<rect x="${x - 6 * k}" y="${y + 12 * k}" width="${12 * k}" height="${18 * k}" rx="2" fill="#C98E5A" ${st(3)}/>`;
+    const arrowH = (x1, x2, y, c = "#E24A84") => `<path d="M${x1} ${y} H${x2}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>` +
+      `<path d="M${x1 + (x2 > x1 ? 7 : -7)} ${y - 6} L${x1} ${y} L${x1 + (x2 > x1 ? 7 : -7)} ${y + 6} M${x2 - (x2 > x1 ? 7 : -7)} ${y - 6} L${x2} ${y} L${x2 - (x2 > x1 ? 7 : -7)} ${y + 6}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const calD = (mark) => `<rect x="14" y="18" width="72" height="70" rx="10" fill="#fff" ${st()}/><path d="M14 30 Q14 18 26 18 H74 Q86 18 86 30 V36 H14 Z" fill="#FF9EC0" ${st(4)}/><path d="M32 12 V24 M68 12 V24" ${st(5)}/>` + mark;
+    // конфетки для счёта: n штук сеткой
+    const COLS = ["#FF9EC0", "#FFE27A", "#AED8FF", "#B9E6A8", "#D8BDFF"];
+    const candies = (n, extra = "") => {
+      const per = n <= 3 ? n : n <= 4 ? 2 : n <= 6 ? 3 : n <= 8 ? 4 : 5, rows = Math.ceil(n / per), r = n <= 3 ? 12 : n <= 6 ? 10 : 8, gx = r * 2.6, gy = r * 2.6;
+      let s = "";
+      for (let i = 0; i < n; i++) { const row = Math.floor(i / per), inRow = Math.min(per, n - row * per), col = i % per;
+        const x = 50 + (col - (inRow - 1) / 2) * gx, y = 42 + (row - (rows - 1) / 2) * gy;
+        s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${COLS[i % 5]}" ${st(3)}/>` + shine(x - r * 0.35, y - r * 0.35, -30, r / 14); }
+      return s + extra;
+    };
+    const numTag = (t) => `<rect x="30" y="76" width="40" height="18" rx="9" fill="#FFF3D6" ${st(3)}/>` + T(50, 90, 14, t);
+    const room = (inner, wall = "#FFF3E8") => `<path d="M8 12 H92 V88 H8 Z" fill="${wall}" ${st()}/><path d="M8 70 L22 60 H78 L92 70" fill="#F2D3B6" ${st(3.4)}/><path d="M22 60 V12 M78 60 V12" stroke="#E8CBB4" stroke-width="3"/>` + inner;
+    Object.assign(I, {
+      "そら": `<rect x="6" y="8" width="88" height="84" rx="16" fill="#BFE3FF"/>` + sunS(74, 30, 11) + cloud(34, 36, 1) + cloud(56, 66, 0.8) + `<path d="M14 82 q6 -6 12 0 M70 50 q5 -5 10 0" fill="none" ${st(2.6)}/><rect x="6" y="8" width="88" height="84" rx="16" fill="none" ${st()}/>`,
+      // блюда
+      "すし": `<ellipse cx="50" cy="84" rx="44" ry="7" fill="#E8C99A" ${st(4)}/>` +
+        [[30, 58], [70, 58]].map(([x, y], i) => `<path d="M${x - 18} ${y + 18} Q${x - 20} ${y} ${x} ${y} Q${x + 20} ${y} ${x + 18} ${y + 18} Z" fill="#fff" ${st()}/>` +
+          `<path d="M${x - 22} ${y + 4} Q${x - 10} ${y - 16} ${x + 22} ${y - 6} Q${x + 18} ${y + 6} ${x - 22} ${y + 4} Z" fill="${i ? "#FF8A6A" : "#FFB08A"}" ${st(4)}/>` +
+          `<path d="M${x - 12} ${y - 4} l8 -6 M${x} ${y - 6} l8 -5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>`).join("") + face(30, 70, 0.55) + face(70, 70, 0.55),
+      "うどん": steam2([36, 50, 64], 32) + bowlB("#FFB0CD") + `<ellipse cx="50" cy="50" rx="38" ry="8" fill="#F6E2B8" ${st(4)}/>` +
+        `<path d="M22 50 Q30 40 38 50 T54 50 T70 50 M30 52 Q38 44 46 52 T62 52" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>` + `<path d="M62 46 l10 -4 l4 8 Z" fill="#9FD49A" ${st(2.4)}/>` + face(50, 70, 0.7),
+      "ラーメン": sticks(58, 8, 82, 46) + bowlB("#E8634A") + `<ellipse cx="50" cy="50" rx="38" ry="8" fill="#F0B866" ${st(4)}/>` +
+        `<path d="M20 50 q6 -6 12 0 t12 0 t12 0" fill="none" stroke="#FFE8A8" stroke-width="4" stroke-linecap="round"/><ellipse cx="66" cy="48" rx="9" ry="5" fill="#fff" ${st(2.6)}/><circle cx="66" cy="48" r="3.4" fill="#FFB347"/>` +
+        `<circle cx="38" cy="47" r="5" fill="#fff" ${st(2.4)}/><path d="M36 47 q2 -3 4 0" fill="none" stroke="#FF7FA8" stroke-width="2"/>` + `<g fill="#fff"><circle cx="30" cy="66" r="2.6"/><circle cx="50" cy="70" r="2.6"/><circle cx="70" cy="66" r="2.6"/></g>` + face(50, 72, 0.6).replace(/<g[^>]*>.*<\/g>/, ""),
+      "カレー": `<ellipse cx="50" cy="62" rx="44" ry="26" fill="#fff" ${st()}/><path d="M14 60 Q16 42 40 42 Q50 44 50 62 Q50 80 30 80 Q14 76 14 60 Z" fill="#FFFDF4" ${st(3.4)}/>` +
+        `<path d="M48 46 Q70 38 84 52 Q90 66 74 76 Q60 82 50 74 Q56 62 48 46 Z" fill="#C8873A" ${st(3.4)}/><rect x="62" y="54" width="7" height="6" rx="1.5" fill="#FFA24C" ${st(1.8)}/><rect x="72" y="62" width="7" height="6" rx="1.5" fill="#FFF3B8" ${st(1.8)}/>` +
+        face(32, 60, 0.6) + bar("M86 20 L64 44", "#C9B6C0", 3),
+      "バナナ": `<path d="M22 30 Q20 70 52 80 Q78 84 86 66 Q60 72 46 58 Q32 44 34 26 Z" fill="#FFE27A" ${st()}/><path d="M30 34 Q34 60 58 70" fill="none" stroke="#E8B53A" stroke-width="3" stroke-linecap="round"/><path d="M24 30 l6 -10 l6 4 l-2 4" fill="#8A6A3A" ${st(3)}/><path d="M84 66 l6 2" ${st(4)}/>`,
+      "ピザ": `<circle cx="50" cy="52" r="38" fill="#F2B866" ${st()}/><circle cx="50" cy="52" r="30" fill="#FFD27A" ${st(3)}/>` +
+        `<path d="M50 22 V82 M24 37 L76 67 M24 67 L76 37" stroke="#E8A250" stroke-width="2.4"/>` + [[38, 36], [64, 40], [34, 62], [62, 66], [50, 52]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5.4" fill="#E8454F" ${st(2.4)}/>`).join("") +
+        `<path d="M44 44 l4 -3 M58 58 l4 3 M70 52 l3 -4" stroke="#55A45A" stroke-width="3" stroke-linecap="round"/>`,
+      "ハンバーガー": `<path d="M14 46 Q14 14 50 14 Q86 14 86 46 Z" fill="#F2B866" ${st()}/><g fill="#FFF3D6"><ellipse cx="38" cy="26" rx="2.4" ry="1.4"/><ellipse cx="54" cy="22" rx="2.4" ry="1.4"/><ellipse cx="66" cy="30" rx="2.4" ry="1.4"/></g>` +
+        `<path d="M10 50 Q20 44 30 50 T50 50 T70 50 T90 50 L88 56 H12 Z" fill="#8BCB78" ${st(3.4)}/><path d="M12 54 H88 L86 64 L72 58 L60 66 L46 58 L32 66 L14 60 Z" fill="#FFD84D" ${st(3.4)}/>` +
+        `<rect x="12" y="60" width="76" height="12" rx="6" fill="#8B5A3C" ${st(4)}/><path d="M14 74 H86 Q86 90 50 90 Q14 90 14 74 Z" fill="#F2B866" ${st()}/>` + face(50, 34, 0.7),
+      "サンドイッチ": `<path d="M16 84 L50 14 L84 84 Z" fill="#FFF0CF" ${st()}/><path d="M22 72 L50 18 L78 72" fill="none" stroke="#F2B866" stroke-width="4"/>` +
+        `<path d="M24 66 H76 L80 74 H20 Z" fill="#8BCB78" ${st(3)}/><path d="M20 74 H80 L82 80 H18 Z" fill="#FF9EC0" ${st(3)}/>` + `<path d="M16 84 L50 14 L84 84 Z" fill="none" ${st()}/>` + face(50, 52, 0.6),
+      "りょうり": steam2([38, 52, 66], 26) + `<path d="M8 40 H18 M82 40 H92" ${st(6)}/><rect x="16" y="34" width="68" height="46" rx="10" fill="#C9B6C0" ${st()}/><rect x="10" y="30" width="80" height="10" rx="5" fill="#E4D6DD" ${st(4)}/>` +
+        `<rect x="44" y="22" width="12" height="9" rx="4" fill="#8B8094" ${st(3)}/>` + face(50, 58, 0.8) + spark(88, 14, 5) + spark(12, 18, 4, "#FFB0CD"),
+      "にほんりょうり": `<rect x="6" y="40" width="88" height="48" rx="8" fill="#C98E5A" ${st()}/>` +
+        `<path d="M14 62 Q14 48 28 48 Q42 48 42 62 Q40 76 28 76 Q16 76 14 62 Z" fill="#fff" ${st(3.4)}/>` + `<path d="M46 56 H90 Q88 78 68 78 Q48 78 46 56 Z" fill="#C8204A" ${st(3.4)}/><ellipse cx="68" cy="57" rx="21" ry="4" fill="#D9A26A" ${st(2.6)}/>` +
+        `<rect x="22" y="8" width="56" height="26" rx="3" fill="#fff" ${st(4)}/><circle cx="50" cy="21" r="8" fill="#FF5C6C"/>` + face(28, 60, 0.45),
+      "ひるごはん": sunS(78, 20, 9) + `<rect x="10" y="38" width="80" height="50" rx="8" fill="#FF9EC0" ${st()}/><rect x="16" y="44" width="68" height="38" rx="5" fill="#fff" ${st(3.4)}/><path d="M50 44 V82" ${st(3)}/>` +
+        `<g fill="#EADFE4"><circle cx="26" cy="56" r="2"/><circle cx="36" cy="64" r="2"/><circle cx="28" cy="72" r="2"/></g><circle cx="33" cy="62" r="5" fill="#FF5C6C"/>` +
+        `<ellipse cx="64" cy="56" rx="9" ry="6" fill="#FFB347" ${st(2.6)}/><path d="M58 70 q6 -6 12 0 q-6 8 -12 0 Z" fill="#8BCB78" ${st(2.6)}/><circle cx="76" cy="72" r="4.6" fill="#FFE27A" ${st(2.4)}/>` + face(33, 74, 0.4).replace(/<ellipse[^>]*>/g, ""),
+      // какой?
+      "おいしい": `<circle cx="46" cy="54" r="32" fill="#FFE6D4" ${st()}/><path d="M32 48 q4 -6 8 0 M52 48 q4 -6 8 0" fill="none" ${st(3)}/><path d="M34 62 Q46 76 58 62 Z" fill="#E8454F" ${st(3)}/><path d="M42 68 q4 6 8 0" fill="#FF9EC0"/>` +
+        `<ellipse cx="28" cy="60" rx="5" ry="3" fill="#FFA3BA"/><ellipse cx="64" cy="60" rx="5" ry="3" fill="#FFA3BA"/>` + heartS(84, 24, 1) + spark(82, 52, 6) + spark(14, 18, 5, "#FFB0CD") + bar("M80 92 L68 72", "#C9B6C0", 3) + `<ellipse cx="66" cy="68" rx="6" ry="8" fill="#E4D6DD" ${st(3)}/>`,
+      "まずい": `<circle cx="50" cy="54" r="32" fill="#D7EFC4" ${st()}/><path d="M32 44 l8 4 l-8 4 M68 44 l-8 4 l8 4" fill="none" ${st(3)}/><path d="M34 70 q4 -6 8 0 q4 6 8 0 q4 -6 8 0 q4 6 8 0" fill="none" ${st(3)}/>` +
+        `<path d="M74 22 q-5 7 0 10 q5 -3 0 -10 Z" fill="#AED8FF" ${st(2.4)}/><path d="M14 30 q6 -6 12 0 M10 40 q6 -6 12 0" fill="none" stroke="#8BCB78" stroke-width="3" stroke-linecap="round"/>`,
+      "たかい": `<rect x="10" y="40" width="64" height="40" rx="5" fill="#C8E6B8" ${st()}/><rect x="16" y="34" width="64" height="40" rx="5" fill="#D8F0C8" ${st()}/><circle cx="48" cy="54" r="11" fill="#fff" ${st(3)}/>` + T(48, 59, 14, "¥") +
+        bar("M86 86 V22", "#FF7FA8", 5) + `<path d="M76 32 L86 18 L96 32" fill="none" ${st(5)}/><path d="M77 32 L86 20 L95 32" fill="none" stroke="#FF7FA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+      "やすい": `<circle cx="38" cy="58" r="24" fill="#E4D6DD" ${st()}/><circle cx="38" cy="58" r="17" fill="none" stroke="#C9B6C0" stroke-width="3"/>` + T(38, 64, 15, "100") +
+        `<circle cx="72" cy="66" r="18" fill="#E4D6DD" ${st()}/>` + T(72, 71, 11, "100") + face(38, 74, 0.45).replace(/<circle[^>]*><circle[^>]*>/, "") +
+        bar("M82 12 V40", "#8BCB78", 5) + `<path d="M72 32 L82 46 L92 32" fill="none" ${st(5)}/><path d="M73 32 L82 44 L91 32" fill="none" stroke="#8BCB78" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+      "はやい": `<path d="M6 40 H26 M2 52 H22 M8 64 H28" stroke="#AED8FF" stroke-width="5" stroke-linecap="round"/>` + bowlB("#FFB0CD", 40).replace(/M10 40 H90/, "M30 40 H94").replace(/Q88 74 50 76 Q12 74 10 40/, "Q92 74 62 76 Q32 74 30 40").replace(/x="37"/, 'x="49"') +
+        `<ellipse cx="62" cy="40" rx="32" ry="7" fill="#F0B866" ${st(4)}/>` + face(62, 58, 0.7) + spark(88, 16, 6) + `<path d="M44 92 l6 -8 M70 92 l6 -8" ${st(4)}/>`,
+      "おそい": `<ellipse cx="50" cy="86" rx="44" ry="5" fill="#B9E6A8"/><path d="M14 84 Q14 72 30 72 H64 Q72 72 72 82 V84 Z" fill="#FFE6A8" ${st()}/><path d="M66 74 Q70 54 78 52 Q86 52 86 62 Q86 72 72 76" fill="#FFE6A8" ${st()}/>` +
+        `<path d="M78 52 L74 40 M84 54 L88 42" ${st(3)}/><circle cx="74" cy="39" r="3" fill="${O}"/><circle cx="88" cy="41" r="3" fill="${O}"/>` +
+        `<circle cx="42" cy="56" r="22" fill="#E8B07A" ${st()}/><path d="M42 56 m-12 0 a12 12 0 1 0 12 -12 a7 7 0 1 0 -7 7" fill="none" ${st(3)}/>` + face(78, 62, 0.45) +
+        `<path d="M10 30 q4 -6 8 0 t8 0" fill="none" stroke="#C9B6C0" stroke-width="3" stroke-linecap="round"/>` + T(22, 22, 12, "z z", "#B6A6C9"),
+      "きらい": `<path d="M50 84 C6 54 22 18 48 34 L42 48 L54 56 L46 70 Z" fill="#B6A6C9" ${st()}/><path d="M56 34 C78 18 94 54 52 84 L58 66 L50 58 L60 46 Z" fill="#B6A6C9" ${st()}/>` +
+        `<path d="M28 44 l6 4 M34 44 l-6 4 M66 44 l6 4 M72 44 l-6 4" ${st(2.8)}/>` + `<path d="M82 12 L94 24 M94 12 L82 24" stroke="#E8454F" stroke-width="5" stroke-linecap="round"/>`,
+      "おおきい": `<ellipse cx="50" cy="90" rx="44" ry="5" fill="#B9E6A8"/>` + hs(42, 46, 1.35) + face(42, 72, 0.6).replace(/<path[^>]*\/>/, "") + hs(86, 76, 0.32, "#fff", "#C9B6C0") +
+        arrowH(10, 76, 12, "#FF7FA8") + spark(90, 30, 5),
+      "ちいさい": `<ellipse cx="50" cy="90" rx="44" ry="5" fill="#B9E6A8"/><path d="M22 52 L50 28 L78 52 V88 H22 Z" fill="none" stroke="#D9CCD3" stroke-width="3" stroke-dasharray="6 5"/>` +
+        hs(50, 72, 0.55) + `<path d="M34 62 L40 68 M66 62 L60 68 M50 56 V62" stroke="#FF7FA8" stroke-width="3.4" stroke-linecap="round"/>` + spark(80, 70, 4) + spark(20, 74, 4, "#FFB0CD"),
+      "あたらしい": `<ellipse cx="50" cy="90" rx="44" ry="5" fill="#B9E6A8"/>` + hs(50, 50, 1.2, "#fff", "#FF9EC0") + `<rect x="30" y="58" width="12" height="10" rx="2" fill="#AED8FF" ${st(2.6)}/><rect x="58" y="58" width="12" height="10" rx="2" fill="#AED8FF" ${st(2.6)}/>` +
+        spark(14, 30, 8) + spark(88, 22, 7, "#FFB0CD") + spark(86, 64, 5, "#9A7BFF") + spark(16, 66, 5) + shine(40, 36, -40, 1),
+      "ふるい": `<ellipse cx="50" cy="90" rx="44" ry="5" fill="#D8D0B8"/>` + hs(50, 50, 1.2, "#E8D7C6", "#B48A6A") + `<path d="M32 56 l6 6 l-4 4 l6 6 M70 54 l-5 6 l4 4" fill="none" ${st(2.4)}/>` +
+        `<rect x="60" y="60" width="12" height="9" fill="#C9B6C0" ${st(2.2)}/><path d="M60 60 L72 69 M72 60 L60 69" ${st(1.6)}/>` +
+        `<path d="M20 36 L8 30 M20 36 L12 46 M20 36 L22 24 M14 33 Q12 38 16 41 Q20 36 15 30" fill="none" stroke="#B6A6C9" stroke-width="1.8"/>` + `<path d="M84 28 q4 6 0 10" fill="none" stroke="#B6A6C9" stroke-width="3" stroke-linecap="round"/>`,
+      "あかるい": room(`<rect x="30" y="20" width="40" height="32" rx="3" fill="#CDEBFF" ${st(3.4)}/><path d="M50 20 V52 M30 36 H70" ${st(2.6)}/>` + sunS(60, 30, 6) +
+        `<path d="M32 56 L20 80 M50 56 V82 M68 56 L80 80" stroke="#FFE27A" stroke-width="5" stroke-linecap="round" opacity=".8"/>` + face(50, 76, 0.5), "#FFFBE8"),
+      "くらい": room(`<rect x="30" y="20" width="40" height="32" rx="3" fill="#4E4A8E" ${st(3.4)}/><path d="M50 20 V52 M30 36 H70" ${st(2.6)}/>` + moonS(60, 30, 6) + spark(38, 28, 3, "#fff") +
+        sleepy(50, 76, 0.5), "#8C84B6"),
+      "ひろい": room(arrowH(16, 84, 50) + `<rect x="64" y="62" width="20" height="10" rx="3" fill="#FFB0CD" ${st(3)}/>` + face(50, 68, 0.45), "#FFF3E8"),
+      "せまい": `<path d="M30 12 H70 V88 H30 Z" fill="#FFF3E8" ${st()}/><rect x="34" y="40" width="32" height="18" rx="3" fill="#FFB0CD" ${st(3.4)}/><rect x="36" y="62" width="28" height="24" rx="3" fill="#E8B07A" ${st(3.4)}/>` +
+        `<path d="M8 50 H24 M18 44 L24 50 L18 56 M92 50 H76 M82 44 L76 50 L82 56" fill="none" stroke="#E24A84" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>` + sleepy(50, 26, 0.5),
+      // дом
+      "へや": room(`<rect x="34" y="20" width="32" height="24" rx="3" fill="#CDEBFF" ${st(3.4)}/><path d="M50 20 V44" ${st(2.4)}/>` +
+        `<rect x="14" y="58" width="36" height="16" rx="4" fill="#FFB0CD" ${st(3.4)}/><rect x="12" y="52" width="10" height="22" rx="3" fill="#E8B07A" ${st(3)}/><rect x="16" y="56" width="10" height="6" rx="2" fill="#fff" ${st(2)}/>` +
+        `<rect x="58" y="56" width="26" height="6" rx="2" fill="#C98E5A" ${st(3)}/><path d="M62 62 V76 M80 62 V76" ${st(3.4)}/><rect x="64" y="46" width="12" height="10" rx="2" fill="#8B8094" ${st(2.6)}/>`),
+      "いっこだて": `<ellipse cx="50" cy="90" rx="44" ry="5" fill="#B9E6A8"/>` + hs(46, 52, 1.15) + `<rect x="28" y="58" width="10" height="9" rx="2" fill="#AED8FF" ${st(2.4)}/>` +
+        `<circle cx="84" cy="50" r="12" fill="#8BCB78" ${st(4)}/><path d="M84 62 V88" ${st(5)}/>` + `<path d="M4 76 H96 M10 70 V86 M22 70 V86 M72 70 V86 M86 70 V86 M96 70 V86" stroke="#E8B07A" stroke-width="4" stroke-linecap="round"/>` + face(46, 78, 0.45).replace(/<path[^>]*\/>/, ""),
+      "アパート": `<ellipse cx="50" cy="90" rx="44" ry="5" fill="#B9E6A8"/><rect x="14" y="28" width="56" height="60" rx="3" fill="#FFE8D6" ${st()}/><path d="M10 30 H74" ${st(5)}/>` +
+        [40, 64].flatMap((y) => [24, 42].map((x) => `<rect x="${x}" y="${y}" width="12" height="14" rx="2" fill="#AED8FF" ${st(2.6)}/>`)).join("") +
+        `<path d="M70 88 L88 66 V60 M70 62 L88 40 V34" fill="none" ${st(4)}/><path d="M70 58 H86 M70 82 H86" ${st(3)}/>` + `<rect x="54" y="42" width="10" height="16" rx="2" fill="#C98E5A" ${st(2.4)}/><rect x="54" y="68" width="10" height="20" rx="2" fill="#C98E5A" ${st(2.4)}/>`,
+      "マンション": `<ellipse cx="50" cy="92" rx="44" ry="5" fill="#B9E6A8"/><rect x="24" y="6" width="52" height="86" rx="3" fill="#E3F0FF" ${st()}/>` +
+        [14, 28, 42, 56, 70].flatMap((y) => [32, 46, 60].map((x) => `<rect x="${x - 1}" y="${y}" width="10" height="8" rx="1.5" fill="${(x + y) % 3 ? "#AED8FF" : "#FFE27A"}" ${st(2.2)}/>`)).join("") +
+        `<rect x="44" y="80" width="12" height="12" fill="#C98E5A" ${st(2.6)}/>`,
+      "ペット": `<path d="M18 30 Q10 52 22 56 L30 40 Z M54 30 Q62 52 50 56 L42 40 Z" fill="#C98E5A" ${st(4)}/><circle cx="36" cy="52" r="20" fill="#F2C48E" ${st()}/>` + face(36, 54, 0.7) +
+        `<path d="M58 44 L62 26 L74 38 M90 44 L86 26 L74 38" fill="#FFB0CD" ${st(4)}/><circle cx="74" cy="56" r="18" fill="#FFF0E0" ${st()}/>` + face(74, 58, 0.6) +
+        `<path d="M30 86 Q36 76 50 80 Q64 76 70 86" fill="none" ${st(3)}/>` + heartS(54, 82, 0.9),
+      "こうえん": `<rect x="6" y="8" width="88" height="84" rx="16" fill="#E8F6E2"/><path d="M6 72 H94 V76 Q94 92 78 92 H22 Q6 92 6 76 Z" fill="#B9E6A8"/>` +
+        `<circle cx="22" cy="40" r="13" fill="#8BCB78" ${st(4)}/><path d="M22 53 V74" ${st(5)}/><circle cx="80" cy="36" r="11" fill="#8BCB78" ${st(4)}/><path d="M80 47 V74" ${st(5)}/>` +
+        `<path d="M40 74 V34 H64 V74" fill="none" ${st(4)}/><path d="M48 34 V56 M58 34 V56" stroke="${O}" stroke-width="2"/><rect x="45" y="56" width="16" height="5" rx="2" fill="#FF9EC0" ${st(2.4)}/>` +
+        `<rect x="66" y="66" width="24" height="5" rx="2" fill="#E8B07A" ${st(2.6)}/><path d="M70 71 V77 M86 71 V77" ${st(3)}/><rect x="6" y="8" width="88" height="84" rx="16" fill="none" ${st()}/>`,
+      "デパート": `<ellipse cx="50" cy="92" rx="44" ry="5" fill="#B9E6A8"/><rect x="12" y="26" width="76" height="66" rx="3" fill="#FFF0E0" ${st()}/>` + bar("M22 26 V8", "#C9B6C0", 2) + `<path d="M22 8 L34 12 L22 16 Z" fill="#FF7FA8" ${st(2.4)}/>` +
+        bar("M78 26 V8", "#C9B6C0", 2) + `<path d="M78 8 L90 12 L78 16 Z" fill="#AED8FF" ${st(2.4)}/>` + [34, 50].flatMap((y) => [20, 40, 60].map((x) => `<rect x="${x}" y="${y}" width="20" height="12" rx="2" fill="#AED8FF" ${st(2.4)}/>`)).join("") +
+        `<rect x="38" y="70" width="24" height="22" fill="#C98E5A" ${st(3)}/><rect x="64" y="70" width="18" height="14" rx="2" fill="#FF9EC0" ${st(3)}/><path d="M73 70 V84 M64 76 H82" stroke="#FFE27A" stroke-width="3"/>`,
+      "ちかく": `<ellipse cx="50" cy="90" rx="44" ry="5" fill="#B9E6A8"/>` + hs(28, 58, 0.8) + `<circle cx="74" cy="56" r="13" fill="#8BCB78" ${st(4)}/><path d="M74 69 V88" ${st(5)}/>` +
+        arrowH(40, 62, 24, "#E24A84") + spark(50, 12, 5),
+      "ともだち": person(30, 44, 16, { long: true, hair: "#5E3B2A", shirt: "#FFB0CD" }) + person(70, 44, 16, { hair: "#2E2630", shirt: "#AED8FF" }) + heartS(50, 18, 1.1) +
+        `<path d="M44 78 Q50 72 56 78" fill="none" ${st(4)}/>`,
+      // время, деньги, глаголы
+      "きょう": calD(`<circle cx="50" cy="62" r="18" fill="#FFE1EC" stroke="#E24A84" stroke-width="4"/>` + T(50, 70, 22, "!", "#E24A84") + [[26, 48], [74, 48], [26, 76], [74, 76]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#F3EEF1"/>`).join("")),
+      "じかん": `<path d="M24 10 H76 M24 90 H76" ${st(6)}/><path d="M30 12 Q30 40 50 50 Q30 60 30 88 H70 Q70 60 50 50 Q70 40 70 12 Z" fill="#fff" fill-opacity=".9" ${st()}/>` +
+        `<path d="M38 24 H62 Q60 38 50 44 Q40 38 38 24 Z" fill="#FFD27A"/><path d="M50 52 V74 M36 86 Q36 74 50 72 Q64 74 64 86 Z" fill="#FFD27A" stroke="#FFD27A" stroke-width="2"/>` + `<path d="M30 12 Q30 40 50 50 Q30 60 30 88 H70 Q70 60 50 50 Q70 40 70 12 Z" fill="none" ${st()}/>` + spark(86, 30, 5),
+      "おかね": `<rect x="8" y="22" width="60" height="36" rx="5" fill="#D8F0C8" ${st()}/><circle cx="38" cy="40" r="10" fill="#fff" ${st(3)}/>` + T(38, 45, 13, "¥") +
+        `<circle cx="66" cy="70" r="18" fill="#FFE27A" ${st()}/><circle cx="66" cy="70" r="12" fill="none" stroke="#FFC94D" stroke-width="3"/>` + T(66, 75, 13, "¥", "#CF8600") +
+        `<circle cx="30" cy="76" r="13" fill="#E4D6DD" ${st()}/>` + shine(26, 72, -30, 0.6) + spark(88, 20, 6),
+      "やすみ": calD(`<path d="M30 86 L44 50" ${st(4)}/><path d="M20 58 Q36 34 60 50 Z" fill="#FF7FA8" ${st(3.4)}/><path d="M30 52 L40 42 M48 46 L44 38" stroke="#fff" stroke-width="2.6"/>` +
+        `<path d="M50 80 Q66 64 80 70 L76 78 Z" fill="#AED8FF" ${st(3)}/>` + T(72, 56, 12, "zz", "#9A7BFF")),
+      "いきます": `<ellipse cx="50" cy="90" rx="44" ry="5" fill="#B9E6A8"/>` + person(42, 34, 16, { long: true, hair: "#2E2630", shirt: "#FFB0CD" }) +
+        `<path d="M32 76 L24 88 M50 76 L60 86" ${st(6)}/>` + bar("M66 50 H90", "#FF7FA8", 4) + `<path d="M82 42 L92 50 L82 58" fill="none" ${st(5)}/><path d="M83 43 L91 50 L83 57" fill="none" stroke="#FF7FA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<path d="M8 44 H18 M4 56 H16" stroke="#C9B6C0" stroke-width="4" stroke-linecap="round"/>`,
+      "あります": `<ellipse cx="44" cy="88" rx="38" ry="5" fill="#F3E3EA"/><rect x="14" y="54" width="56" height="8" rx="3" fill="#E8B07A" ${st(4)}/><path d="M20 62 V86 M64 62 V86" ${st(5)}/>` +
+        `<rect x="30" y="30" width="24" height="24" rx="4" fill="#AED8FF" ${st(4)}/><path d="M54 36 Q64 36 62 46 Q60 52 54 50" fill="none" ${st(4)}/>` + face(42, 42, 0.5) +
+        `<circle cx="80" cy="26" r="14" fill="#E3F7DC" ${st(4)}/><path d="M73 26 l5 5 l9 -10" fill="none" stroke="#3FA86B" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+      "います": `<path d="M18 42 L22 22 L36 34 M66 42 L62 22 L48 34" fill="#FFB0CD" ${st(4)}/><ellipse cx="42" cy="54" rx="28" ry="24" fill="#FFF0E0" ${st()}/>` + face(42, 56, 0.8) +
+        `<path d="M68 72 Q86 70 84 52" fill="none" ${st(6)}/><path d="M18 76 Q42 90 66 76" fill="#FFF0E0" ${st(4)}/>` +
+        `<circle cx="80" cy="24" r="14" fill="#E3F7DC" ${st(4)}/><path d="M73 24 l5 5 l9 -10" fill="none" stroke="#3FA86B" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+      // счёт вещей: ひとつ … とお
+      "ひとつ": candies(1, numTag("1")), "ふたつ": candies(2, numTag("2")), "みっつ": candies(3, numTag("3")), "よっつ": candies(4, numTag("4")), "いつつ": candies(5, numTag("5")),
+      "むっつ": candies(6, numTag("6")), "ななつ": candies(7, numTag("7")), "やっつ": candies(8, numTag("8")), "ここのつ": candies(9, numTag("9")), "とお": candies(10, numTag("10")),
+      "いくつ": candies(3, `<rect x="30" y="74" width="40" height="20" rx="10" fill="#EDE6FF" ${st(3)}/>` + T(50, 90, 16, "?", "#9A7BFF"))
+    });
+    // вывески кафе — после блюд: на вывеске картинка блюда
+    Object.assign(I, {
+      "みせ": shop("#FF9EC0", "みせ"),
+      "ラーメンや": shop("#E8634A", "", "ラーメン"),
+      "すしや": shop("#5A6E9E", "", "すし"),
+      "うどんや": shop("#FFB347", "", "うどん"),
+      "そばや": shop("#8E7562", "", "そば"),
+      "ピザや": shop("#3FA86B", "", "ピザ"),
+      "カレーや": shop("#E8A250", "", "カレー"),
+      "コーヒーショップ": shop("#8B5A3C", "", "コーヒー")
+    });
+    Object.assign(I, {
+      "じゃあ、わたし も いきます": `<rect x="6" y="8" width="88" height="84" rx="16" fill="#FFF3D6"/>` + mini("ラーメンや", 46, 30, 0.5) + person(28, 46, 15, { long: true, hair: "#C98E5A", shirt: "#AED8FF" }) +
+        `<path d="M8 22 h30 a6 6 0 0 1 6 6 v8 a6 6 0 0 1 -6 6 h-18 l-6 6 v-6 h-6 a6 6 0 0 1 -6 -6 v-8 a6 6 0 0 1 6 -6 Z" fill="#fff" ${st(3)}/>` + heartS(23, 32, 0.6) + `<rect x="6" y="8" width="88" height="84" rx="16" fill="none" ${st()}/>`,
+      "あそびに きて ください": `<rect x="6" y="8" width="88" height="84" rx="16" fill="#E8F6E2"/>` + hs(36, 54, 0.95) + person(74, 50, 13, { long: true, hair: "#5E3B2A", shirt: "#FFB0CD" }) +
+        bar("M86 66 L92 50", "#FFE6D4", 4) + `<path d="M6 82 H94" stroke="#B9E6A8" stroke-width="6"/>` + heartS(60, 22, 0.9) + spark(84, 20, 5) + `<rect x="6" y="8" width="88" height="84" rx="16" fill="none" ${st()}/>`
+    });
+    // урок 7: герои (Сато, Кимура, Имаи) и четыре дома со стр. 73: большой/маленький, новый/старый
+    const pt = (bg, inner) => `<circle cx="50" cy="50" r="46" fill="${bg}"/>` + inner;
+    const oldH = (x, y, k) => hs(x, y, k, "#E6DCCF", "#B89A8A") + `<path d="M${x - 14 * k} ${y + 6 * k} l4 6 l-3 5 M${x + 12 * k} ${y + 4 * k} l-3 7" fill="none" ${st(2.4)}/>` +
+      `<path d="M${x - 20 * k} ${y + 30 * k} q-6 -4 -4 -10 M${x + 20 * k} ${y + 30 * k} q6 -5 3 -11" fill="none" stroke="#8FCB78" stroke-width="3" stroke-linecap="round"/>`;
+    const newH = (x, y, k) => hs(x, y, k, "#FFF6EC", "#FF7FA8") + `<rect x="${x + 9 * k}" y="${y + 6 * k}" width="${8 * k}" height="${8 * k}" rx="1.5" fill="#BFE6FF" ${st(2.4)}/><rect x="${x - 17 * k}" y="${y + 6 * k}" width="${8 * k}" height="${8 * k}" rx="1.5" fill="#BFE6FF" ${st(2.4)}/>` + spark(x + 26 * k, y - 14 * k, 4 + k * 2);
+    const ground = `<path d="M10 84 H90" stroke="#B9E6A8" stroke-width="6" stroke-linecap="round"/>`;
+    Object.assign(I, {
+      "p:sato": pt("#FFE8F0", person(50, 42, 24, { long: true, hair: "#2E2630", shirt: "#FF9EBB", collar: "#fff" })),
+      "p:kimura": pt("#E6F2FF", person(50, 42, 24, { hair: "#2E2630", shirt: "#7FB2E8", collar: "#fff", tie: "#E24A84" })),
+      "p:imai": pt("#FFF3D6", person(50, 42, 24, { long: true, hair: "#8A5A3A", shirt: "#FFD27A", collar: "#fff" })),
+      "h:a": ground + newH(50, 40, 1.45),
+      "h:b": ground + oldH(50, 40, 1.45),
+      "h:c": ground + newH(50, 56, 0.9),
+      "h:d": ground + oldH(50, 56, 0.9)
     });
   }
   return { get: (w) => I[w], has: (w) => !!I[w], all: () => Object.keys(I) };

@@ -124,6 +124,20 @@ reply — чем отвечают, sit — ситуации для «Что ты
 `naniwo`, `suki`, `sukijanai`, `itsumo`, `yoku`, `amari` (`fam: "a"`). Новые темы слов — «Напитки» (`drinks`) и «Едим, пьём, любим» (`eat`); `vState()` с `cats: 3`
 сбрасывает незаконченное занятие по «Еде».
 
+Уроки 6 и 7 «Маругото» идут на общем движке `lessonRunner(o)`: фазы `o.phases` (общие шаги `intro`, `dlg` (`d`, `note`), `kanji` (`lesson`, `title`, `text`),
+`mix`, `testEnd`, `finish`; свои — в `o.steps[t](ph, api)`, где `api` = { sh, next, btnNext, btnGo, ex, explain, grid, queueRun }), задания — `o.task(it, done)`
+(плюс общие `dlg`, `kj`, `kjs`), тренировка — 14 заданий из `o.mixPool()`, `o.kjItems()`, `o.after` — кнопка «О себе» в конце; состояние `o.state` (`res`, `done`, `best`).
+Урок 6 «どこで たべますか» (`eoPanel()`, стр. 60–66): блюда `EO_DISHES`, заведения `EO_SHOP` (〜や), прилагательные-пары `EO_ADJ` (`adjOpp`, `adjNeg` — い → くない,
+`ADJ_RU`), кафе стр. 66 `EO_RESTS`, кто где обедает `EO_WHO`, диалоги `EO_DLG` (Ёсида и Ким, Кара и Танака «いっぽ», で/を), разговор по порядку `EO_ORDER`,
+で или を `EO_DEWO`, すきな/きらいな `EO_SUKI`, вопросы `EO_DQ`; `startEatOut(mode)`, «Мой обед» — `startMyLunch()` (`lunchLines`, `S.eatout.me` —
+{ like, no, at, adj }). Кандзи урока — 食 飲 (`lesson: 6`, `okuri` — окончание хираганой: 食べます), урок 7 в `KANJI_LESSONS` (в конце: прогресс хранится по номеру).
+Урок 7 «へやが 3つ あります» (`housePanel()`, стр. 68–75): герои `HO_PEOPLE` (さとう, きむら, いまい; `ipById` ищет и в них), вещи `HO_THINGS`, живое `HO_ALIVE`
+(`existV` — あります / います), счёт `COUNT` (ひとつ…とお), таблица стр. 70 `HO_TABLE`, общежитие стр. 71 `HO_APT`, дома стр. 73 `HO_HOUSES` (картинки `h:a`…`h:d`),
+に/と/で/の `HO_PART`, письма стр. 74 `HO_MAILS`, диалоги `HO_DLG` (рассказ Сато, вопросы Судзуки), `HO_DQ`; `startHouse(mode)`, «Мой дом» — `startMyHome()`
+(`homeLines`, `S.house.me` — { city, kind, with, rooms, yes, no, pets, adj }). Грамматика: `de`, `sukina`, `kiraina`, `kunai`, `yo`, `kono`, `ano`, `arimasu`, `imasu`,
+`arimasen`, `imasen`, `ikutsu`, `tosunde`, `hitoride`, `demo`; фразы `jaa`, `asobi`. Новые темы слов: «Где поесть» (`eatout`), «Какой?» (`adj`), «Есть, быть, идти»
+(`verbs`), «Считаем вещи» (`things10`); `vState()` с `cats: 4` сбрасывает незаконченные занятия изменённых тем.
+
 Кандзи — третья «азбука» на главной (`S.script = "kanji"`, `SCRIPTS`, `SCRIPT_NAME.kanji`): `curScript()`, `lessonList()` (`KANJI_LESSONS` — по два знака,
 `kana` — знаки урока), `lessonStore()` (`S.jlessons`), `scriptKana()` (`KANJI_CHARS`), повторение и таблица (`TABLE_PAGES.kanji`, `cols`) работают через те же функции,
 что у каны; карточки знаков — в общем `S.cards`. `startLesson` для кандзи вызывает `startKanjiLesson(li)`: для каждого знака «Смотри» (`kjCard`: рисунок-предок,

@@ -294,7 +294,12 @@ const Pics = (() => {
       `<ellipse cx="230" cy="330" rx="40" ry="60" fill="#fff" opacity=".9" transform="rotate(-20 230 330)"/>` + STAR(900, 120, 40, "sun") + STAR(110, 930, 30, "lilac")],
     "水": [P("M512 30Q760 360 820 560Q880 820 512 990Q144 820 204 560Q264 360 512 30Z", "water") +
       L("M130 300Q100 360 130 410", "#7FC0F0", 26) + L("M900 260Q930 320 900 370", "#7FC0F0", 26),
-      `<ellipse cx="350" cy="420" rx="40" ry="80" fill="#fff" opacity=".85" transform="rotate(20 350 420)"/>` + STAR(110, 120, 36, "sun")]
+      `<ellipse cx="350" cy="420" rx="40" ry="80" fill="#fff" opacity=".85" transform="rotate(20 350 420)"/>` + STAR(110, 120, 36, "sun")],
+    "食": [P("M150 380L512 80L874 380Z", "#FF9EBB") + P("M170 520Q512 1060 854 520Z", "#AED8FF") + E(512, 520, 342, 80, "cream"),
+      L("M420 300Q440 240 420 190M600 300Q620 240 600 190", "#fff", 20) + STAR(900, 120, 40, "sun") + STAR(110, 900, 30, "lilac")],
+    "飲": [P("M60 470L300 290L540 470Z", "#FF9EBB") + P("M80 560Q300 900 520 560Z", "#AED8FF") + E(300, 560, 220, 50, "cream") +
+      C(760, 420, 190, "skin") + E(690, 480, 60, 70, "#2E2630", 0, 10),
+      DOT(800, 360, 26) + STAR(900, 880, 40, "sun") + STAR(120, 140, 30, "lilac")]
   });
   function svg(k, glyphParts) {
     const sc = S[k];
